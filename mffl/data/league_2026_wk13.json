@@ -85,7 +85,7 @@
    "id": "saints",
    "name": "the saints",
    "emoji": "😇",
-   "rings": 2,
+   "rings": 3,
    "w": 6,
    "l": 6,
    "t": 0,
@@ -2208,8 +2208,7 @@
   },
   {
    "year": 2023,
-   "champion": null,
-   "status": "unknown"
+   "champion": "saints"
   },
   {
    "year": 2024,
@@ -2225,5 +2224,5 @@
    "status": "current"
   }
  ],
- "historyNote": "Champions from the commissioner, 2026-12-05. 2023 unconfirmed. Former members are not named."
+ "historyNote": "Champions from the commissioner, 2026-12-05. Former members are not named."
 }

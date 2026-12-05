@@ -26,7 +26,7 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
 | Palette | "Night game under the lights" (commissioner left it to the designer, 2026-12-05): turf green and chalk white at the core, **pylon orange** as the single accent (your team, leaders, key actions). Greys for every other team in charts. |
 | Logos | Round emoji badges per team, swappable for images later. |
 | Settings page | Commissioner mode: everyone sees the rules; a switch lets the commissioner change scoring and watch standings and charts recalculate (on that device only in the demo). |
-| History | Champions by season, from the commissioner. Former members are not named. **PENDING:** 2023 champion. |
+| History | Champions by season, from the commissioner. Former members are not named. |
 | League rules | From Yahoo settings (in the data file): 14-week regular season; 8-team playoffs Weeks 15-17 with reseeding; rolling waivers; trade deadline Nov 28; offline draft; not a cash league, so no payouts on the site. |
 
 ## League facts (source of truth; never invent beyond these)
@@ -41,8 +41,9 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
   DEF: sack 1, INT 2, fumble recovery 2, TD 6, safety 3, blocked kick 3,
   ST return TD 4; points allowed 0 = 10, 1-6 = 7, 7-13 = 4, 14-20 = 2,
   21-27 = 1, 28-34 = 0, 35+ = -4.
-- Rings (current teams): The Tribe 3, HardHittin'RyanC 3, the saints 2,
-  No hamstrings 2, The FN's 1. 2023 is unconfirmed. Never guess a ring count or champion.
+- Rings (current teams): The Tribe 3, HardHittin'RyanC 3, the saints 3,
+  No hamstrings 2, The FN's 1. Njigba please has 0: titles won under a previous manager
+  belong to "Former member". Never guess a ring count or champion.
 
 ## Data rules
 
