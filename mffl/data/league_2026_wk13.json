@@ -1419,5 +1419,440 @@
       "pa21to27": "1 (Yahoo 0)",
       "pa28to34": "0 (Yahoo -1)"
     }
-  }
+  },
+  "matchups": [
+    {
+      "week": 1,
+      "a": "tribe",
+      "aPts": 165.5,
+      "aProj": 121.5,
+      "b": "phippadelphia",
+      "bPts": 153.82,
+      "bProj": 126.39
+    },
+    {
+      "week": 1,
+      "a": "fns",
+      "aPts": 72.84,
+      "aProj": 120.27,
+      "b": "ryanc",
+      "bPts": 69.5,
+      "bProj": 121.37
+    },
+    {
+      "week": 1,
+      "a": "griddy",
+      "aPts": 115.06,
+      "aProj": 124.52,
+      "b": "nohamstrings",
+      "bPts": 153.06,
+      "bProj": 118.97
+    },
+    {
+      "week": 1,
+      "a": "metop",
+      "aPts": 83.22,
+      "aProj": 120.93,
+      "b": "saints",
+      "bPts": 160.56,
+      "bProj": 120.27
+    },
+    {
+      "week": 1,
+      "a": "cornbreads",
+      "aPts": 129.36,
+      "aProj": 123.89,
+      "b": "woodfellas",
+      "bPts": 176.6,
+      "bProj": 119.97
+    },
+    {
+      "week": 1,
+      "a": "killerbs",
+      "aPts": 103.16,
+      "aProj": 105.35,
+      "b": "njigba",
+      "bPts": 119.16,
+      "bProj": 120.44
+    },
+    {
+      "week": 2,
+      "a": "tribe",
+      "aPts": 150.86,
+      "aProj": 116.89,
+      "b": "njigba",
+      "bPts": 109.44,
+      "bProj": 125.37
+    },
+    {
+      "week": 2,
+      "a": "fns",
+      "aPts": 147.78,
+      "aProj": 120.71,
+      "b": "saints",
+      "bPts": 129.3,
+      "bProj": 128.17
+    },
+    {
+      "week": 2,
+      "a": "killerbs",
+      "aPts": 86.74,
+      "aProj": 123.09,
+      "b": "ryanc",
+      "bPts": 84.32,
+      "bProj": 113.39
+    },
+    {
+      "week": 2,
+      "a": "cornbreads",
+      "aPts": 171.98,
+      "aProj": 126.4,
+      "b": "nohamstrings",
+      "bPts": 63.16,
+      "bProj": 107.5
+    },
+    {
+      "week": 2,
+      "a": "metop",
+      "aPts": 118.08,
+      "aProj": 120.6,
+      "b": "griddy",
+      "bPts": 103.68,
+      "bProj": 111.16
+    },
+    {
+      "week": 2,
+      "a": "phippadelphia",
+      "aPts": 142.66,
+      "aProj": 125.88,
+      "b": "woodfellas",
+      "bPts": 101.92,
+      "bProj": 112.35
+    },
+    {
+      "week": 3,
+      "a": "tribe",
+      "aPts": 117.14,
+      "aProj": 124.54,
+      "b": "ryanc",
+      "bPts": 118.26,
+      "bProj": 112.95
+    },
+    {
+      "week": 3,
+      "a": "fns",
+      "aPts": 102.14,
+      "aProj": 107.69,
+      "b": "metop",
+      "bPts": 127.08,
+      "bProj": 125.51
+    },
+    {
+      "week": 3,
+      "a": "phippadelphia",
+      "aPts": 117.82,
+      "aProj": 127.87,
+      "b": "nohamstrings",
+      "bPts": 105.7,
+      "bProj": 113.5
+    },
+    {
+      "week": 3,
+      "a": "griddy",
+      "aPts": 128.14,
+      "aProj": 103.69,
+      "b": "cornbreads",
+      "bPts": 139.5,
+      "bProj": 127.1
+    },
+    {
+      "week": 3,
+      "a": "njigba",
+      "aPts": 120.24,
+      "aProj": 99.09,
+      "b": "woodfellas",
+      "bPts": 100.24,
+      "bProj": 119.02
+    },
+    {
+      "week": 3,
+      "a": "killerbs",
+      "aPts": 82.84,
+      "aProj": 116.19,
+      "b": "saints",
+      "bPts": 139.16,
+      "bProj": 132.52
+    },
+    {
+      "week": 4,
+      "a": "tribe",
+      "aPts": 130.7,
+      "aProj": 127.22,
+      "b": "saints",
+      "bPts": 103.94,
+      "bProj": 136.72
+    },
+    {
+      "week": 4,
+      "a": "fns",
+      "aPts": 167.0,
+      "aProj": 123.84,
+      "b": "griddy",
+      "bPts": 167.86,
+      "bProj": 129.89
+    },
+    {
+      "week": 4,
+      "a": "ryanc",
+      "aPts": 117.56,
+      "aProj": 111.88,
+      "b": "woodfellas",
+      "bPts": 108.24,
+      "bProj": 117.48
+    },
+    {
+      "week": 4,
+      "a": "njigba",
+      "aPts": 133.28,
+      "aProj": 121.78,
+      "b": "nohamstrings",
+      "bPts": 104.34,
+      "bProj": 127.77
+    },
+    {
+      "week": 4,
+      "a": "phippadelphia",
+      "aPts": 145.12,
+      "aProj": 124.76,
+      "b": "cornbreads",
+      "bPts": 95.58,
+      "bProj": 122.87
+    },
+    {
+      "week": 4,
+      "a": "metop",
+      "aPts": 88.72,
+      "aProj": 114.57,
+      "b": "killerbs",
+      "bPts": 104.72,
+      "bProj": 113.85
+    },
+    {
+      "week": 5,
+      "a": "tribe",
+      "aPts": 119.44,
+      "aProj": 128.19,
+      "b": "metop",
+      "bPts": 120.04,
+      "bProj": 109.67
+    },
+    {
+      "week": 5,
+      "a": "fns",
+      "aPts": 92.32,
+      "aProj": 118.07,
+      "b": "killerbs",
+      "bPts": 120.94,
+      "bProj": 103.92
+    },
+    {
+      "week": 5,
+      "a": "ryanc",
+      "aPts": 147.96,
+      "aProj": 122.46,
+      "b": "nohamstrings",
+      "bPts": 99.04,
+      "bProj": 119.88
+    },
+    {
+      "week": 5,
+      "a": "phippadelphia",
+      "aPts": 143.64,
+      "aProj": 121.15,
+      "b": "griddy",
+      "bPts": 108.18,
+      "bProj": 120.24
+    },
+    {
+      "week": 5,
+      "a": "cornbreads",
+      "aPts": 181.42,
+      "aProj": 134.08,
+      "b": "njigba",
+      "bPts": 144.04,
+      "bProj": 117.34
+    },
+    {
+      "week": 5,
+      "a": "woodfellas",
+      "aPts": 140.04,
+      "aProj": 120.8,
+      "b": "saints",
+      "bPts": 152.42,
+      "bProj": 136.57
+    },
+    {
+      "week": 6,
+      "a": "tribe",
+      "aPts": 133.72,
+      "aProj": 111.61,
+      "b": "fns",
+      "bPts": 115.68,
+      "bProj": 118.4
+    },
+    {
+      "week": 6,
+      "a": "ryanc",
+      "aPts": 133.5,
+      "aProj": 111.1,
+      "b": "cornbreads",
+      "bPts": 98.58,
+      "bProj": 110.55
+    },
+    {
+      "week": 6,
+      "a": "saints",
+      "aPts": 97.58,
+      "aProj": 126.57,
+      "b": "nohamstrings",
+      "bPts": 103.3,
+      "bProj": 120.91
+    },
+    {
+      "week": 6,
+      "a": "killerbs",
+      "aPts": 143.34,
+      "aProj": 119.25,
+      "b": "griddy",
+      "bPts": 120.14,
+      "bProj": 120.01
+    },
+    {
+      "week": 6,
+      "a": "phippadelphia",
+      "aPts": 103.88,
+      "aProj": 114.45,
+      "b": "njigba",
+      "bPts": 120.8,
+      "bProj": 127.22
+    },
+    {
+      "week": 6,
+      "a": "metop",
+      "aPts": 95.86,
+      "aProj": 105.76,
+      "b": "woodfellas",
+      "bPts": 130.54,
+      "bProj": 115.7
+    },
+    {
+      "week": 7,
+      "a": "tribe",
+      "aPts": 127.38,
+      "aProj": 115.39,
+      "b": "killerbs",
+      "bPts": 135.56,
+      "bProj": 126.09
+    },
+    {
+      "week": 7,
+      "a": "fns",
+      "aPts": 90.68,
+      "aProj": 113.94,
+      "b": "woodfellas",
+      "bPts": 112.68,
+      "bProj": 122.83
+    },
+    {
+      "week": 7,
+      "a": "phippadelphia",
+      "aPts": 114.42,
+      "aProj": 134.61,
+      "b": "ryanc",
+      "bPts": 128.74,
+      "bProj": 120.05
+    },
+    {
+      "week": 7,
+      "a": "metop",
+      "aPts": 104.32,
+      "aProj": 116.01,
+      "b": "nohamstrings",
+      "bPts": 115.32,
+      "bProj": 123.46
+    },
+    {
+      "week": 7,
+      "a": "griddy",
+      "aPts": 100.32,
+      "aProj": 123.52,
+      "b": "njigba",
+      "bPts": 156.22,
+      "bProj": 125.27
+    },
+    {
+      "week": 7,
+      "a": "cornbreads",
+      "aPts": 134.52,
+      "aProj": 130.16,
+      "b": "saints",
+      "bPts": 109.1,
+      "bProj": 114.8
+    },
+    {
+      "week": 8,
+      "a": "tribe",
+      "aPts": 139.4,
+      "aProj": 131.63,
+      "b": "griddy",
+      "bPts": 130.86,
+      "bProj": 114.71
+    },
+    {
+      "week": 8,
+      "a": "fns",
+      "aPts": 119.3,
+      "aProj": 120.62,
+      "b": "nohamstrings",
+      "bPts": 94.48,
+      "bProj": 114.22
+    },
+    {
+      "week": 8,
+      "a": "ryanc",
+      "aPts": 123.56,
+      "aProj": 123.47,
+      "b": "njigba",
+      "bPts": 112.98,
+      "bProj": 136.59
+    },
+    {
+      "week": 8,
+      "a": "phippadelphia",
+      "aPts": 92.98,
+      "aProj": 121.56,
+      "b": "saints",
+      "bPts": 120.06,
+      "bProj": 133.01
+    },
+    {
+      "week": 8,
+      "a": "metop",
+      "aPts": 104.7,
+      "aProj": 112.44,
+      "b": "cornbreads",
+      "bPts": 166.64,
+      "bProj": 132.72
+    },
+    {
+      "week": 8,
+      "a": "killerbs",
+      "aPts": 97.16,
+      "aProj": 85.39,
+      "b": "woodfellas",
+      "bPts": 123.2,
+      "bProj": 123.29
+    }
+  ],
+  "matchupsNote": "Weeks 1-8 from Yahoo All Matchups screenshots (score and Yahoo projection). Weeks 9-12 pending. Njigba please was run by its previous owner in Weeks 1-3."
 }
