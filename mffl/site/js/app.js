@@ -64,7 +64,7 @@
     return [0, 1, 2, 3, 4, 5, 6].map((i) => cs.getPropertyValue('--heat-' + i).trim());
   };
   const legendHl = (t, extra = '') =>
-    `<div class="legend">${t ? `<span><i style="background:var(--gold)"></i>${esc(t.name)}</span>` : ''}<span><i style="background:var(--mute)"></i>Other teams</span>${extra}</div>`;
+    `<div class="legend">${t ? `<span><i style="background:var(--acc)"></i>${esc(t.name)}</span>` : ''}<span><i style="background:var(--mute)"></i>Other teams</span>${extra}</div>`;
 
   function table(head, rows) {
     return `<table class="t"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
@@ -195,7 +195,7 @@
 
     const pickPrompt = state.me
       ? ''
-      : `<div class="notice" style="margin:14px 0 0"><span>Pick your team and every chart lights up yours in gold.</span><button class="btn gold sm" data-open-picker>Pick team</button></div>`;
+      : `<div class="notice" style="margin:14px 0 0"><span>Pick your team and every chart lights up yours in orange.</span><button class="btn acc sm" data-open-picker>Pick team</button></div>`;
 
     return `
       <section class="hero">
@@ -203,7 +203,7 @@
         <h1>This is what <em>MFFL</em> could be.</h1>
         <p>Sixteen seasons in, our league deserves more than a Yahoo tab. One site built only for the 12 of us, with the stats Yahoo never shows and the history it never kept.</p>
         <div class="hero-cta">
-          <a class="btn gold" href="#/stats">Explore the stats</a>
+          <a class="btn acc" href="#/stats">Explore the stats</a>
           <button class="btn hero-ghost" data-open-picker>${state.me ? `${T(state.me).emoji} ${esc(T(state.me).short)}` : 'Pick your team'}</button>
         </div>
         <div class="hero-stats">
@@ -215,7 +215,7 @@
       ${pickPrompt}
 
       <div class="pitch-h">
-        <div class="eyebrow gold-e">Live demo · real 2026 numbers</div>
+        <div class="eyebrow acc-e">Live demo · real 2026 numbers</div>
         <h2>Every number below is ours.</h2>
         <p>Weeks 1-${S.lastWeek} of this season, pulled from our league. Tap anything.</p>
       </div>
@@ -236,7 +236,7 @@
       </div>
 
       <div class="pitch-h">
-        <div class="eyebrow gold-e">Why switch</div>
+        <div class="eyebrow acc-e">Why switch</div>
         <h2>Yahoo gives us a scoreboard. MFFL gives us the story.</h2>
       </div>
       <section class="card compare">
@@ -245,7 +245,7 @@
       </section>
 
       <div class="pitch-h">
-        <div class="eyebrow gold-e">Built and working today</div>
+        <div class="eyebrow acc-e">Built and working today</div>
         <h2>Already in this demo</h2>
         <p>Not mockups. Open each one.</p>
       </div>
@@ -255,7 +255,7 @@
       </div>
 
       <div class="pitch-h">
-        <div class="eyebrow gold-e">The roadmap</div>
+        <div class="eyebrow acc-e">The roadmap</div>
         <h2>Where we take it next</h2>
         <p>What we could add, in order, if the league is in.</p>
       </div>
@@ -267,12 +267,12 @@
       </div>
 
       <div class="pitch-h">
-        <div class="eyebrow gold-e">How we get there</div>
+        <div class="eyebrow acc-e">How we get there</div>
         <h2>Two ways to run 2027</h2>
       </div>
       <div class="grid grid-2">
         <section class="card option">
-          <span class="chip gold">Easiest start</span>
+          <span class="chip acc">Easiest start</span>
           <h3>Keep Yahoo for the games, use MFFL for everything else</h3>
           <p>We draft, set lineups and make moves on Yahoo exactly like now. This site pulls our league’s results and turns them into stats, recaps and history. Nothing changes for anyone on game day.</p>
         </section>
@@ -288,7 +288,7 @@
         <h2>Are you in?</h2>
         <p>Click around, find your team, check your luck. Then tell the group chat what you would add.</p>
         <div class="hero-cta" style="justify-content:center">
-          <a class="btn gold" href="#/standings">See the standings</a>
+          <a class="btn acc" href="#/standings">See the standings</a>
           <a class="btn hero-ghost" href="#/history">Our history</a>
         </div>
       </section>`;
@@ -372,7 +372,7 @@
         const winner = aWin ? A : B;
         const winProj = aWin ? m.aProj : m.bProj, loseProj = aWin ? m.bProj : m.aProj;
         const tags = [];
-        if (winProj < loseProj) tags.push('<span class="chip gold">Upset</span>');
+        if (winProj < loseProj) tags.push('<span class="chip acc">Upset</span>');
         if (margin < 5) tags.push('<span class="chip">Nail-biter</span>');
         if (margin >= 50) tags.push('<span class="chip">Blowout</span>');
         if (W.high.id === m.a || W.high.id === m.b) tags.push('<span class="chip ink">Week high</span>');
@@ -388,13 +388,17 @@
       <h1 class="section-title">Matchups</h1>
       <p class="section-sub">Real Yahoo scores and projections, every week</p>
       <nav class="weekbar" aria-label="Choose week">${bar}</nav>
+      <div class="weekstep"><a class="icon-btn" href="#/matchups/${wk - 1}" aria-label="Previous week" ${wk <= 1 ? 'aria-disabled="true" tabindex="-1"' : ''}>‹</a>
+        <span style="text-align:center"><b>Week ${wk}</b><br><span class="swipe-hint">Swipe to change week</span></span>
+        <a class="icon-btn" href="#/matchups/${wk + 1}" aria-label="Next week" ${wk >= S.lastWeek ? 'aria-disabled="true" tabindex="-1"' : ''}>›</a></div>
+      <div data-swipe-weeks="${wk}">
       <div class="tiles" style="margin-bottom:14px">
         <div class="tile"><div class="label">Week high</div><div class="value num">${f2(W.high.pts)}</div><div class="note">${hi.emoji} ${esc(hi.short)}</div></div>
         <div class="tile"><div class="label">Week low</div><div class="value num">${f2(W.low.pts)}</div><div class="note">${lo.emoji} ${esc(lo.short)}</div></div>
         <div class="tile"><div class="label">Median</div><div class="value num">${f2(W.median)}</div><div class="note">Half the league beat this</div></div>
         <div class="tile"><div class="label">Upsets</div><div class="value num">${games.filter((m) => (m.aPts > m.bPts) === (m.aProj < m.bProj)).length}</div><div class="note">Lower projection won</div></div>
       </div>
-      <div class="grid grid-2">${cards}</div>
+      <div class="grid grid-2">${cards}</div></div>
       <p class="sub" style="margin-top:14px">Box scores player by player arrive with player stats in the next phase.</p>`;
   }
 
@@ -423,7 +427,7 @@
     const log = t.games
       .map((g) => {
         const o = T(g.opp);
-        const tags = [g.weekHigh ? '<span class="chip ink">High</span>' : '', g.weekLow ? '<span class="chip">Low</span>' : '', g.upset ? '<span class="chip gold">Upset</span>' : ''].join(' ');
+        const tags = [g.weekHigh ? '<span class="chip ink">High</span>' : '', g.weekLow ? '<span class="chip">Low</span>' : '', g.upset ? '<span class="chip acc">Upset</span>' : ''].join(' ');
         return `<tr><td>${g.week}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
           <td><span class="wl ${g.win ? 'w' : 'l'}">${g.win ? 'W' : 'L'}</span></td><td>${sign(g.margin, f2)}</td><td>${sign(g.vsProj, f1)}</td><td>${g.allPlayW}-${g.allPlayL}</td><td>${tags}</td></tr>`;
       })
@@ -434,8 +438,8 @@
         <div class="team-head">${badge(t, 'lg')}
           <div style="min-width:0"><h1>${esc(t.name)}</h1>
           <div class="meta">${rec(t)} · ${ord(t.rank)} place · ${ord(t.pfRank)} in points${t.rings ? ` · <span class="rings">${plural(t.rings, 'ring')}</span>` : ''}</div>
-          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${t.playoff === 'clinched' ? '<span class="chip ink">Playoffs clinched</span>' : t.inLine ? '<span class="chip">In playoff position</span>' : `<span class="chip">${t.gamesBack} ${t.gamesBack === 1 ? 'game' : 'games'} out</span>`}<span class="chip">${t.streak}</span>
-          <button class="chip ${isMe ? 'gold' : ''}" data-set-me="${id}">${isMe ? '★ My team' : '☆ This is my team'}</button></div></div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${t.playoff === 'clinched' ? '<span class="chip ink">Playoffs clinched</span>' : t.inLine ? '<span class="chip">In playoff position</span>' : `<span class="chip">${t.gamesBack} ${t.gamesBack === 1 ? 'game' : 'games'} out</span>`}<span class="chip">${t.streak}</span></div>
+          <div class="team-actions"><button class="btn ${isMe ? 'acc' : 'ghost'}" data-set-me="${id}" aria-pressed="${isMe}">${isMe ? '★ My team' : '☆ This is my team'}</button></div></div>
         </div>
         <div class="tiles" style="margin-top:16px">
           <div class="tile"><div class="label">Points per week</div><div class="value num">${f1(t.avg)}</div><div class="note">League ${f1(S.leagueAvg)}</div></div>
@@ -451,7 +455,7 @@
       <div class="grid" style="margin-top:14px">
         ${chartCard({
           key: 'team-line', title: 'Points by week', sub: `${esc(t.name)} against the league median and the other 11 teams`,
-          legend: `<div class="legend"><span><i style="background:var(--gold)"></i>${esc(t.short)}</span><span><i style="background:var(--ref)"></i>League median</span><span><i style="background:var(--mute)"></i>Other teams</span></div>`,
+          legend: `<div class="legend"><span><i style="background:var(--acc)"></i>${esc(t.short)}</span><span><i style="background:var(--ref)"></i>League median</span><span><i style="background:var(--mute)"></i>Other teams</span></div>`,
           draw: (w) => C.lines([...others.map((o) => ({ id: o.id, values: o.games.map((g) => g.pts) })), { id, values: t.games.map((g) => g.pts) }], {
             width: w, height: 240, weeks: S.weeks, highlight: id, ref: { label: 'Median', values: med }, label: `${t.name} points by week`,
             bandTip: (i) => { const g = t.games[i]; return `<b>Week ${g.week}</b><div class="tt-row"><span>${esc(t.short)}</span><span>${f2(g.pts)}</span></div><div class="tt-row"><span>Median</span><span>${f2(med[i])}</span></div><div class="tt-row tt-muted"><span>${g.win ? 'Won' : 'Lost'} vs ${esc(T(g.opp).short)}</span><span>${f2(g.oppPts)}</span></div>`; },
@@ -482,7 +486,7 @@
     const heatLegend = `<div class="scale"><span>Low</span><span class="bar"></span><span>High</span><span style="margin-left:10px">● small dot = loss</span></div>`;
     return `
       <h1 class="section-title">Stats Lab</h1>
-      <p class="section-sub">Nine charts Yahoo doesn’t have. Pick a team to follow it in gold through all of them.</p>
+      <p class="section-sub">Nine charts Yahoo doesn’t have. Pick a team to follow it in orange through all of them.</p>
       <div class="filters"><label class="select"><span class="sr">Highlight team</span><select data-focus>${opts}</select></label></div>
       <div class="grid grid-2">
         ${chartCard({
@@ -515,7 +519,7 @@
       </div>
       <div class="grid" style="margin-top:14px">
         ${chartCard({
-          key: 'sl-heat', title: 'Weekly score heatmap', sub: 'Stronger gold = bigger score. Rows in standings order.',
+          key: 'sl-heat', title: 'Weekly score heatmap', sub: 'Deeper orange = bigger score. Rows in standings order.',
           legend: heatLegend,
           draw: (w) => C.heatmap(S.standings.map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, cells: t.games.map((g) => ({ v: g.pts, win: g.win, tipHtml: `<b>${esc(t.short)} · Week ${g.week}</b><div class="tt-row"><span>${g.win ? 'Won' : 'Lost'} vs ${esc(T(g.opp).short)}</span><span>${f2(g.pts)}</span></div><div class="tt-row tt-muted"><span>Opponent</span><span>${f2(g.oppPts)}</span></div>` })) })), S.weeks, { width: w, ramp, highlight: fid, label: 'Weekly score heatmap' }),
           table: table(['Team', ...S.weeks.map((w) => 'W' + w)], S.standings.map((t) => [esc(t.short), ...t.games.map((g) => f1(g.pts))])),
@@ -591,7 +595,7 @@
           <div class="card-h"><div><h3>Champions</h3><p class="sub">${esc(D.historyNote || '')}</p></div></div>
           <div class="timeline">${H.map((h) => {
             const t = h.champion && T(h.champion);
-            const body = t ? `${badge(t)}<a class="grow" href="#/team/${t.id}" style="flex:1;font-weight:750">${esc(t.name)}</a><span class="chip gold">Champion</span>`
+            const body = t ? `${badge(t)}<a class="grow" href="#/team/${t.id}" style="flex:1;font-weight:750">${esc(t.name)}</a><span class="chip acc">Champion</span>`
               : h.status === 'current' ? `<span class="badge">🏈</span><span style="flex:1;font-weight:750">Season XVI in progress</span><span class="chip ink">Live</span>`
               : h.status === 'unknown' ? `<span class="badge">?</span><span class="muted" style="flex:1">Champion unconfirmed</span>`
               : `<span class="badge">🏆</span><span class="muted" style="flex:1">Former member</span>`;
@@ -639,7 +643,7 @@
           <div class="switch"><span>Appearance</span><div class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map((m) => `<button data-theme-set="${m}" aria-pressed="${state.theme === m}">${m === 'auto' ? 'Auto' : m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div></div>
         </section>
         <section class="card commish">
-          <div class="card-h"><div><span class="chip gold">Commissioner mode</span><h3 style="margin-top:8px">Try a rule before we vote on it</h3><p class="sub">Changes the standings and playoff picture on this phone only. Nobody else sees it.</p></div></div>
+          <div class="card-h"><div><span class="chip acc">Commissioner mode</span><h3 style="margin-top:8px">Try a rule before we vote on it</h3><p class="sub">Changes the standings and playoff picture on this phone only. Nobody else sees it.</p></div></div>
           <label class="switch"><span><b>Median game</b><br><span class="sub">Each week, a second W or L for beating half the league</span></span><input type="checkbox" data-commish="median" ${c.median ? 'checked' : ''}></label>
           <div class="switch"><span><b>Playoff teams</b><br><span class="sub">Real setting: 8</span></span><div class="seg" role="group" aria-label="Playoff teams">${[4, 6, 8].map((n) => `<button data-field="${n}" aria-pressed="${c.field === n}">${n}</button>`).join('')}</div></div>
           ${c.median || c.field !== 8 ? '<div style="display:flex;gap:8px;margin-top:6px"><a class="btn" href="#/standings">See standings</a><button class="btn ghost" data-commish-reset>Reset</button></div>' : ''}
@@ -771,6 +775,8 @@
     sheet.innerHTML = `<div class="grab"></div>${html}`;
     sheet.hidden = false;
     scrim.hidden = false;
+    sheet.style.transform = '';
+    document.documentElement.classList.add('lock');
     requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); });
     const first = sheet.querySelector('button, a');
     if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
@@ -781,11 +787,13 @@
     if (sheet.hidden) return;
     sheet.classList.remove('on');
     scrim.classList.remove('on');
+    sheet.style.transform = '';
+    document.documentElement.classList.remove('lock');
     setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 230);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function openPicker() {
-    openSheet(`<h2 id="sheet-title">Which team is yours?</h2><p class="sub">Your team shows in gold on every chart. Saved on this phone.</p>
+    openSheet(`<h2 id="sheet-title">Which team is yours?</h2><p class="sub">Your team shows in orange on every chart. Saved on this phone.</p>
       <div class="pick-grid">${S.standings.map((t) => `<button class="pick" data-pick="${t.id}" aria-pressed="${state.me === t.id}"><span class="badge">${t.emoji}</span>${esc(t.name)}</button>`).join('')}</div>
       ${state.me ? '<div style="margin-top:12px"><button class="btn ghost" data-pick="">Clear my team</button></div>' : ''}`);
   }
@@ -799,8 +807,7 @@
     store.set('theme', m);
     if (m === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--page').trim());
+    syncThemeColor();
     route(true);
   }
   function setMe(id) {
@@ -817,6 +824,12 @@
     return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined, known: !!routes[name] || !h };
   }
   let lastRoute = '';
+  let navFresh = false;
+  const scrollMemo = new Map();
+  function syncThemeColor() {
+    const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+    $$('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', page));
+  }
   function route(keepScroll) {
     const r = parse();
     const def = routes[r.name];
@@ -834,9 +847,13 @@
       const on = a.dataset.route === r.name || (r.name === 'team' && a.dataset.route === 'teams');
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (!keepScroll && key !== lastRoute) window.scrollTo(0, 0);
-    lastRoute = key;
     drawCharts(true);
+    if (!keepScroll && key !== lastRoute) {
+      const y = navFresh ? 0 : scrollMemo.get(location.hash) || 0;
+      window.scrollTo(0, y);
+    }
+    navFresh = false;
+    lastRoute = key;
     const wb = $('.weekbar [aria-current="true"]');
     if (wb) wb.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
@@ -870,7 +887,10 @@
 
   /* ---------------- Events ---------------- */
   function bind() {
-    window.addEventListener('hashchange', () => { closeSheet(); route(); });
+    let prevHash = location.hash;
+    window.addEventListener('scroll', () => scrollMemo.set(location.hash, window.scrollY), { passive: true });
+    window.addEventListener('hashchange', () => { scrollMemo.set(prevHash, scrollMemo.get(prevHash) || 0); prevHash = location.hash; closeSheet(); route(); });
+    bindGestures();
     let rt;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawCharts(false), 120); });
     window.addEventListener('scroll', () => { if (tipOwner !== 'mouse') hideTip(); }, { passive: true });
@@ -901,6 +921,18 @@
         return;
       } else if (tipOwner === 'tap') hideTip();
 
+      const nav = t.closest('a[href^="#/"]');
+      if (nav) {
+        navFresh = true;
+        // Tapping the tab you're already on scrolls back to the top, like iOS.
+        const target = nav.getAttribute('href').replace(/^#\/?/, '').replace(/\/$/, '');
+        if (target === lastRoute.replace(/\/$/, '')) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          closeSheet();
+          return;
+        }
+      }
       if (t.closest('[data-open-picker]')) { e.preventDefault(); openPicker(); return; }
       if (t.closest('[data-open-more]')) { e.preventDefault(); openMore(); return; }
       if (t.closest('.scrim')) { closeSheet(); return; }
@@ -938,6 +970,49 @@
       if (t.matches('[data-commish="median"]')) { state.commish = { ...state.commish, median: t.checked }; saveCommish(); }
     });
   }
+  /* Swipe down on a sheet to close it; swipe sideways on Matchups to change week. */
+  function bindGestures() {
+    let sx = 0, sy = 0, dy = 0, dragging = false, mode = null, startT = 0;
+    document.addEventListener('touchstart', (e) => {
+      const p = e.touches[0];
+      sx = p.clientX; sy = p.clientY; dy = 0; startT = Date.now();
+      const sheet = e.target.closest && e.target.closest('.sheet');
+      if (sheet && sheet.scrollTop <= 0) mode = 'sheet';
+      else if (e.target.closest && e.target.closest('[data-swipe-weeks]')) mode = 'weeks';
+      else mode = null;
+      dragging = false;
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (mode !== 'sheet') return;
+      const p = e.touches[0];
+      dy = p.clientY - sy;
+      if (dy > 6 && Math.abs(dy) > Math.abs(p.clientX - sx)) {
+        dragging = true;
+        const sheet = $('.sheet');
+        sheet.classList.add('dragging');
+        sheet.style.transform = `translateY(${dy}px)`;
+      }
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const p = e.changedTouches[0];
+      if (mode === 'sheet') {
+        const sheet = $('.sheet');
+        sheet.classList.remove('dragging');
+        if (dragging && (dy > 110 || (dy > 40 && Date.now() - startT < 250))) closeSheet();
+        else sheet.style.transform = '';
+      } else if (mode === 'weeks') {
+        const dx = p.clientX - sx;
+        const ddy = p.clientY - sy;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(ddy) * 1.8) {
+          const wk = +$('[data-swipe-weeks]').dataset.swipeWeeks;
+          const next = dx < 0 ? wk + 1 : wk - 1;
+          if (next >= 1 && next <= S.lastWeek) { location.hash = '#/matchups/' + next; }
+        }
+      }
+      mode = null; dragging = false;
+    }, { passive: true });
+  }
+
   function sortBy(key) {
     if (state.sort.key === key) state.sort = { key, dir: -state.sort.dir };
     else state.sort = { key, dir: 1 };
@@ -954,5 +1029,6 @@
   shell();
   bind();
   if (state.theme !== 'auto') document.documentElement.setAttribute('data-theme', state.theme);
+  syncThemeColor();
   route();
 })();

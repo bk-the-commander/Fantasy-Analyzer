@@ -5,6 +5,7 @@
 
 Run: python3 mffl/build.py
 """
+import base64
 import json
 import pathlib
 import re
@@ -28,6 +29,10 @@ def inline(match):
 
 
 html = re.sub(r'<script src="([^"]+)"></script>', inline, html)
+# One-file build: the home-screen icon travels inside the page; no manifest file.
+icon = base64.b64encode((SITE / "icons" / "apple-touch-icon.png").read_bytes()).decode()
+html = html.replace('href="icons/apple-touch-icon.png"', 'href="data:image/png;base64,' + icon + '"')
+html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
 out = ROOT / "dist" / "mffl.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html)

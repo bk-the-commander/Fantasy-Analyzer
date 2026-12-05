@@ -23,7 +23,7 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
 | Weekly scores | Real: from Yahoo scoreboard screenshots, Weeks 1-12 (in the data file). |
 | Player stats | Real 2026 NFL game-by-game stats, scored in MFFL scoring. |
 | Theme | Follows the phone's light/dark setting, with a toggle. |
-| Palette | Black, white, greys, light grey as the core. **Gold** is the single accent (leader, champion, key actions). Muted secondary colors only inside charts. |
+| Palette | "Night game under the lights" (commissioner left it to the designer, 2026-12-05): turf green and chalk white at the core, **pylon orange** as the single accent (your team, leaders, key actions). Greys for every other team in charts. |
 | Logos | Round emoji badges per team, swappable for images later. |
 | Settings page | Commissioner mode: everyone sees the rules; a switch lets the commissioner change scoring and watch standings and charts recalculate (on that device only in the demo). |
 | History | Champions by season, from the commissioner. Former members are not named. **PENDING:** 2023 champion. |

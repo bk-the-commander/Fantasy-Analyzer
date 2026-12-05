@@ -1,5 +1,5 @@
 /* MFFL charts: small, dependency-free SVG builders.
-   Design rules (from the dataviz method): one highlighted team in gold, every
+   Design rules (from the dataviz method): one highlighted team in the accent (orange), every
    other team in recessive gray; thin marks; hairline grid; values never only
    in a tooltip (each chart card also has a table view). */
 (function (root) {
@@ -121,7 +121,7 @@
     return s + `</svg>`;
   }
 
-  /* Heatmap: rows = teams, cols = weeks. cells[r][c] = {v, tipHtml} ; colour from a gold ramp. */
+  /* Heatmap: rows = teams, cols = weeks. cells[r][c] = {v, tipHtml} ; colour from the accent ramp. */
   function heatmap(rows, weeks, opts) {
     const W = opts.width;
     const labelW = Math.min(104, W * 0.3);

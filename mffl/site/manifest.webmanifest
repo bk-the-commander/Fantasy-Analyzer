@@ -1,0 +1,13 @@
+{
+  "name": "MFFL",
+  "short_name": "MFFL",
+  "description": "MFFL league site: stats, standings, power rankings and history.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06100b",
+  "theme_color": "#0d3b24",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
