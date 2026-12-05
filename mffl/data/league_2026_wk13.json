@@ -1285,5 +1285,139 @@
         }
       ]
     }
+  },
+  "settings": {
+    "format": "Head-to-head points, 12 teams, no divisions, scoring starts Week 1",
+    "regularSeasonWeeks": 14,
+    "playoffs": {
+      "teams": 8,
+      "weeks": [
+        15,
+        16,
+        17
+      ],
+      "endsOn": "2027-01-04",
+      "reseeding": true,
+      "tiebreaker": "Best regular-season record vs opponent, then wins",
+      "lockEliminatedTeams": false,
+      "playMedian": false,
+      "playSecondOpponent": false
+    },
+    "roster": {
+      "starters": [
+        "QB",
+        "WR",
+        "WR",
+        "RB",
+        "RB",
+        "TE",
+        "W/R/T",
+        "K",
+        "DEF"
+      ],
+      "bench": 5,
+      "ir": 1
+    },
+    "draft": {
+      "type": "Offline",
+      "date": "2026-09-08T22:02:00-04:00",
+      "pickTrades": false
+    },
+    "trades": {
+      "maxPerSeason": null,
+      "deadline": "2026-11-28",
+      "review": "None"
+    },
+    "waivers": {
+      "type": "Continual rolling list",
+      "period": "1 day",
+      "weekly": "Game time - Tuesday",
+      "maxAcquisitionsSeason": null,
+      "maxAcquisitionsWeek": null,
+      "injuredDirectToIR": true,
+      "postDraftPlayers": "Free agents"
+    },
+    "cash": false,
+    "fractionalPoints": true,
+    "negativePoints": true,
+    "lockBenchedPlayers": false,
+    "scoring": {
+      "offense": {
+        "passYdsPerPoint": 25,
+        "passTD": 4,
+        "int": -2,
+        "rushYdsPerPoint": 10,
+        "rushTD": 6,
+        "reception": 1,
+        "recYdsPerPoint": 10,
+        "recTD": 6,
+        "returnYdsPerPoint": 25,
+        "returnTD": 6,
+        "twoPoint": 3,
+        "fumbleLost": -2,
+        "offFumbleReturnTD": 6
+      },
+      "kicker": {
+        "fgYdsPerPoint": 10,
+        "fgMissedAnyDistance": -1,
+        "patMade": 1,
+        "patMissed": -1
+      },
+      "defense": {
+        "sack": 1,
+        "int": 2,
+        "fumbleRecovery": 2,
+        "td": 6,
+        "safety": 3,
+        "blockedKick": 3,
+        "kickPuntReturnTD": 4,
+        "extraPointReturned": 2,
+        "pointsAllowed": [
+          {
+            "range": "0",
+            "pts": 10
+          },
+          {
+            "range": "1-6",
+            "pts": 7
+          },
+          {
+            "range": "7-13",
+            "pts": 4
+          },
+          {
+            "range": "14-20",
+            "pts": 2
+          },
+          {
+            "range": "21-27",
+            "pts": 1
+          },
+          {
+            "range": "28-34",
+            "pts": 0
+          },
+          {
+            "range": "35+",
+            "pts": -4
+          }
+        ]
+      }
+    },
+    "vsYahooDefault": {
+      "int": "-2 (Yahoo -1)",
+      "reception": "1 (Yahoo 0.5)",
+      "twoPoint": "3 (Yahoo 2)",
+      "returnYds": "1 per 25 (Yahoo 0)",
+      "fgMissed": "-1 every range (Yahoo 0)",
+      "patMissed": "-1 (Yahoo 0)",
+      "fgYds": "1 per 10 (Yahoo 0)",
+      "safety": "3 (Yahoo 2)",
+      "blockedKick": "3 (Yahoo 2)",
+      "kickPuntReturnTD": "4 (Yahoo 6)",
+      "pa14to20": "2 (Yahoo 1)",
+      "pa21to27": "1 (Yahoo 0)",
+      "pa28to34": "0 (Yahoo -1)"
+    }
   }
 }

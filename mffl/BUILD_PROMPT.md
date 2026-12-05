@@ -26,13 +26,14 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
 | Logos | Round emoji badges per team, swappable for images later. |
 | Settings page | Commissioner mode: everyone sees the rules; a switch lets the commissioner change scoring and watch standings and charts recalculate (on that device only in the demo). |
 | History | Champions by season. **PENDING:** list from the commissioner. |
-| League rules | Playoffs, waivers/FAAB, trade deadline, draft type, keepers, payouts. **PENDING:** from the commissioner. |
+| League rules | From Yahoo settings (in the data file): 14-week regular season; 8-team playoffs Weeks 15-17 with reseeding; rolling waivers; trade deadline Nov 28; offline draft; not a cash league, so no payouts on the site. |
 
 ## League facts (source of truth; never invent beyond these)
 
 - Data file: `mffl/data/league_2026_wk13.json`: 12 teams, standings through
   Week 12 (W-L, points for), and every roster (starters, bench, IR) as of Week 13.
-- Lineup: QB, RB, RB, WR, WR, TE, W/R/T FLEX, K, DEF; 5 bench; IR.
+- Lineup: QB, RB, RB, WR, WR, TE, W/R/T FLEX, K, DEF; 5 bench; 1 IR.
+- Full league settings and scoring (with Yahoo defaults for comparison): `settings` in the data file.
 - Scoring: full PPR. Pass yds 1/25, pass TD 4, INT -2; rush/rec yds 1/10, TD 6;
   reception 1; return yds 1/25, return TD 6; 2-pt 3; fumble lost -2.
   K: FG 1 point per 10 yards of distance, PAT 1, any missed FG or PAT -1.
