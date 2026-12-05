@@ -33,7 +33,10 @@ html = re.sub(r'<script src="([^"]+)"></script>', inline, html)
 icon = base64.b64encode((SITE / "icons" / "apple-touch-icon.png").read_bytes()).decode()
 html = html.replace('href="icons/apple-touch-icon.png"', 'href="data:image/png;base64,' + icon + '"')
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
+# Link-preview picture for the hosted preview (iMessage card).
+html = html.replace("</title>", '</title>\n<link rel="artifact-thumbnail" href="thumb.jpg">', 1)
 out = ROOT / "dist" / "mffl.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html)
+(ROOT / "dist" / "thumb.jpg").write_bytes((SITE / "og.jpg").read_bytes())
 print(f"wrote {SITE / 'js' / 'data.js'} and {out} ({len(html) // 1024} KB)")
