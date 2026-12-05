@@ -7,7 +7,8 @@ by the commissioner on 2026-12-05. Items marked **PENDING** are waiting on input
 
 A mobile-first fantasy football league website for MFFL, a 12-team league in
 its 16th season (currently on Yahoo). Phase 1 is a polished, clickable **demo**
-that pitches moving the league off Yahoo for the 2027 season. League mates
+whose home page is the pitch ("This is what MFFL could be": what is built, a
+Yahoo comparison, the roadmap, two ways to run 2027) and that pitches moving the league off Yahoo for the 2027 season. League mates
 open it from an iMessage link on their iPhones, so it must look better than
 Yahoo on a phone and show a clean preview card in iMessage. The edge over
 Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
@@ -19,13 +20,13 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
 | Scope | Demo first: real 2026 data built in, no logins, no live lineup setting. Logins and live scoring are phase 2. |
 | Address | Free, and about the league only: no personal name or username in the link. **PENDING:** final address (see "Hosting"). |
 | Names | Team names only. No owner names anywhere: site, data files or code. |
-| Weekly scores | Real: from Yahoo scoreboard screenshots, Weeks 1-12. **PENDING** |
+| Weekly scores | Real: from Yahoo scoreboard screenshots, Weeks 1-12 (in the data file). |
 | Player stats | Real 2026 NFL game-by-game stats, scored in MFFL scoring. |
 | Theme | Follows the phone's light/dark setting, with a toggle. |
 | Palette | Black, white, greys, light grey as the core. **Gold** is the single accent (leader, champion, key actions). Muted secondary colors only inside charts. |
 | Logos | Round emoji badges per team, swappable for images later. |
 | Settings page | Commissioner mode: everyone sees the rules; a switch lets the commissioner change scoring and watch standings and charts recalculate (on that device only in the demo). |
-| History | Champions by season. **PENDING:** list from the commissioner. |
+| History | Champions by season, from the commissioner. Former members are not named. **PENDING:** 2023 champion. |
 | League rules | From Yahoo settings (in the data file): 14-week regular season; 8-team playoffs Weeks 15-17 with reseeding; rolling waivers; trade deadline Nov 28; offline draft; not a cash league, so no payouts on the site. |
 
 ## League facts (source of truth; never invent beyond these)
@@ -40,8 +41,8 @@ Yahoo is **depth of stats**: charts, trends and bragging-rights numbers.
   DEF: sack 1, INT 2, fumble recovery 2, TD 6, safety 3, blocked kick 3,
   ST return TD 4; points allowed 0 = 10, 1-6 = 7, 7-13 = 4, 14-20 = 2,
   21-27 = 1, 28-34 = 0, 35+ = -4.
-- Rings: The Tribe 3, the saints 3, HardHittin'RyanC 3, No hamstrings 2,
-  Njigba please 2, The FN's 1. Never guess a ring count or champion.
+- Rings (current teams): The Tribe 3, HardHittin'RyanC 3, the saints 2,
+  No hamstrings 2, The FN's 1. 2023 is unconfirmed. Never guess a ring count or champion.
 
 ## Data rules
 
@@ -92,3 +93,10 @@ commissioner creates it, then the site moves there. **PENDING**
 The link opens from iMessage on an iPhone with a preview card, every page and
 chart works, the numbers match Yahoo, and it looks like a product, not a
 hobby project.
+
+## How to build and check
+
+`python3 mffl/build.py` writes `site/js/data.js` and `dist/mffl.html` (the
+whole site in one file). Open `site/index.html` or `dist/mffl.html` in a
+browser. Every page and click path was tested at iPhone size in light and
+dark mode before release.

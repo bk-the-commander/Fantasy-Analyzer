@@ -17,7 +17,8 @@
       "w": 8,
       "l": 4,
       "t": 0,
-      "pf": 1655.62
+      "pf": 1655.62,
+      "short": "Cornbreads"
     },
     {
       "id": "ryanc",
@@ -27,7 +28,8 @@
       "w": 8,
       "l": 4,
       "t": 0,
-      "pf": 1390.36
+      "pf": 1390.36,
+      "short": "RyanC"
     },
     {
       "id": "tribe",
@@ -37,47 +39,52 @@
       "w": 7,
       "l": 5,
       "t": 0,
-      "pf": 1577.36
+      "pf": 1577.36,
+      "short": "Tribe"
     },
     {
       "id": "njigba",
       "name": "Njigba please",
       "emoji": "👽",
-      "rings": 2,
+      "rings": 0,
       "w": 7,
       "l": 5,
       "t": 0,
-      "pf": 1486.74
+      "pf": 1486.74,
+      "short": "Njigba"
     },
     {
       "id": "fns",
       "name": "The FN's",
-      "emoji": null,
+      "emoji": "⚡",
       "rings": 1,
       "w": 7,
       "l": 5,
       "t": 0,
-      "pf": 1421.46
+      "pf": 1421.46,
+      "short": "FN's"
     },
     {
       "id": "phippadelphia",
       "name": "Phippadelphia",
-      "emoji": null,
+      "emoji": "🔔",
       "rings": 0,
       "w": 6,
       "l": 6,
       "t": 0,
-      "pf": 1529.02
+      "pf": 1529.02,
+      "short": "Phipp"
     },
     {
       "id": "saints",
       "name": "the saints",
-      "emoji": null,
-      "rings": 3,
+      "emoji": "😇",
+      "rings": 2,
       "w": 6,
       "l": 6,
       "t": 0,
-      "pf": 1481.98
+      "pf": 1481.98,
+      "short": "Saints"
     },
     {
       "id": "killerbs",
@@ -87,7 +94,8 @@
       "w": 6,
       "l": 6,
       "t": 0,
-      "pf": 1299.24
+      "pf": 1299.24,
+      "short": "Killer B's"
     },
     {
       "id": "woodfellas",
@@ -97,17 +105,19 @@
       "w": 5,
       "l": 7,
       "t": 0,
-      "pf": 1469.26
+      "pf": 1469.26,
+      "short": "Woodfellas"
     },
     {
       "id": "griddy",
       "name": "Griddy & Beau's",
-      "emoji": null,
+      "emoji": "🕺",
       "rings": 0,
       "w": 4,
       "l": 8,
       "t": 0,
-      "pf": 1499.34
+      "pf": 1499.34,
+      "short": "Griddy"
     },
     {
       "id": "metop",
@@ -117,20 +127,21 @@
       "w": 4,
       "l": 8,
       "t": 0,
-      "pf": 1297.2
+      "pf": 1297.2,
+      "short": "MeTop"
     },
     {
       "id": "nohamstrings",
       "name": "No hamstrings",
-      "emoji": null,
+      "emoji": "🦵",
       "rings": 2,
       "w": 4,
       "l": 8,
       "t": 0,
-      "pf": 1286.38
+      "pf": 1286.38,
+      "short": "No Hams"
     }
   ],
-  "ringsNote": "Njigba please's 2 rings were won before the team changed hands in Week 3 of 2026.",
   "rosters": {
     "nohamstrings": {
       "complete": true,
@@ -2070,5 +2081,77 @@
       "bProj": 127.57
     }
   ],
-  "matchupsNote": "Weeks 1-12 from Yahoo All Matchups screenshots (score and Yahoo projection). Njigba please was run by its previous owner in Weeks 1-3."
+  "matchupsNote": "Weeks 1-12 from Yahoo All Matchups screenshots (score and Yahoo projection). Njigba please was run by its previous owner in Weeks 1-3.",
+  "history": [
+    {
+      "year": 2011,
+      "champion": null,
+      "status": "former"
+    },
+    {
+      "year": 2012,
+      "champion": "saints"
+    },
+    {
+      "year": 2013,
+      "champion": "ryanc"
+    },
+    {
+      "year": 2014,
+      "champion": "saints"
+    },
+    {
+      "year": 2015,
+      "champion": "ryanc"
+    },
+    {
+      "year": 2016,
+      "champion": "nohamstrings"
+    },
+    {
+      "year": 2017,
+      "champion": null,
+      "status": "former"
+    },
+    {
+      "year": 2018,
+      "champion": null,
+      "status": "former"
+    },
+    {
+      "year": 2019,
+      "champion": "tribe"
+    },
+    {
+      "year": 2020,
+      "champion": "tribe"
+    },
+    {
+      "year": 2021,
+      "champion": "ryanc"
+    },
+    {
+      "year": 2022,
+      "champion": "nohamstrings"
+    },
+    {
+      "year": 2023,
+      "champion": null,
+      "status": "unknown"
+    },
+    {
+      "year": 2024,
+      "champion": "fns"
+    },
+    {
+      "year": 2025,
+      "champion": "tribe"
+    },
+    {
+      "year": 2026,
+      "champion": null,
+      "status": "current"
+    }
+  ],
+  "historyNote": "Champions from the commissioner, 2026-12-05. 2023 unconfirmed. Former members are not named."
 }

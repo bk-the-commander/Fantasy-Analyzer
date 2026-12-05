@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MFFL · This is what our league could be</title>
+<meta name="description" content="MFFL Season XVI: deep stats, power rankings, 16 seasons of history. A preview of the league site for 2027.">
+<meta property="og:title" content="MFFL · This is what our league could be">
+<meta property="og:description" content="Real 2026 stats, luck index, power rankings and 16 seasons of history. Tap in.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f2f2f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MFFL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='22' font-weight='900' text-anchor='middle' fill='%23dcb94e'%3EMFFL%3C/text%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint so dark mode never flashes white.
+  try { var m = JSON.parse(localStorage.getItem('mffl.theme')); if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m); } catch (e) {}
+</script>
+<style>
+/* MFFL: black, white and greys at the core; gold is the one accent. */
+:root {
+  color-scheme: light;
+  --page: #f2f2f0;
+  --surface: #ffffff;
+  --surface-2: #f6f6f5;
+  --surface-3: #ececea;
+  --ink: #0b0b0b;
+  --ink-2: #5c5c5c;
+  --ink-3: #8a8a8a;
+  --line: #e4e4e2;
+  --axis: #c2c2c2;
+  --gold: #9a7400;        /* marks */
+  --gold-text: #7a5c00;   /* text on light surfaces (>= 4.5:1) */
+  --gold-soft: #f4ecd4;
+  --mark: #3a3a3a;        /* single-series bars */
+  --mute: #b5b5b5;        /* de-emphasised teams */
+  --ref: #5c5c5c;
+  --good: #006c10;
+  --bad: #b3261e;
+  --warn-bg: #fbb315;
+  --crit-bg: #dc3c3d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --radius: 18px;
+  --nav-h: 64px;
+  --font: system-ui, -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --heat-0: #f4ecd4; --heat-1: #e9d9a6; --heat-2: #dcc274; --heat-3: #c9a646;
+  --heat-4: #ad8a22; --heat-5: #8a6c10; --heat-6: #5f4a06;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --page: #050505; --surface: #121212; --surface-2: #1a1a1a; --surface-3: #232323;
+    --ink: #f3f3f3; --ink-2: #a6a6a6; --ink-3: #777777; --line: #262626; --axis: #3c3c3c;
+    --gold: #b8901c; --gold-text: #dcb94e; --gold-soft: #2a2414;
+    --mark: #d6d6d6; --mute: #5a5a5a; --ref: #a6a6a6; --good: #53c556; --bad: #ff7b72;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --heat-0: #262113; --heat-1: #3d3313; --heat-2: #594a15; --heat-3: #7d6719;
+    --heat-4: #a3861f; --heat-5: #c9a63a; --heat-6: #ead17a;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #050505; --surface: #121212; --surface-2: #1a1a1a; --surface-3: #232323;
+  --ink: #f3f3f3; --ink-2: #a6a6a6; --ink-3: #777777; --line: #262626; --axis: #3c3c3c;
+  --gold: #b8901c; --gold-text: #dcb94e; --gold-soft: #2a2414;
+  --mark: #d6d6d6; --mute: #5a5a5a; --ref: #a6a6a6; --good: #53c556; --bad: #ff7b72;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --heat-0: #262113; --heat-1: #3d3313; --heat-2: #594a15; --heat-3: #7d6719;
+  --heat-4: #a3861f; --heat-5: #c9a63a; --heat-6: #ead17a;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink); font-family: var(--font);
+  font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--page) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in { max-width: 1080px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.brand { display: flex; align-items: baseline; gap: 6px; font-weight: 900; letter-spacing: -0.04em; font-size: 22px; }
+.brand .xvi { color: var(--gold-text); font-size: 13px; letter-spacing: 0.08em; font-weight: 800; }
+.topnav { display: none; gap: 4px; margin-left: 16px; }
+.topnav a { padding: 8px 12px; border-radius: 999px; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+.topnav a[aria-current='page'] { background: var(--ink); color: var(--page); }
+.top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line); font-size: 17px;
+}
+.me-btn { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 650; font-size: 14px; max-width: 46vw; }
+.me-btn .badge { width: 28px; height: 28px; font-size: 15px; }
+.me-btn span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Bottom nav (phone) ---------- */
+.botnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.botnav-in { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--nav-h); max-width: 560px; margin: 0 auto; }
+.botnav a, .botnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-3); font-size: 11px; font-weight: 650; letter-spacing: 0.01em; }
+.botnav svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.botnav [aria-current='page'] { color: var(--ink); }
+.botnav [aria-current='page'] svg { stroke: var(--ink); }
+.botnav [aria-current='page']::after { content: ''; width: 18px; height: 3px; border-radius: 3px; background: var(--gold); margin-top: 1px; }
+
+@media (min-width: 900px) {
+  .topnav { display: flex; }
+  .botnav { display: none; }
+  body { padding-bottom: 40px; }
+}
+
+/* ---------- Layout ---------- */
+main { max-width: 1080px; margin: 0 auto; padding: 16px 16px 24px; }
+.view { animation: fade 0.22s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view { animation: none; } }
+.grid { display: grid; gap: 14px; }
+@media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; min-width: 0; }
+.card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.card-h h2, .card-h h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.sub { color: var(--ink-2); font-size: 13px; margin: 2px 0 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; font-weight: 750; color: var(--ink-3); }
+.link { color: var(--gold-text); font-weight: 700; font-size: 13px; white-space: nowrap; padding: 6px 0; }
+.section-title { font-size: 26px; font-weight: 900; letter-spacing: -0.035em; margin: 6px 2px 2px; }
+.section-sub { color: var(--ink-2); margin: 0 2px 14px; font-size: 14px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #0b0b0b; color: #f3f3f3; border-radius: 24px; padding: 22px 20px 20px; position: relative; overflow: hidden;
+}
+:root[data-theme='dark'] .hero, :root:where(:not([data-theme='light'])) .hero { border: 1px solid #262626; }
+.hero::after {
+  content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%;
+  border: 1px solid rgba(220, 185, 78, 0.35); box-shadow: 0 0 0 28px rgba(220, 185, 78, 0.06), 0 0 0 56px rgba(220, 185, 78, 0.035);
+}
+.hero .eyebrow { color: #9a9a9a; }
+.hero h1 { margin: 6px 0 4px; font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -0.045em; }
+.hero h1 em { font-style: normal; color: #dcb94e; }
+.hero p { margin: 0; color: #bdbdbd; font-size: 14px; max-width: 34ch; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; position: relative; z-index: 1; }
+.hero-stat { background: rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 10px 12px; }
+.hero-stat b { display: block; font-size: 22px; font-weight: 850; letter-spacing: -0.03em; }
+.hero-stat span { font-size: 11px; color: #a6a6a6; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+
+/* ---------- Badges & chips ---------- */
+.badge {
+  width: 36px; height: 36px; border-radius: 999px; display: inline-grid; place-items: center; flex: none;
+  background: var(--surface-3); font-size: 19px; line-height: 1;
+}
+.badge.lg { width: 64px; height: 64px; font-size: 34px; }
+.badge.is-me { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--surface-3); color: var(--ink-2); white-space: nowrap; }
+.chip.gold { background: var(--gold-soft); color: var(--gold-text); }
+.chip.ink { background: var(--ink); color: var(--page); }
+.chip.warn { background: var(--warn-bg); color: #0b0b0b; }
+.chip.crit { background: var(--crit-bg); color: #fff; }
+.rings { color: var(--gold-text); font-weight: 800; font-size: 12px; letter-spacing: 0.02em; white-space: nowrap; }
+.wl { font-weight: 800; font-size: 12px; width: 22px; height: 22px; border-radius: 7px; display: inline-grid; place-items: center; }
+.wl.w { background: var(--ink); color: var(--page); }
+.wl.l { background: var(--surface-3); color: var(--ink-2); }
+.move { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.move.up { color: var(--good); } .move.down { color: var(--bad); } .move.flat { color: var(--ink-3); }
+
+/* ---------- Lists / tables ---------- */
+.list { display: flex; flex-direction: column; }
+.row-link { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid var(--line); min-height: 56px; }
+.row-link:first-child { border-top: 0; }
+.row-link:active { background: var(--surface-2); }
+.row-link .grow { flex: 1; min-width: 0; }
+.row-link .name { font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-link .meta { color: var(--ink-2); font-size: 12.5px; }
+.row-link .right { text-align: right; flex: none; }
+.row-link .big { font-weight: 850; font-size: 17px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.rank { width: 22px; text-align: center; font-weight: 850; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+.is-me-row .name { color: var(--gold-text); }
+.cutline { display: flex; align-items: center; gap: 10px; color: var(--gold-text); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 4px; }
+.cutline::before, .cutline::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.5; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.t th { text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 750; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; position: sticky; top: 0; background: var(--surface); }
+table.t td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t tr.is-me td { background: var(--gold-soft); }
+table.t tr.cut td { border-bottom: 2px solid var(--gold); }
+table.t td.team { font-weight: 700; }
+table.t td.team > * { vertical-align: middle; }
+table.t td.team .rank { display: inline-block; margin-right: 6px; }
+table.t td.team a { display: inline-flex; align-items: center; gap: 8px; }
+table.t td.team .chip { margin-left: 6px; }
+table.t .badge { width: 26px; height: 26px; font-size: 14px; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable[aria-sort]::after { content: ' ▾'; color: var(--gold-text); }
+th.sortable[aria-sort='ascending']::after { content: ' ▴'; }
+
+/* ---------- Stat tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile { background: var(--surface-2); border-radius: 14px; padding: 12px; }
+.tile .label { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.tile .value { font-size: 24px; font-weight: 850; letter-spacing: -0.03em; margin-top: 2px; }
+.tile .note { font-size: 12px; color: var(--ink-3); }
+
+/* ---------- Story cards ---------- */
+.stories { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 78%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 10px; margin: 0 -16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.stories::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .stories { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; padding: 2px 0 0; margin: 0; } }
+.story { scroll-snap-align: start; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
+.story .k { display: flex; align-items: center; gap: 8px; }
+.story .headline { font-size: 18px; font-weight: 850; letter-spacing: -0.025em; line-height: 1.2; }
+.story .fig { font-size: 30px; font-weight: 900; letter-spacing: -0.04em; margin-top: auto; }
+.story .fig small { font-size: 13px; color: var(--ink-2); font-weight: 650; letter-spacing: 0; margin-left: 4px; }
+
+/* ---------- Matchups ---------- */
+.weekbar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 16px 12px; margin: 0 -16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.weekbar::-webkit-scrollbar { display: none; }
+.weekbar a { flex: none; min-width: 44px; height: 40px; border-radius: 999px; display: grid; place-items: center; padding: 0 12px; background: var(--surface); border: 1px solid var(--line); font-weight: 750; font-size: 14px; color: var(--ink-2); }
+.weekbar a[aria-current='true'] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.mcard { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 6px 14px; }
+.mside { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.mside + .mside { border-top: 1px solid var(--line); }
+.mside .grow { flex: 1; min-width: 0; }
+.mside .name { font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mside .proj { font-size: 12px; color: var(--ink-3); }
+.mside .score { font-size: 22px; font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-align: right; }
+.mside.lose .score, .mside.lose .name { color: var(--ink-3); }
+.mside.win .score::before { content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 8px solid var(--gold); margin-right: 8px; vertical-align: middle; position: relative; top: -2px; }
+.mfoot { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 0 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); align-items: center; }
+
+/* ---------- Charts ---------- */
+.chart-box { position: relative; width: 100%; min-height: 40px; }
+svg.chart { display: block; overflow: visible; font-family: var(--font); }
+svg.chart text { fill: var(--ink-2); font-size: 11.5px; }
+svg.chart .tick { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg.chart .lbl { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+svg.chart .lbl-sm { fill: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+svg.chart .lbl-hl { fill: var(--gold-text); font-weight: 800; }
+svg.chart .val { fill: var(--ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+svg.chart .axis-title { fill: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+svg.chart .quad { fill: var(--ink-3); font-size: 11px; font-weight: 700; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .axis { stroke: var(--axis); stroke-width: 1; }
+svg.chart .mark { fill: var(--mark); }
+svg.chart .mark-mute { fill: var(--mute); }
+svg.chart .mark-hl { fill: var(--gold); }
+svg.chart .hit { fill: transparent; }
+svg.chart .row:hover .hit, svg.chart .row:focus .hit { fill: var(--surface-2); }
+svg.chart .line-mute { fill: none; stroke: var(--mute); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
+svg.chart .line-ref { fill: none; stroke: var(--ref); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg.chart .line-hl { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+svg.chart .dot { fill: var(--mark); stroke: var(--surface); stroke-width: 2; }
+svg.chart .dot-hl { fill: var(--gold); stroke: var(--surface); stroke-width: 2; }
+svg.chart .band { fill: transparent; }
+svg.chart .band:hover, svg.chart .band.on { fill: var(--ink); fill-opacity: 0.05; }
+svg.chart .cell { stroke: none; }
+svg.chart .loss-dot { pointer-events: none; }
+svg.chart .row-ring { fill: none; stroke: var(--gold); stroke-width: 2; pointer-events: none; }
+svg.chart .range { stroke: var(--mute); stroke-width: 3; stroke-linecap: round; }
+svg.chart .range-hl { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+svg.chart .slope { stroke: var(--mute); stroke-width: 1.5; }
+svg.chart .slope-big { stroke: var(--mark); stroke-width: 2; }
+svg.chart .slope-hl { stroke: var(--gold); stroke-width: 3; }
+.spark { display: block; }
+.spark-line { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin: 4px 0 10px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.legend i.sq { width: 10px; height: 10px; border-radius: 3px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-3); margin-top: 8px; }
+.scale .bar { flex: 1; max-width: 200px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--heat-0), var(--heat-2), var(--heat-4), var(--heat-6)); }
+.toggle-table { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; background: var(--surface-2); }
+.toggle-table[aria-expanded='true'] { background: var(--ink); color: var(--page); }
+.chart-table { margin-top: 10px; }
+.chart-table[hidden] { display: none; }
+
+.tooltip {
+  position: fixed; z-index: 60; pointer-events: none; max-width: 240px;
+  background: var(--ink); color: var(--page); border-radius: 12px; padding: 8px 11px; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22); opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
+}
+.tooltip.on { opacity: 1; transform: none; }
+.tooltip b { font-weight: 800; }
+.tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tooltip .tt-muted { opacity: 0.7; }
+
+/* ---------- Filter row ---------- */
+.filters { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; flex-wrap: wrap; }
+.select { position: relative; }
+.select select { appearance: none; -webkit-appearance: none; font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; height: 40px; padding: 0 36px 0 14px; }
+.select::after { content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; font-size: 12px; }
+.seg { display: inline-flex; background: var(--surface-3); border-radius: 999px; padding: 3px; }
+.seg button { height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--ink-2); }
+.seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+
+/* ---------- Sheet (team picker / more) ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 70; opacity: 0; transition: opacity 0.2s; }
+.scrim.on { opacity: 1; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--surface); border-radius: 24px 24px 0 0;
+  max-height: 86vh; overflow: auto; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  transform: translateY(100%); transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-width: 560px; margin: 0 auto;
+}
+.sheet.on { transform: none; }
+@media (min-width: 900px) { .sheet { bottom: auto; top: 50%; border-radius: 24px; transform: translateY(-46%) scale(0.98); opacity: 0; transition: opacity 0.2s, transform 0.2s; } .sheet.on { transform: translateY(-50%); opacity: 1; } }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--surface-3); margin: 6px auto 12px; }
+.sheet h2 { font-size: 20px; font-weight: 850; letter-spacing: -0.03em; margin: 0 0 2px; }
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.pick { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--surface-2); text-align: left; font-weight: 700; font-size: 14px; min-height: 56px; }
+.pick[aria-pressed='true'] { background: var(--gold-soft); color: var(--gold-text); box-shadow: inset 0 0 0 2px var(--gold); }
+.pick .badge { width: 32px; height: 32px; font-size: 17px; background: var(--surface); }
+.more-list a { display: flex; align-items: center; gap: 14px; padding: 14px 6px; border-top: 1px solid var(--line); font-weight: 700; font-size: 16px; }
+.more-list a:first-child { border-top: 0; }
+.more-list .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; font-size: 18px; }
+.more-list small { display: block; color: var(--ink-2); font-weight: 500; font-size: 12.5px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--page); font-weight: 750; font-size: 14px; }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+
+/* ---------- Team page ---------- */
+.team-head { display: flex; gap: 14px; align-items: center; }
+.team-head h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; }
+.team-head .meta { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.roster-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.roster-row:first-child { border-top: 0; }
+.slot { width: 44px; flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-3); }
+.roster-row .p { flex: 1; font-weight: 650; min-width: 0; }
+.roster-row .nfl { color: var(--ink-3); font-size: 12px; font-weight: 600; margin-left: 4px; }
+.roster-group { margin-top: 12px; }
+
+/* ---------- History ---------- */
+.timeline { display: flex; flex-direction: column; }
+.tl-row { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--line); min-height: 54px; }
+.tl-row:first-child { border-top: 0; }
+.tl-year { width: 56px; flex: none; }
+.tl-year b { display: block; font-weight: 850; font-variant-numeric: tabular-nums; }
+.tl-year span { font-size: 11px; color: var(--ink-3); font-weight: 700; letter-spacing: 0.08em; }
+.tl-row .muted { color: var(--ink-3); font-style: italic; }
+.ring-row { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--line); }
+.ring-row:first-child { border-top: 0; }
+.ring-icons { display: flex; gap: 4px; margin-left: auto; }
+.ring-icons i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--gold); display: inline-block; }
+
+/* ---------- Settings ---------- */
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 0; }
+.kv > div { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.kv > div:nth-child(-n + 2) { border-top: 0; }
+.kv > div:nth-child(even) { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kv .def { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.switch input { appearance: none; -webkit-appearance: none; width: 52px; height: 32px; border-radius: 999px; background: var(--surface-3); position: relative; flex: none; cursor: pointer; transition: background 0.2s; }
+.switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
+.switch input:checked { background: var(--gold); }
+.switch input:checked::after { transform: translateX(20px); }
+.commish { border: 2px solid var(--gold); }
+
+.empty { text-align: center; color: var(--ink-2); padding: 30px 10px; }
+.foot { max-width: 1080px; margin: 10px auto 0; padding: 0 16px 20px; color: var(--ink-3); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.notice { background: var(--gold-soft); color: var(--gold-text); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 600; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Pitch (home) ---------- */
+.btn.gold { background: #dcb94e; color: #0b0b0b; }
+.btn.sm { height: 36px; padding: 0 14px; font-size: 13px; flex: none; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+.btn.hero-ghost { background: rgba(255, 255, 255, 0.1); color: #f3f3f3; }
+.pitch-h { margin: 36px 2px 14px; }
+.pitch-h h2 { margin: 6px 0 4px; font-size: 27px; line-height: 1.12; font-weight: 900; letter-spacing: -0.04em; max-width: 22ch; }
+.pitch-h p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.eyebrow.gold-e { color: var(--gold-text); }
+.compare { padding: 6px 16px; }
+.compare-h, .compare-r { display: grid; grid-template-columns: 1fr 58px 58px; gap: 8px; align-items: center; }
+.compare-h { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 10px 0 8px; text-align: center; }
+.compare-h .me { color: var(--gold-text); }
+.compare-r { padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.compare-r > span:not(:first-child) { text-align: center; }
+.compare-r .me, .compare-h .me { background: var(--gold-soft); border-radius: 8px; padding: 4px 0; }
+.ck { font-weight: 900; font-size: 15px; }
+.ck.yes { color: var(--gold-text); }
+.ck.no { color: var(--ink-3); }
+.ck.part { font-size: 11px; color: var(--ink-2); font-weight: 700; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) { .features { grid-template-columns: repeat(3, 1fr); } }
+.feature { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 4px; min-height: 160px; }
+a.feature:active { transform: scale(0.985); }
+.f-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--surface-3); display: grid; place-items: center; font-size: 19px; flex: none; margin-bottom: 4px; }
+.f-t { font-weight: 850; letter-spacing: -0.02em; font-size: 15.5px; }
+.f-d { color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+.f-go { margin-top: auto; padding-top: 6px; color: var(--gold-text); font-weight: 750; font-size: 13px; }
+.road { display: grid; gap: 14px; }
+@media (min-width: 900px) { .road { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+.phase { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.phase-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.phase-h .phase-n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--page); display: grid; place-items: center; font-weight: 900; flex: none; }
+.phase-h b { display: block; font-size: 18px; font-weight: 900; letter-spacing: -0.03em; }
+.phase-h span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.pi { display: flex; gap: 12px; padding: 12px 0 2px; border-top: 1px solid var(--line); margin-top: 10px; }
+.pi .f-ico { width: 34px; height: 34px; font-size: 17px; margin: 0; }
+.pi b { display: block; font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; }
+.pi span:not(.f-ico) { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+.option h3 { font-size: 18px; font-weight: 850; letter-spacing: -0.025em; margin: 10px 0 6px; line-height: 1.2; }
+.option p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.cta { margin-top: 36px; background: #0b0b0b; color: #f3f3f3; border-radius: 24px; padding: 30px 20px; text-align: center; }
+:root[data-theme='dark'] .cta, :root:where(:not([data-theme='light'])) .cta { border: 1px solid #262626; }
+.cta .eyebrow { color: #9a9a9a; }
+.cta h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.045em; margin: 6px 0; }
+.cta p { color: #bdbdbd; margin: 0 auto; max-width: 36ch; font-size: 14.5px; }
+td.pos { color: var(--good); font-weight: 700; }
+td.neg { color: var(--bad); font-weight: 700; }
+.row-link .name, .row-link .meta, .mside .name, .mside .proj { display: block; }
+.compare-r > span:nth-child(2) .ck.yes { color: var(--ink-2); }
+.tl-row > a, .tl-row > span:not(.chip):not(.badge) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-row .chip { flex: none; }
+
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">MFFL needs JavaScript turned on.</p></noscript>
+<script>
+window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Yahoo screenshots supplied by the commissioner, Week 13 (before Sunday games)","notes":["No owner names anywhere: the site shows team names only.","Standings are through Week 12 (12 games played).","All 12 rosters supplied (Week 13, before Sunday games)."],"teams":[{"id":"cornbreads","name":"Cornbreads","emoji":"🌽","rings":0,"w":8,"l":4,"t":0,"pf":1655.62,"short":"Cornbreads"},{"id":"ryanc","name":"HardHittin'RyanC","emoji":"💥","rings":3,"w":8,"l":4,"t":0,"pf":1390.36,"short":"RyanC"},{"id":"tribe","name":"The Tribe","emoji":"🦅","rings":3,"w":7,"l":5,"t":0,"pf":1577.36,"short":"Tribe"},{"id":"njigba","name":"Njigba please","emoji":"👽","rings":0,"w":7,"l":5,"t":0,"pf":1486.74,"short":"Njigba"},{"id":"fns","name":"The FN's","emoji":"⚡","rings":1,"w":7,"l":5,"t":0,"pf":1421.46,"short":"FN's"},{"id":"phippadelphia","name":"Phippadelphia","emoji":"🔔","rings":0,"w":6,"l":6,"t":0,"pf":1529.02,"short":"Phipp"},{"id":"saints","name":"the saints","emoji":"😇","rings":2,"w":6,"l":6,"t":0,"pf":1481.98,"short":"Saints"},{"id":"killerbs","name":"Killer B's","emoji":"🐝","rings":0,"w":6,"l":6,"t":0,"pf":1299.24,"short":"Killer B's"},{"id":"woodfellas","name":"Woodfellas","emoji":"🍝","rings":0,"w":5,"l":7,"t":0,"pf":1469.26,"short":"Woodfellas"},{"id":"griddy","name":"Griddy & Beau's","emoji":"🕺","rings":0,"w":4,"l":8,"t":0,"pf":1499.34,"short":"Griddy"},{"id":"metop","name":"MeTopTerriBottom","emoji":"🤪","rings":0,"w":4,"l":8,"t":0,"pf":1297.2,"short":"MeTop"},{"id":"nohamstrings","name":"No hamstrings","emoji":"🦵","rings":2,"w":4,"l":8,"t":0,"pf":1286.38,"short":"No Hams"}],"rosters":{"nohamstrings":{"complete":true,"starters":[{"slot":"QB","name":"C. Williams","pos":"QB","nfl":"CHI"},{"slot":"RB","name":"D. Montgomery","pos":"RB","nfl":"HOU"},{"slot":"RB","name":"J. Mason","pos":"RB","nfl":"MIN"},{"slot":"WR","name":"L. Burden III","pos":"WR","nfl":"CHI"},{"slot":"WR","name":"T. Dell","pos":"WR","nfl":"HOU","status":"Q"},{"slot":"TE","name":"T. Hockenson","pos":"TE","nfl":"MIN"},{"slot":"FLEX","name":"D. Vele","pos":"WR","nfl":"NO"},{"slot":"K","name":"C. Little","pos":"K","nfl":"JAX"},{"slot":"DEF","name":"Vikings","pos":"DEF","nfl":"MIN"}],"bench":[{"name":"D. Henry","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"D. Boston","pos":"WR","nfl":"CLE","status":"Q"},{"name":"K. Pitts Sr.","pos":"TE","nfl":"ATL"},{"name":"C. Kiner","pos":"RB","nfl":"NE"},{"name":"J. Addison","pos":"WR","nfl":"MIN","status":"Q"}],"ir":[{"name":"J. Love","pos":"RB","nfl":"ARI","status":"IR-R"}]},"metop":{"complete":true,"starters":[{"slot":"QB","name":"B. Purdy","pos":"QB","nfl":"SF","status":"Q"},{"slot":"RB","name":"S. Barkley","pos":"RB","nfl":"PHI"},{"slot":"RB","name":"C. Rodriguez Jr.","pos":"RB","nfl":"JAX"},{"slot":"WR","name":"D. Smith","pos":"WR","nfl":"PHI","status":"Q"},{"slot":"WR","name":"K. Concepcion Jr.","pos":"WR","nfl":"CLE"},{"slot":"TE","name":"S. Roush","pos":"TE","nfl":"CHI"},{"slot":"FLEX","name":"A. Jones Sr.","pos":"RB","nfl":"MIN"},{"slot":"K","name":"C. Boswell","pos":"K","nfl":"PIT"},{"slot":"DEF","name":"Eagles","pos":"DEF","nfl":"PHI"}],"bench":[{"name":"A. Jeanty","pos":"RB","nfl":"LV","status":"BYE"},{"name":"G. Wilson","pos":"WR","nfl":"NYJ","status":"BYE"},{"name":"J. Milton","pos":"QB","nfl":"PHI"},{"name":"T. Warren","pos":"TE","nfl":"IND","status":"BYE"},{"name":"W. Shipley","pos":"RB","nfl":"PHI"}],"ir":[{"name":"T. Bigsby","pos":"RB","nfl":"PHI","status":"IR-R"}]},"griddy":{"complete":true,"starters":[{"slot":"QB","name":"C. Ward","pos":"QB","nfl":"TEN"},{"slot":"RB","name":"C. Hubbard","pos":"RB","nfl":"CAR"},{"slot":"RB","name":"T. Etienne Jr.","pos":"RB","nfl":"NO"},{"slot":"WR","name":"J. Williams","pos":"WR","nfl":"DET"},{"slot":"WR","name":"N. Collins","pos":"WR","nfl":"HOU"},{"slot":"TE","name":"H. Fannin Jr.","pos":"TE","nfl":"CLE","status":"Q"},{"slot":"FLEX","name":"T. Higgins","pos":"WR","nfl":"CIN","status":"Q"},{"slot":"K","name":"D. Stevens","pos":"K","nfl":"WAS"},{"slot":"DEF","name":"Broncos","pos":"DEF","nfl":"DEN"}],"bench":[{"name":"J. Taylor","pos":"RB","nfl":"IND","status":"BYE"},{"name":"D. Goedert","pos":"TE","nfl":"PHI","status":"O"},{"name":"G. Bernard","pos":"WR","nfl":"PIT"},{"name":"K. Monangai","pos":"RB","nfl":"CHI"},{"name":"S. McGowan","pos":"RB","nfl":"IND","status":"O"}],"ir":[]},"woodfellas":{"complete":true,"starters":[{"slot":"QB","name":"T. Lawrence","pos":"QB","nfl":"JAX"},{"slot":"RB","name":"O. Hampton","pos":"RB","nfl":"LAC"},{"slot":"RB","name":"D. Swift","pos":"RB","nfl":"CHI"},{"slot":"WR","name":"J. Jefferson","pos":"WR","nfl":"MIN"},{"slot":"WR","name":"C. Watson","pos":"WR","nfl":"GB","status":"Q"},{"slot":"TE","name":"T. Kelce","pos":"TE","nfl":"KC"},{"slot":"FLEX","name":"T. Allgeier","pos":"RB","nfl":"ARI"},{"slot":"K","name":"T. Bass","pos":"K","nfl":"BUF"},{"slot":"DEF","name":"Buccaneers","pos":"DEF","nfl":"TB"}],"bench":[{"name":"Z. Flowers","pos":"WR","nfl":"BAL","status":"BYE"},{"name":"D. Samuel Sr.","pos":"WR","nfl":"SF","status":"O"},{"name":"K. Allen","pos":"WR","nfl":"SF"},{"name":"K. Vidal","pos":"RB","nfl":"LAC","status":"O"},{"name":"S. Perine","pos":"RB","nfl":"CIN"}],"ir":[{"name":"R. Harvey","pos":"RB","nfl":"DEN","status":"IR-R"}]},"killerbs":{"complete":true,"starters":[{"slot":"QB","name":"J. Love","pos":"QB","nfl":"GB"},{"slot":"RB","name":"C. McCaffrey","pos":"RB","nfl":"SF"},{"slot":"RB","name":"J. Price","pos":"RB","nfl":"SEA","status":"Q"},{"slot":"WR","name":"M. Nabers","pos":"WR","nfl":"NYG","status":"Q"},{"slot":"WR","name":"S. Diggs","pos":"WR","nfl":"WAS"},{"slot":"TE","name":"A. Barner","pos":"TE","nfl":"SEA"},{"slot":"FLEX","name":"J. Jacobs","pos":"RB","nfl":"GB","status":"Q"},{"slot":"K","name":"C. McLaughlin","pos":"K","nfl":"TB"},{"slot":"DEF","name":"49ers","pos":"DEF","nfl":"SF"}],"bench":[{"name":"C. Loveland","pos":"TE","nfl":"CHI","status":"O"},{"name":"K. Shakir","pos":"WR","nfl":"BUF"},{"name":"W. Marks","pos":"RB","nfl":"HOU"},{"name":"B. Aiyuk","pos":"WR","nfl":"WAS","status":"NA"},{"name":"Seahawks","pos":"DEF","nfl":"SEA"}],"ir":[{"name":"A. Brown","pos":"WR","nfl":"NE","status":"IR"}]},"saints":{"complete":true,"starters":[{"slot":"QB","name":"J. Allen","pos":"QB","nfl":"BUF"},{"slot":"RB","name":"B. Robinson","pos":"RB","nfl":"ATL"},{"slot":"RB","name":"D. Singletary","pos":"RB","nfl":"NYG"},{"slot":"WR","name":"M. Golden","pos":"WR","nfl":"GB","status":"Q"},{"slot":"WR","name":"J. Cameron","pos":"WR","nfl":"JAX"},{"slot":"TE","name":"T. McBride","pos":"TE","nfl":"ARI"},{"slot":"FLEX","name":"R. Dowdle","pos":"RB","nfl":"PIT"},{"slot":"K","name":"C. Santos","pos":"K","nfl":"CHI"},{"slot":"DEF","name":"Bengals","pos":"DEF","nfl":"CIN"}],"bench":[{"name":"C. Skattebo","pos":"RB","nfl":"NYG","status":"O"},{"name":"C. Douglas","pos":"WR","nfl":"MIA"},{"name":"P. Washington","pos":"WR","nfl":"JAX","status":"O"},{"name":"D. Sampson","pos":"RB","nfl":"CLE"},{"name":"M. Fields","pos":"WR","nfl":"NYG"}],"ir":[{"name":"R. Doubs","pos":"WR","nfl":"NE","status":"IR-R"}]},"phippadelphia":{"complete":true,"starters":[{"slot":"QB","name":"C. Stroud","pos":"QB","nfl":"HOU"},{"slot":"RB","name":"B. Irving","pos":"RB","nfl":"TB"},{"slot":"RB","name":"K. Walker III","pos":"RB","nfl":"KC"},{"slot":"WR","name":"A. St. Brown","pos":"WR","nfl":"DET"},{"slot":"WR","name":"C. Olave","pos":"WR","nfl":"NO"},{"slot":"TE","name":"S. LaPorta","pos":"TE","nfl":"DET"},{"slot":"FLEX","name":"Z. Charbonnet","pos":"RB","nfl":"SEA"},{"slot":"K","name":"J. Myers","pos":"K","nfl":"SEA"},{"slot":"DEF","name":"Cowboys","pos":"DEF","nfl":"DAL"}],"bench":[{"name":"O. Gordon II","pos":"RB","nfl":"MIA"},{"name":"J. Croskey-Merritt","pos":"RB","nfl":"WAS"},{"name":"D. Metcalf","pos":"WR","nfl":"PIT"},{"name":"K. Cousins","pos":"QB","nfl":"MIN"},{"name":"S. Shrader","pos":"K","nfl":"IND","status":"BYE"}],"ir":[{"name":"B. Robinson Jr.","pos":"RB","nfl":"ATL","status":"IR"}]},"fns":{"complete":true,"starters":[{"slot":"QB","name":"P. Mahomes","pos":"QB","nfl":"KC"},{"slot":"RB","name":"J. Cook III","pos":"RB","nfl":"BUF"},{"slot":"RB","name":"E. Johnson","pos":"RB","nfl":"KC"},{"slot":"WR","name":"T. McMillan","pos":"WR","nfl":"CAR"},{"slot":"WR","name":"R. Odunze","pos":"WR","nfl":"CHI"},{"slot":"TE","name":"G. Kittle","pos":"TE","nfl":"SF"},{"slot":"FLEX","name":"Q. Judkins","pos":"RB","nfl":"CLE"},{"slot":"K","name":"B. Aubrey","pos":"K","nfl":"DAL"},{"slot":"DEF","name":"Texans","pos":"DEF","nfl":"HOU"}],"bench":[{"name":"J. Waddle","pos":"WR","nfl":"DEN"},{"name":"J. Downs","pos":"WR","nfl":"KC"},{"name":"J. Coker","pos":"WR","nfl":"CAR"},{"name":"M. Lemon","pos":"WR","nfl":"PHI"},{"name":"S. Tucker","pos":"RB","nfl":"TB"}],"ir":[{"name":"K. Gainwell","pos":"RB","nfl":"TB","status":"IR"}]},"tribe":{"complete":true,"starters":[{"slot":"QB","name":"D. Prescott","pos":"QB","nfl":"DAL"},{"slot":"RB","name":"B. Corum","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"J. Warren","pos":"RB","nfl":"PIT"},{"slot":"WR","name":"C. Lamb","pos":"WR","nfl":"DAL"},{"slot":"WR","name":"R. Rice","pos":"WR","nfl":"KC"},{"slot":"TE","name":"I. Likely","pos":"TE","nfl":"NYG"},{"slot":"FLEX","name":"C. Brown","pos":"RB","nfl":"CIN"},{"slot":"K","name":"D. Zvada","pos":"K","nfl":"NYG"},{"slot":"DEF","name":"Packers","pos":"DEF","nfl":"GB"}],"bench":[{"name":"L. McConkey","pos":"WR","nfl":"LAC"},{"name":"K. Mumpfield","pos":"WR","nfl":"LAR"},{"name":"M. Harrison Jr.","pos":"WR","nfl":"HOU","status":"Q"},{"name":"T. Tracy Jr.","pos":"RB","nfl":"NYG","status":"IR-R"},{"name":"Bears","pos":"DEF","nfl":"CHI"}],"ir":[{"name":"B. Tuten","pos":"RB","nfl":"JAX","status":"O"}]},"cornbreads":{"complete":true,"starters":[{"slot":"QB","name":"J. Burrow","pos":"QB","nfl":"CIN","status":"Q"},{"slot":"RB","name":"J. Gibbs","pos":"RB","nfl":"DET"},{"slot":"RB","name":"T. Pollard","pos":"RB","nfl":"TEN"},{"slot":"WR","name":"M. Evans","pos":"WR","nfl":"SF","status":"Q"},{"slot":"WR","name":"D. London","pos":"WR","nfl":"ATL"},{"slot":"TE","name":"C. Okonkwo","pos":"TE","nfl":"WAS"},{"slot":"FLEX","name":"M. Hollins","pos":"WR","nfl":"NE"},{"slot":"K","name":"K. Fairbairn","pos":"K","nfl":"HOU"},{"slot":"DEF","name":"Patriots","pos":"DEF","nfl":"NE"}],"bench":[{"name":"D. Kincaid","pos":"TE","nfl":"BUF"},{"name":"B. Hall","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"B. Allen","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"M. Stafford","pos":"QB","nfl":"LAR","status":"Q"},{"name":"M. Gesicki","pos":"TE","nfl":"CIN"}],"ir":[{"name":"D. Adams","pos":"WR","nfl":"LAR","status":"IR"}]},"ryanc":{"complete":true,"starters":[{"slot":"QB","name":"S. Darnold","pos":"QB","nfl":"SEA"},{"slot":"RB","name":"J. Williams","pos":"RB","nfl":"DAL"},{"slot":"RB","name":"J. Coleman","pos":"RB","nfl":"DEN"},{"slot":"WR","name":"J. Chase","pos":"WR","nfl":"CIN"},{"slot":"WR","name":"C. Tate","pos":"WR","nfl":"TEN","status":"Q"},{"slot":"TE","name":"H. Henry","pos":"TE","nfl":"NE"},{"slot":"FLEX","name":"J. Tyson","pos":"WR","nfl":"NO"},{"slot":"K","name":"W. Reichard","pos":"K","nfl":"MIN"},{"slot":"DEF","name":"Bills","pos":"DEF","nfl":"BUF"}],"bench":[{"name":"J. Meyers","pos":"WR","nfl":"JAX"},{"name":"B. Bowers","pos":"TE","nfl":"LV","status":"O"},{"name":"D. Maye","pos":"QB","nfl":"NE","status":"O"},{"name":"R. White","pos":"RB","nfl":"WAS"},{"name":"E. Egbuka","pos":"WR","nfl":"TB"}],"ir":[]},"njigba":{"complete":true,"starters":[{"slot":"QB","name":"J. Daniels","pos":"QB","nfl":"WAS"},{"slot":"RB","name":"K. Williams","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"R. Stevenson","pos":"RB","nfl":"NE"},{"slot":"WR","name":"J. Smith-Njigba","pos":"WR","nfl":"SEA"},{"slot":"WR","name":"G. Pickens","pos":"WR","nfl":"DAL"},{"slot":"TE","name":"T. Kraft","pos":"TE","nfl":"GB"},{"slot":"FLEX","name":"D. Moore","pos":"WR","nfl":"BUF"},{"slot":"K","name":"J. Bates","pos":"K","nfl":"DET"},{"slot":"DEF","name":"Panthers","pos":"DEF","nfl":"CAR"}],"bench":[{"name":"B. Strange","pos":"TE","nfl":"JAX","status":"O"},{"name":"J. Hill","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"K. Black","pos":"RB","nfl":"SF"},{"name":"J. Goff","pos":"QB","nfl":"DET"},{"name":"E. Ayomanor","pos":"WR","nfl":"TEN"}],"ir":[{"name":"D. Stribling","pos":"WR","nfl":"SF","status":"IR"}]}},"settings":{"format":"Head-to-head points, 12 teams, no divisions, scoring starts Week 1","regularSeasonWeeks":14,"playoffs":{"teams":8,"weeks":[15,16,17],"endsOn":"2027-01-04","reseeding":true,"tiebreaker":"Best regular-season record vs opponent, then wins","lockEliminatedTeams":false,"playMedian":false,"playSecondOpponent":false},"roster":{"starters":["QB","WR","WR","RB","RB","TE","W/R/T","K","DEF"],"bench":5,"ir":1},"draft":{"type":"Offline","date":"2026-09-08T22:02:00-04:00","pickTrades":false},"trades":{"maxPerSeason":null,"deadline":"2026-11-28","review":"None"},"waivers":{"type":"Continual rolling list","period":"1 day","weekly":"Game time - Tuesday","maxAcquisitionsSeason":null,"maxAcquisitionsWeek":null,"injuredDirectToIR":true,"postDraftPlayers":"Free agents"},"cash":false,"fractionalPoints":true,"negativePoints":true,"lockBenchedPlayers":false,"scoring":{"offense":{"passYdsPerPoint":25,"passTD":4,"int":-2,"rushYdsPerPoint":10,"rushTD":6,"reception":1,"recYdsPerPoint":10,"recTD":6,"returnYdsPerPoint":25,"returnTD":6,"twoPoint":3,"fumbleLost":-2,"offFumbleReturnTD":6},"kicker":{"fgYdsPerPoint":10,"fgMissedAnyDistance":-1,"patMade":1,"patMissed":-1},"defense":{"sack":1,"int":2,"fumbleRecovery":2,"td":6,"safety":3,"blockedKick":3,"kickPuntReturnTD":4,"extraPointReturned":2,"pointsAllowed":[{"range":"0","pts":10},{"range":"1-6","pts":7},{"range":"7-13","pts":4},{"range":"14-20","pts":2},{"range":"21-27","pts":1},{"range":"28-34","pts":0},{"range":"35+","pts":-4}]}},"vsYahooDefault":{"int":"-2 (Yahoo -1)","reception":"1 (Yahoo 0.5)","twoPoint":"3 (Yahoo 2)","returnYds":"1 per 25 (Yahoo 0)","fgMissed":"-1 every range (Yahoo 0)","patMissed":"-1 (Yahoo 0)","fgYds":"1 per 10 (Yahoo 0)","safety":"3 (Yahoo 2)","blockedKick":"3 (Yahoo 2)","kickPuntReturnTD":"4 (Yahoo 6)","pa14to20":"2 (Yahoo 1)","pa21to27":"1 (Yahoo 0)","pa28to34":"0 (Yahoo -1)"}},"matchups":[{"week":1,"a":"tribe","aPts":165.5,"aProj":121.5,"b":"phippadelphia","bPts":153.82,"bProj":126.39},{"week":1,"a":"fns","aPts":72.84,"aProj":120.27,"b":"ryanc","bPts":69.5,"bProj":121.37},{"week":1,"a":"griddy","aPts":115.06,"aProj":124.52,"b":"nohamstrings","bPts":153.06,"bProj":118.97},{"week":1,"a":"metop","aPts":83.22,"aProj":120.93,"b":"saints","bPts":160.56,"bProj":120.27},{"week":1,"a":"cornbreads","aPts":129.36,"aProj":123.89,"b":"woodfellas","bPts":176.6,"bProj":119.97},{"week":1,"a":"killerbs","aPts":103.16,"aProj":105.35,"b":"njigba","bPts":119.16,"bProj":120.44},{"week":2,"a":"tribe","aPts":150.86,"aProj":116.89,"b":"njigba","bPts":109.44,"bProj":125.37},{"week":2,"a":"fns","aPts":147.78,"aProj":120.71,"b":"saints","bPts":129.3,"bProj":128.17},{"week":2,"a":"killerbs","aPts":86.74,"aProj":123.09,"b":"ryanc","bPts":84.32,"bProj":113.39},{"week":2,"a":"cornbreads","aPts":171.98,"aProj":126.4,"b":"nohamstrings","bPts":63.16,"bProj":107.5},{"week":2,"a":"metop","aPts":118.08,"aProj":120.6,"b":"griddy","bPts":103.68,"bProj":111.16},{"week":2,"a":"phippadelphia","aPts":142.66,"aProj":125.88,"b":"woodfellas","bPts":101.92,"bProj":112.35},{"week":3,"a":"tribe","aPts":117.14,"aProj":124.54,"b":"ryanc","bPts":118.26,"bProj":112.95},{"week":3,"a":"fns","aPts":102.14,"aProj":107.69,"b":"metop","bPts":127.08,"bProj":125.51},{"week":3,"a":"phippadelphia","aPts":117.82,"aProj":127.87,"b":"nohamstrings","bPts":105.7,"bProj":113.5},{"week":3,"a":"griddy","aPts":128.14,"aProj":103.69,"b":"cornbreads","bPts":139.5,"bProj":127.1},{"week":3,"a":"njigba","aPts":120.24,"aProj":99.09,"b":"woodfellas","bPts":100.24,"bProj":119.02},{"week":3,"a":"killerbs","aPts":82.84,"aProj":116.19,"b":"saints","bPts":139.16,"bProj":132.52},{"week":4,"a":"tribe","aPts":130.7,"aProj":127.22,"b":"saints","bPts":103.94,"bProj":136.72},{"week":4,"a":"fns","aPts":167.0,"aProj":123.84,"b":"griddy","bPts":167.86,"bProj":129.89},{"week":4,"a":"ryanc","aPts":117.56,"aProj":111.88,"b":"woodfellas","bPts":108.24,"bProj":117.48},{"week":4,"a":"njigba","aPts":133.28,"aProj":121.78,"b":"nohamstrings","bPts":104.34,"bProj":127.77},{"week":4,"a":"phippadelphia","aPts":145.12,"aProj":124.76,"b":"cornbreads","bPts":95.58,"bProj":122.87},{"week":4,"a":"metop","aPts":88.72,"aProj":114.57,"b":"killerbs","bPts":104.72,"bProj":113.85},{"week":5,"a":"tribe","aPts":119.44,"aProj":128.19,"b":"metop","bPts":120.04,"bProj":109.67},{"week":5,"a":"fns","aPts":92.32,"aProj":118.07,"b":"killerbs","bPts":120.94,"bProj":103.92},{"week":5,"a":"ryanc","aPts":147.96,"aProj":122.46,"b":"nohamstrings","bPts":99.04,"bProj":119.88},{"week":5,"a":"phippadelphia","aPts":143.64,"aProj":121.15,"b":"griddy","bPts":108.18,"bProj":120.24},{"week":5,"a":"cornbreads","aPts":181.42,"aProj":134.08,"b":"njigba","bPts":144.04,"bProj":117.34},{"week":5,"a":"woodfellas","aPts":140.04,"aProj":120.8,"b":"saints","bPts":152.42,"bProj":136.57},{"week":6,"a":"tribe","aPts":133.72,"aProj":111.61,"b":"fns","bPts":115.68,"bProj":118.4},{"week":6,"a":"ryanc","aPts":133.5,"aProj":111.1,"b":"cornbreads","bPts":98.58,"bProj":110.55},{"week":6,"a":"saints","aPts":97.58,"aProj":126.57,"b":"nohamstrings","bPts":103.3,"bProj":120.91},{"week":6,"a":"killerbs","aPts":143.34,"aProj":119.25,"b":"griddy","bPts":120.14,"bProj":120.01},{"week":6,"a":"phippadelphia","aPts":103.88,"aProj":114.45,"b":"njigba","bPts":120.8,"bProj":127.22},{"week":6,"a":"metop","aPts":95.86,"aProj":105.76,"b":"woodfellas","bPts":130.54,"bProj":115.7},{"week":7,"a":"tribe","aPts":127.38,"aProj":115.39,"b":"killerbs","bPts":135.56,"bProj":126.09},{"week":7,"a":"fns","aPts":90.68,"aProj":113.94,"b":"woodfellas","bPts":112.68,"bProj":122.83},{"week":7,"a":"phippadelphia","aPts":114.42,"aProj":134.61,"b":"ryanc","bPts":128.74,"bProj":120.05},{"week":7,"a":"metop","aPts":104.32,"aProj":116.01,"b":"nohamstrings","bPts":115.32,"bProj":123.46},{"week":7,"a":"griddy","aPts":100.32,"aProj":123.52,"b":"njigba","bPts":156.22,"bProj":125.27},{"week":7,"a":"cornbreads","aPts":134.52,"aProj":130.16,"b":"saints","bPts":109.1,"bProj":114.8},{"week":8,"a":"tribe","aPts":139.4,"aProj":131.63,"b":"griddy","bPts":130.86,"bProj":114.71},{"week":8,"a":"fns","aPts":119.3,"aProj":120.62,"b":"nohamstrings","bPts":94.48,"bProj":114.22},{"week":8,"a":"ryanc","aPts":123.56,"aProj":123.47,"b":"njigba","bPts":112.98,"bProj":136.59},{"week":8,"a":"phippadelphia","aPts":92.98,"aProj":121.56,"b":"saints","bPts":120.06,"bProj":133.01},{"week":8,"a":"metop","aPts":104.7,"aProj":112.44,"b":"cornbreads","bPts":166.64,"bProj":132.72},{"week":8,"a":"killerbs","aPts":97.16,"aProj":85.39,"b":"woodfellas","bPts":123.2,"bProj":123.29},{"week":9,"a":"tribe","aPts":119.0,"aProj":126.32,"b":"woodfellas","bPts":102.38,"bProj":125.61},{"week":9,"a":"fns","aPts":100.28,"aProj":122.87,"b":"cornbreads","bPts":98.54,"bProj":123.48},{"week":9,"a":"ryanc","aPts":149.44,"aProj":129.39,"b":"griddy","bPts":113.84,"bProj":125.67},{"week":9,"a":"killerbs","aPts":114.88,"aProj":111.8,"b":"nohamstrings","bPts":126.14,"bProj":124.83},{"week":9,"a":"phippadelphia","aPts":150.04,"aProj":131.24,"b":"metop","bPts":94.38,"bProj":108.0},{"week":9,"a":"njigba","aPts":98.26,"aProj":128.12,"b":"saints","bPts":138.2,"bProj":127.21},{"week":10,"a":"tribe","aPts":165.62,"aProj":132.29,"b":"nohamstrings","bPts":101.88,"bProj":99.05},{"week":10,"a":"fns","aPts":146.92,"aProj":128.62,"b":"phippadelphia","bPts":109.24,"bProj":124.28},{"week":10,"a":"ryanc","aPts":95.22,"aProj":123.86,"b":"saints","bPts":145.16,"bProj":133.45},{"week":10,"a":"griddy","aPts":133.3,"aProj":127.68,"b":"woodfellas","bPts":104.88,"bProj":120.87},{"week":10,"a":"metop","aPts":99.86,"aProj":111.03,"b":"njigba","bPts":132.36,"bProj":126.1},{"week":10,"a":"killerbs","aPts":134.58,"aProj":113.86,"b":"cornbreads","bPts":165.06,"bProj":124.89},{"week":11,"a":"tribe","aPts":120.1,"aProj":139.4,"b":"cornbreads","bPts":131.0,"bProj":130.43},{"week":11,"a":"fns","aPts":143.86,"aProj":131.22,"b":"njigba","bPts":108.56,"bProj":99.08},{"week":11,"a":"metop","aPts":105.2,"aProj":112.68,"b":"ryanc","bPts":109.98,"bProj":120.05},{"week":11,"a":"woodfellas","aPts":125.92,"aProj":121.33,"b":"nohamstrings","bPts":92.16,"bProj":111.09},{"week":11,"a":"phippadelphia","aPts":97.86,"aProj":121.58,"b":"killerbs","bPts":107.1,"bProj":114.82},{"week":11,"a":"griddy","aPts":118.66,"aProj":124.84,"b":"saints","bPts":78.06,"bProj":115.76},{"week":12,"a":"tribe","aPts":88.5,"aProj":125.45,"b":"phippadelphia","bPts":157.54,"bProj":128.28},{"week":12,"a":"fns","aPts":122.66,"aProj":120.64,"b":"ryanc","bPts":112.32,"bProj":122.99},{"week":12,"a":"griddy","aPts":159.3,"aProj":105.04,"b":"nohamstrings","bPts":127.8,"bProj":109.98},{"week":12,"a":"metop","aPts":155.74,"aProj":116.5,"b":"saints","bPts":108.44,"bProj":126.67},{"week":12,"a":"cornbreads","aPts":143.44,"aProj":133.62,"b":"woodfellas","bPts":142.62,"bProj":124.19},{"week":12,"a":"killerbs","aPts":68.22,"aProj":98.94,"b":"njigba","bPts":131.4,"bProj":127.57}],"matchupsNote":"Weeks 1-12 from Yahoo All Matchups screenshots (score and Yahoo projection). Njigba please was run by its previous owner in Weeks 1-3.","history":[{"year":2011,"champion":null,"status":"former"},{"year":2012,"champion":"saints"},{"year":2013,"champion":"ryanc"},{"year":2014,"champion":"saints"},{"year":2015,"champion":"ryanc"},{"year":2016,"champion":"nohamstrings"},{"year":2017,"champion":null,"status":"former"},{"year":2018,"champion":null,"status":"former"},{"year":2019,"champion":"tribe"},{"year":2020,"champion":"tribe"},{"year":2021,"champion":"ryanc"},{"year":2022,"champion":"nohamstrings"},{"year":2023,"champion":null,"status":"unknown"},{"year":2024,"champion":"fns"},{"year":2025,"champion":"tribe"},{"year":2026,"champion":null,"status":"current"}],"historyNote":"Champions from the commissioner, 2026-12-05. 2023 unconfirmed. Former members are not named."};
+
+</script>
+<script>
+/* MFFL stats engine: turns raw weekly matchups into every number the site shows.
+   Pure functions, no DOM, so it also runs under node for the checks in mffl/tests. */
+(function (root) {
+  'use strict';
+
+  const sum = (a) => a.reduce((s, x) => s + x, 0);
+  const mean = (a) => (a.length ? sum(a) / a.length : 0);
+  const sd = (a) => {
+    const m = mean(a);
+    return Math.sqrt(mean(a.map((x) => (x - m) ** 2)));
+  };
+  const median = (a) => {
+    const s = [...a].sort((x, y) => x - y);
+    const n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  };
+  const r2 = (x) => Math.round(x * 100) / 100;
+
+  // Standings order: wins, then points for (this is how Yahoo ranks MFFL).
+  const standingsSort = (a, b) => b.w - a.w || b.pf - a.pf;
+
+  function build(D) {
+    const teams = D.teams.map((t) => ({ ...t }));
+    const byId = Object.fromEntries(teams.map((t) => [t.id, t]));
+    const weeks = [...new Set(D.matchups.map((m) => m.week))].sort((a, b) => a - b);
+    const lastWeek = weeks[weeks.length - 1];
+    const regularSeasonWeeks = (D.settings && D.settings.regularSeasonWeeks) || 14;
+    const playoffTeams = (D.settings && D.settings.playoffs && D.settings.playoffs.teams) || 8;
+
+    // Per-team game logs.
+    const log = Object.fromEntries(teams.map((t) => [t.id, []]));
+    D.matchups.forEach((m) => {
+      log[m.a].push({ week: m.week, pts: m.aPts, proj: m.aProj, opp: m.b, oppPts: m.bPts, oppProj: m.bProj });
+      log[m.b].push({ week: m.week, pts: m.bPts, proj: m.bProj, opp: m.a, oppPts: m.aPts, oppProj: m.aProj });
+    });
+    Object.values(log).forEach((g) => g.sort((a, b) => a.week - b.week));
+
+    // League-wide weekly context.
+    const weekly = {};
+    weeks.forEach((w) => {
+      const rows = teams.map((t) => ({ id: t.id, pts: log[t.id].find((g) => g.week === w).pts }));
+      const pts = rows.map((r) => r.pts);
+      const hi = rows.reduce((a, b) => (b.pts > a.pts ? b : a));
+      const lo = rows.reduce((a, b) => (b.pts < a.pts ? b : a));
+      weekly[w] = { median: median(pts), mean: mean(pts), high: hi, low: lo, rows };
+    });
+
+    teams.forEach((t) => {
+      const g = log[t.id];
+      g.forEach((x) => {
+        x.win = x.pts > x.oppPts;
+        x.margin = r2(x.pts - x.oppPts);
+        x.vsProj = r2(x.pts - x.proj);
+        x.upset = x.win && x.proj < x.oppProj;
+        const wk = weekly[x.week];
+        x.beatMedian = x.pts > wk.median;
+        x.weekHigh = wk.high.id === t.id;
+        x.weekLow = wk.low.id === t.id;
+        x.allPlayW = wk.rows.filter((r) => r.id !== t.id && r.pts < x.pts).length;
+        x.allPlayL = wk.rows.filter((r) => r.id !== t.id && r.pts > x.pts).length;
+      });
+      const pts = g.map((x) => x.pts);
+      t.games = g;
+      t.gp = g.length;
+      t.w = g.filter((x) => x.win).length;
+      t.l = g.length - t.w;
+      t.pf = r2(sum(pts));
+      t.pa = r2(sum(g.map((x) => x.oppPts)));
+      t.avg = mean(pts);
+      t.sd = sd(pts);
+      t.high = g.reduce((a, b) => (b.pts > a.pts ? b : a));
+      t.low = g.reduce((a, b) => (b.pts < a.pts ? b : a));
+      t.apW = sum(g.map((x) => x.allPlayW));
+      t.apL = sum(g.map((x) => x.allPlayL));
+      t.apPct = t.apW / (t.apW + t.apL);
+      t.expW = t.apPct * t.gp;
+      t.luck = t.w - t.expW;
+      t.medianW = g.filter((x) => x.beatMedian).length;
+      t.weekHighs = g.filter((x) => x.weekHigh).length;
+      t.weekLows = g.filter((x) => x.weekLow).length;
+      t.vsProjAvg = mean(g.map((x) => x.vsProj));
+      t.beatProj = g.filter((x) => x.vsProj > 0).length;
+      t.last3 = mean(pts.slice(-3));
+      // Current streak.
+      let n = 0;
+      const lastWin = g[g.length - 1].win;
+      for (let i = g.length - 1; i >= 0 && g[i].win === lastWin; i--) n++;
+      t.streak = (lastWin ? 'W' : 'L') + n;
+      t.streakWin = lastWin;
+      t.streakLen = n;
+    });
+
+    const standings = [...teams].sort(standingsSort);
+    standings.forEach((t, i) => (t.rank = i + 1));
+    const byPF = [...teams].sort((a, b) => b.pf - a.pf);
+    byPF.forEach((t, i) => (t.pfRank = i + 1));
+    const byAP = [...teams].sort((a, b) => b.apPct - a.apPct || b.pf - a.pf);
+    byAP.forEach((t, i) => (t.apRank = i + 1));
+
+    // Power rankings: 50% all-play, 30% recent all-play (last 3), 20% record.
+    function powerAt(week) {
+      const rows = teams.map((t) => {
+        const g = t.games.filter((x) => x.week <= week);
+        const r = g.slice(-3);
+        const ap = sum(g.map((x) => x.allPlayW)) / (g.length * 11);
+        const rap = sum(r.map((x) => x.allPlayW)) / (r.length * 11);
+        const win = g.filter((x) => x.win).length / g.length;
+        return { id: t.id, score: 100 * (0.5 * ap + 0.3 * rap + 0.2 * win), ap, rap, win };
+      });
+      rows.sort((a, b) => b.score - a.score);
+      rows.forEach((r, i) => (r.rank = i + 1));
+      return rows;
+    }
+    const powerHistory = {};
+    weeks.forEach((w) => (powerHistory[w] = powerAt(w)));
+    const power = powerHistory[lastWeek].map((r) => {
+      const prev = lastWeek > weeks[0] ? powerHistory[lastWeek - 1].find((p) => p.id === r.id).rank : r.rank;
+      return { ...r, prev, move: prev - r.rank };
+    });
+
+    // Playoff picture. With the schedule for the remaining weeks unknown, every
+    // team is allowed any result; that only widens the possibilities, so a
+    // "clinched" or "eliminated" call made under it is always true.
+    const left = regularSeasonWeeks - lastWeek;
+    function playoffStatus(t, field) {
+      const others = teams.filter((o) => o.id !== t.id);
+      const worstAhead = others.filter((o) => o.w + left >= t.w).length; // ties broken against t
+      const bestAhead = others.filter((o) => o.w > t.w + left).length; // ties broken for t
+      if (worstAhead < field) return 'clinched';
+      if (bestAhead >= field) return 'eliminated';
+      return 'alive';
+    }
+    standings.forEach((t) => {
+      t.playoff = playoffStatus(t, playoffTeams);
+      t.inLine = t.rank <= playoffTeams;
+    });
+    const cut = standings[playoffTeams - 1];
+    standings.forEach((t) => {
+      t.gamesBack = t.inLine ? 0 : cut.w - t.w;
+    });
+
+    // Season records.
+    const allGames = [];
+    teams.forEach((t) => t.games.forEach((g) => allGames.push({ team: t.id, ...g })));
+    const wins = allGames.filter((g) => g.win);
+    const losses = allGames.filter((g) => !g.win);
+    const pick = (arr, f) => arr.reduce((a, b) => (f(b) > f(a) ? b : a));
+    const records = {
+      high: pick(allGames, (g) => g.pts),
+      low: pick(allGames, (g) => -g.pts),
+      blowout: pick(wins, (g) => g.margin),
+      closest: pick(wins, (g) => -g.margin),
+      highLoss: pick(losses, (g) => g.pts),
+      lowWin: pick(wins, (g) => -g.pts),
+      bestVsProj: pick(allGames, (g) => g.vsProj),
+      worstVsProj: pick(allGames, (g) => -g.vsProj),
+    };
+
+    // What-if: a second weekly game against the league median.
+    function medianStandings() {
+      return teams
+        .map((t) => ({ id: t.id, w: t.w + t.medianW, l: t.l + (t.gp - t.medianW), pf: t.pf, realRank: t.rank }))
+        .sort(standingsSort)
+        .map((r, i) => ({ ...r, rank: i + 1, move: r.realRank - (i + 1) }));
+    }
+
+    const history = (D.history || []).map((h) => ({ ...h }));
+
+    return {
+      raw: D,
+      teams,
+      byId,
+      weeks,
+      lastWeek,
+      left,
+      playoffTeams,
+      regularSeasonWeeks,
+      weekly,
+      standings,
+      byPF,
+      byAP,
+      power,
+      powerHistory,
+      records,
+      medianStandings,
+      history,
+      leagueAvg: mean(allGames.map((g) => g.pts)),
+    };
+  }
+
+  const api = { build, mean, median, sd, standingsSort };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.MFFLStats = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* MFFL charts: small, dependency-free SVG builders.
+   Design rules (from the dataviz method): one highlighted team in gold, every
+   other team in recessive gray; thin marks; hairline grid; values never only
+   in a tooltip (each chart card also has a table view). */
+(function (root) {
+  'use strict';
+
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+  const f2 = (x) => x.toFixed(2);
+  const sign = (x, f = f1) => (x > 0 ? '+' : x < 0 ? '−' : '') + f(Math.abs(x));
+
+  function niceTicks(min, max, count = 4) {
+    const span = max - min || 1;
+    const step0 = span / count;
+    const mag = 10 ** Math.floor(Math.log10(step0));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count + 0.5) || 10 * mag;
+    const lo = Math.floor(min / step) * step;
+    const hi = Math.ceil(max / step) * step;
+    const ticks = [];
+    for (let v = lo; v <= hi + step / 2; v += step) ticks.push(Math.round(v * 1000) / 1000);
+    return { lo, hi, ticks };
+  }
+
+  // A bar that is rounded (4px) at its data end and square at the baseline.
+  function hbarPath(x0, x1, y, h, r = 4) {
+    const w = x1 - x0;
+    if (Math.abs(w) < 0.5) return '';
+    const dir = w > 0 ? 1 : -1;
+    const rr = Math.min(r, Math.abs(w), h / 2);
+    const xe = x1;
+    return `M${x0},${y}H${xe - dir * rr}Q${xe},${y} ${xe},${y + rr}V${y + h - rr}Q${xe},${y + h} ${xe - dir * rr},${y + h}H${x0}Z`;
+  }
+
+  // Relative luminance of a #rrggbb colour, 0..1.
+  const lum = (hex) => {
+    const n = parseInt(String(hex).replace('#', ''), 16);
+    const ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+
+  const tip = (html) => `data-tip="${esc(html)}"`;
+
+  /* Horizontal bars, one row per team. items: {id,label,emoji,value,text,tipHtml}
+     opts: {highlight, diverging, width, fmt} */
+  function hbars(items, opts) {
+    const W = opts.width;
+    const rowH = 30;
+    const barH = 16;
+    const labelW = Math.min(124, W * 0.36);
+    const valueW = 52;
+    const H = items.length * rowH + 8;
+    const vals = items.map((d) => d.value);
+    const min = opts.diverging ? Math.min(0, ...vals) : 0;
+    const max = Math.max(0, ...vals);
+    const plotL = labelW + 8;
+    const plotR = W - valueW;
+    const sx = (v) => plotL + ((v - min) / (max - min || 1)) * (plotR - plotL);
+    const zero = sx(0);
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    s += `<line class="axis" x1="${zero}" x2="${zero}" y1="2" y2="${H - 4}"/>`;
+    items.forEach((d, i) => {
+      const y = i * rowH + 4;
+      const by = y + (rowH - barH) / 2;
+      const hl = opts.highlight === d.id;
+      const cls = hl ? 'mark-hl' : opts.muted ? 'mark-mute' : 'mark';
+      const p = hbarPath(zero, sx(d.value), by, barH);
+      const neg = d.value < 0;
+      const tx = neg ? sx(d.value) - 6 : sx(d.value) + 6;
+      s += `<g class="row${hl ? ' is-hl' : ''}" ${tip(d.tipHtml || `<b>${esc(d.label)}</b> ${esc(d.text)}`)} tabindex="0">`;
+      s += `<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>`;
+      s += `<text class="lbl${hl ? ' lbl-hl' : ''}" x="${labelW}" y="${y + rowH / 2}" text-anchor="end" dominant-baseline="central">${esc(d.emoji || '')} ${esc(d.label)}</text>`;
+      if (p) s += `<path class="${cls}" d="${p}"/>`;
+      if (opts.diverging && neg) {
+        // Negative values: number goes to the left of the bar end if there is room, else inside the plot right of zero.
+        const room = sx(d.value) - plotL;
+        if (room > 44) s += `<text class="val" x="${tx}" y="${y + rowH / 2}" text-anchor="end" dominant-baseline="central">${esc(d.text)}</text>`;
+        else s += `<text class="val" x="${zero + 6}" y="${y + rowH / 2}" dominant-baseline="central">${esc(d.text)}</text>`;
+      } else {
+        s += `<text class="val" x="${tx}" y="${y + rowH / 2}" dominant-baseline="central">${esc(d.text)}</text>`;
+      }
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Multi-line chart over weeks. series: {id,label,values[]} ; ref: {label, values[]} */
+  function lines(series, opts) {
+    const W = opts.width;
+    const H = opts.height || 240;
+    const m = { t: 14, r: 14, b: 28, l: 38 };
+    const weeks = opts.weeks;
+    const all = series.flatMap((s) => s.values).concat(opts.ref ? opts.ref.values : []);
+    const { lo, hi, ticks } = niceTicks(Math.min(...all), Math.max(...all), 4);
+    const x = (i) => m.l + (i / (weeks.length - 1 || 1)) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    ticks.forEach((t) => {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>`;
+      s += `<text class="tick" x="${m.l - 6}" y="${y(t)}" text-anchor="end" dominant-baseline="central">${opts.invert ? '' : t}</text>`;
+    });
+    weeks.forEach((w, i) => {
+      if (weeks.length <= 14 || i % 2 === 0)
+        s += `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${opts.xPrefix || ''}${w}</text>`;
+    });
+    const path = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const hlId = opts.highlight;
+    series.filter((d) => d.id !== hlId).forEach((d) => (s += `<path class="line-mute" d="${path(d.values)}"/>`));
+    if (opts.ref) s += `<path class="line-ref" d="${path(opts.ref.values)}"/>`;
+    const hl = series.find((d) => d.id === hlId);
+    if (hl) {
+      s += `<path class="line-hl" d="${path(hl.values)}"/>`;
+      hl.values.forEach((v, i) => (s += `<circle class="dot-hl" cx="${x(i)}" cy="${y(v)}" r="4"/>`));
+    }
+    // Hover bands: one per week.
+    const bw = (W - m.l - m.r) / Math.max(1, weeks.length - 1);
+    weeks.forEach((w, i) => {
+      s += `<rect class="band" x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" ${tip(opts.bandTip(i))} tabindex="-1"/>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Heatmap: rows = teams, cols = weeks. cells[r][c] = {v, tipHtml} ; colour from a gold ramp. */
+  function heatmap(rows, weeks, opts) {
+    const W = opts.width;
+    const labelW = Math.min(104, W * 0.3);
+    const cw = (W - labelW - 4) / weeks.length;
+    const ch = 24;
+    const H = rows.length * ch + 22;
+    const vals = rows.flatMap((r) => r.cells.map((c) => c.v));
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const ramp = opts.ramp; // array of hex, light->dark (light mode) or dark->light (dark mode)
+    const color = (v) => {
+      const t = (v - min) / (max - min || 1);
+      const i = Math.min(ramp.length - 1, Math.floor(t * ramp.length));
+      return { fill: ramp[i], i };
+    };
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    rows.forEach((r, ri) => {
+      const y = ri * ch;
+      const hl = opts.highlight === r.id;
+      s += `<text class="lbl${hl ? ' lbl-hl' : ''}" x="${labelW - 6}" y="${y + ch / 2}" text-anchor="end" dominant-baseline="central">${esc(r.emoji)} ${esc(r.label)}</text>`;
+      r.cells.forEach((c, ci) => {
+        const x = labelW + ci * cw;
+        const { fill } = color(c.v);
+        s += `<rect class="cell${c.win ? '' : ' cell-l'}" x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${fill}" ${tip(c.tipHtml)}/>`;
+        if (!c.win) s += `<circle class="loss-dot" cx="${x + cw / 2}" cy="${y + ch / 2}" r="2.4" fill="${lum(fill) > 0.45 ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.85)'}"/>`;
+      });
+      if (hl) s += `<rect class="row-ring" x="${labelW}" y="${y}" width="${W - labelW - 4}" height="${ch}" rx="4"/>`;
+    });
+    weeks.forEach((w, ci) => {
+      s += `<text class="tick" x="${labelW + ci * cw + cw / 2}" y="${H - 6}" text-anchor="middle">${w}</text>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Scatter with direct labels: points {id,label,x,y,tipHtml} */
+  function scatter(points, opts) {
+    const W = opts.width;
+    const H = opts.height || 300;
+    const m = { t: 16, r: 18, b: 40, l: 60 };
+    const xs = niceTicks(Math.min(...points.map((p) => p.x)), Math.max(...points.map((p) => p.x)), 4);
+    const ys = niceTicks(Math.min(...points.map((p) => p.y)), Math.max(...points.map((p) => p.y)), 4);
+    const sx = (v) => m.l + ((v - xs.lo) / (xs.hi - xs.lo)) * (W - m.l - m.r);
+    const sy = (v) => m.t + (1 - (v - ys.lo) / (ys.hi - ys.lo)) * (H - m.t - m.b);
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    ys.ticks.forEach((t) => {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${sy(t)}" y2="${sy(t)}"/>`;
+      s += `<text class="tick" x="${m.l - 6}" y="${sy(t)}" text-anchor="end" dominant-baseline="central">${t.toLocaleString()}</text>`;
+    });
+    xs.ticks.forEach((t) => {
+      s += `<line class="grid" x1="${sx(t)}" x2="${sx(t)}" y1="${m.t}" y2="${H - m.b}"/>`;
+      s += `<text class="tick" x="${sx(t)}" y="${H - m.b + 14}" text-anchor="middle">${t.toLocaleString()}</text>`;
+    });
+    if (opts.meanX) s += `<line class="axis" x1="${sx(opts.meanX)}" x2="${sx(opts.meanX)}" y1="${m.t}" y2="${H - m.b}"/>`;
+    if (opts.meanY) s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${sy(opts.meanY)}" y2="${sy(opts.meanY)}"/>`;
+    s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(opts.xTitle)}</text>`;
+    s += `<text class="axis-title" transform="translate(10 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(opts.yTitle)}</text>`;
+    if (opts.quadrants)
+      opts.quadrants.forEach((q) => {
+        const qx = q.x === 'r' ? W - m.r - 4 : m.l + 4;
+        const qy = q.y === 't' ? m.t + 10 : H - m.b - 6;
+        s += `<text class="quad" x="${qx}" y="${qy}" text-anchor="${q.x === 'r' ? 'end' : 'start'}">${esc(q.text)}</text>`;
+      });
+    // Labels: place right of dot; nudge to avoid vertical collisions.
+    const placed = [];
+    const sorted = [...points].sort((a, b) => sy(a.y) - sy(b.y));
+    sorted.forEach((p) => {
+      const px = sx(p.x);
+      let py = sy(p.y);
+      const right = px < W - 90;
+      let ly = py;
+      for (let k = 0; k < 6; k++) {
+        const clash = placed.find((q) => Math.abs(q.y - ly) < 12 && Math.abs(q.x - px) < 80 && q.right === right);
+        if (!clash) break;
+        ly = clash.y + 12;
+      }
+      placed.push({ x: px, y: ly, right });
+      p._lx = right ? px + 8 : px - 8;
+      p._ly = ly;
+      p._anchor = right ? 'start' : 'end';
+    });
+    points.forEach((p) => {
+      const hl = p.id === opts.highlight;
+      s += `<g ${tip(p.tipHtml)} tabindex="0" class="pt${hl ? ' is-hl' : ''}">`;
+      s += `<circle class="hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="14"/>`;
+      s += `<circle class="${hl ? 'dot-hl' : 'dot'}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${hl ? 6 : 5}"/>`;
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${p._lx}" y="${p._ly}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.label)}</text>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Range strip: each row min..max with a dot at the average. */
+  function ranges(items, opts) {
+    const W = opts.width;
+    const rowH = 28;
+    const labelW = Math.min(124, W * 0.36);
+    const H = items.length * rowH + 26;
+    const { lo, hi, ticks } = niceTicks(Math.min(...items.map((d) => d.min)), Math.max(...items.map((d) => d.max)), 4);
+    const sx = (v) => labelW + 8 + ((v - lo) / (hi - lo)) * (W - labelW - 22);
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    ticks.forEach((t) => {
+      s += `<line class="grid" x1="${sx(t)}" x2="${sx(t)}" y1="0" y2="${H - 22}"/>`;
+      s += `<text class="tick" x="${sx(t)}" y="${H - 6}" text-anchor="middle">${t}</text>`;
+    });
+    items.forEach((d, i) => {
+      const y = i * rowH + rowH / 2;
+      const hl = d.id === opts.highlight;
+      s += `<g ${tip(d.tipHtml)} tabindex="0" class="row${hl ? ' is-hl' : ''}">`;
+      s += `<rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/>`;
+      s += `<text class="lbl${hl ? ' lbl-hl' : ''}" x="${labelW}" y="${y}" text-anchor="end" dominant-baseline="central">${esc(d.emoji)} ${esc(d.label)}</text>`;
+      s += `<line class="${hl ? 'range-hl' : 'range'}" x1="${sx(d.min)}" x2="${sx(d.max)}" y1="${y}" y2="${y}"/>`;
+      s += `<circle class="${hl ? 'dot-hl' : 'dot'}" cx="${sx(d.avg)}" cy="${y}" r="5"/>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Slope chart: left rank -> right rank. */
+  function slope(items, opts) {
+    const W = opts.width;
+    const rowH = 26;
+    const H = items.length * rowH + 30;
+    const colW = Math.min(120, W * 0.34);
+    const xl = colW;
+    const xr = W - colW;
+    const y = (r) => 26 + (r - 1) * rowH + rowH / 2;
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    s += `<text class="axis-title" x="${xl - 8}" y="12" text-anchor="end">${esc(opts.leftTitle)}</text>`;
+    s += `<text class="axis-title" x="${xr + 8}" y="12">${esc(opts.rightTitle)}</text>`;
+    const ordered = [...items].sort((a, b) => (a.id === opts.highlight) - (b.id === opts.highlight));
+    ordered.forEach((d) => {
+      const hl = d.id === opts.highlight;
+      const big = Math.abs(d.left - d.right) >= 4;
+      s += `<g ${tip(d.tipHtml)} tabindex="0" class="row${hl ? ' is-hl' : ''}">`;
+      s += `<line class="${hl ? 'slope-hl' : big ? 'slope-big' : 'slope'}" x1="${xl}" y1="${y(d.left)}" x2="${xr}" y2="${y(d.right)}"/>`;
+      s += `<circle class="${hl ? 'dot-hl' : 'dot'}" cx="${xl}" cy="${y(d.left)}" r="4"/><circle class="${hl ? 'dot-hl' : 'dot'}" cx="${xr}" cy="${y(d.right)}" r="4"/>`;
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${xl - 8}" y="${y(d.left)}" text-anchor="end" dominant-baseline="central">${d.left}. ${esc(d.label)}</text>`;
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${xr + 8}" y="${y(d.right)}" dominant-baseline="central">${d.right}. ${esc(d.label)}</text>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  /* Tiny sparkline for cards. */
+  function spark(values, opts = {}) {
+    const W = opts.width || 96;
+    const H = opts.height || 28;
+    const lo = Math.min(...values);
+    const hi = Math.max(...values);
+    const x = (i) => 2 + (i / (values.length - 1)) * (W - 6);
+    const y = (v) => 3 + (1 - (v - lo) / (hi - lo || 1)) * (H - 6);
+    const d = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const n = values.length - 1;
+    return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="spark-line" d="${d}"/><circle class="dot-hl" cx="${x(n)}" cy="${y(values[n])}" r="3"/></svg>`;
+  }
+
+  root.MFFLCharts = { hbars, lines, heatmap, scatter, ranges, slope, spark, esc, f1, f2, sign };
+})(window);
+
+</script>
+<script>
+/* MFFL demo app: hash router, pages, tooltips, theme, "my team", commissioner what-ifs. */
+(function () {
+  'use strict';
+
+  const C = window.MFFLCharts;
+  const { esc, f1, f2, sign } = C;
+  const D = window.MFFL_DATA;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('mffl.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('mffl.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+
+  const state = {
+    me: store.get('me', null),
+    theme: store.get('theme', 'auto'),
+    commish: store.get('commish', { median: false, field: 8 }),
+    focus: null,
+    sort: { key: 'rank', dir: 1 },
+  };
+
+  let S;
+  function rebuild() {
+    const field = state.commish.field || 8;
+    const d = { ...D, settings: { ...D.settings, playoffs: { ...D.settings.playoffs, teams: field } } };
+    S = window.MFFLStats.build(d);
+    if (state.me && !S.byId[state.me]) state.me = null;
+  }
+  rebuild();
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const T = (id) => S.byId[id];
+  const rec = (t) => `${t.w}-${t.l}`;
+  const badge = (t, cls = '') => `<span class="badge ${cls}${state.me === t.id ? ' is-me' : ''}" aria-hidden="true">${t.emoji}</span>`;
+  const teamLink = (t) => `<a href="#/team/${t.id}">${esc(t.name)}</a>`;
+  const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const focusId = () => state.focus || state.me || S.standings[0].id;
+
+  /* ---------------- Charts registry ---------------- */
+  let charts = {};
+  function chartCard({ key, title, sub, draw, table, legend, id }) {
+    charts[key] = draw;
+    return `<section class="card" ${id ? `id="${id}"` : ''}>
+      <div class="card-h"><div><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div>
+      ${legend || ''}
+      <div class="chart-box" data-chart="${key}"></div>
+      ${table ? `<button class="toggle-table" aria-expanded="false" data-toggle-table>Show table</button><div class="chart-table" hidden><div class="table-wrap">${table}</div></div>` : ''}
+    </section>`;
+  }
+  let lastWidths = new Map();
+  function drawCharts(force) {
+    $$('.chart-box[data-chart]').forEach((el) => {
+      const w = Math.floor(el.clientWidth);
+      if (!w) return;
+      if (!force && lastWidths.get(el) === w) return;
+      lastWidths.set(el, w);
+      const fn = charts[el.dataset.chart];
+      if (fn) el.innerHTML = fn(w);
+    });
+  }
+  const heatRamp = () => {
+    const cs = getComputedStyle(document.documentElement);
+    return [0, 1, 2, 3, 4, 5, 6].map((i) => cs.getPropertyValue('--heat-' + i).trim());
+  };
+  const legendHl = (t, extra = '') =>
+    `<div class="legend">${t ? `<span><i style="background:var(--gold)"></i>${esc(t.name)}</span>` : ''}<span><i style="background:var(--mute)"></i>Other teams</span>${extra}</div>`;
+
+  function table(head, rows) {
+    return `<table class="t"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+      .join('')}</tbody></table>`;
+  }
+
+  /* ---------------- Derived stories ---------------- */
+  function stories() {
+    const ts = S.teams;
+    const max = (f) => ts.reduce((a, b) => (f(b) > f(a) ? b : a));
+    const lucky = max((t) => t.luck);
+    const unlucky = max((t) => -t.luck);
+    const hot = max((t) => (t.streakWin ? t.streakLen : 0) + t.pf / 1e6);
+    const cold = max((t) => (!t.streakWin ? t.streakLen : 0) + t.pf / 1e6);
+    const highs = max((t) => t.weekHighs + t.pf / 1e6);
+    const R = S.records;
+    const lw = S.weekly[S.lastWeek];
+    const top = T(lw.high.id);
+    const out = [
+      { t: lucky, k: 'Luckiest team', h: `${lucky.name} has ${f1(lucky.luck)} more wins than their scoring earns.`, fig: sign(lucky.luck), small: 'wins vs expected' },
+      { t: unlucky, k: 'Most robbed', h: `${unlucky.name} would be ${f1(unlucky.expW)}-${f1(unlucky.gp - unlucky.expW)} on points alone. They are ${rec(unlucky)}.`, fig: sign(unlucky.luck), small: 'wins vs expected' },
+      { t: top, k: `Week ${S.lastWeek} top score`, h: `${top.name} put up the biggest number of the week.`, fig: f2(lw.high.pts), small: 'points' },
+      { t: T(R.blowout.team), k: 'Biggest blowout', h: `${T(R.blowout.team).name} beat ${T(R.blowout.opp).name} by ${f2(R.blowout.margin)} in Week ${R.blowout.week}.`, fig: '+' + f1(R.blowout.margin), small: 'margin' },
+      { t: T(R.closest.team), k: 'Closest call', h: `${T(R.closest.team).name} edged ${T(R.closest.opp).name} in Week ${R.closest.week}.`, fig: f2(R.closest.margin), small: 'points' },
+      { t: T(R.highLoss.team), k: 'Robbery of the year', h: `${T(R.highLoss.team).name} scored ${f2(R.highLoss.pts)} in Week ${R.highLoss.week} and still lost.`, fig: f2(R.highLoss.pts), small: 'in a loss' },
+    ];
+    if (hot.streakWin && hot.streakLen >= 2) out.splice(2, 0, { t: hot, k: 'Heater', h: `${hot.name} have won ${hot.streakLen} straight.`, fig: hot.streak, small: 'streak' });
+    if (!cold.streakWin && cold.streakLen >= 2) out.push({ t: cold, k: 'Ice cold', h: `${cold.name} have dropped ${cold.streakLen} in a row.`, fig: cold.streak, small: 'streak' });
+    out.push({ t: highs, k: 'Points machine', h: `${highs.name} have the week's top score ${plural(highs.weekHighs, 'time')}.`, fig: '×' + highs.weekHighs, small: 'weekly highs' });
+    return out;
+  }
+  const storyCard = (s) => `<a class="story" href="#/team/${s.t.id}">
+      <div class="k">${badge(s.t)}<span class="eyebrow">${esc(s.k)}</span></div>
+      <div class="headline">${esc(s.h)}</div>
+      <div class="fig num">${esc(s.fig)}<small>${esc(s.small)}</small></div></a>`;
+
+  /* ---------------- Pages ---------------- */
+  function whatIfBanner() {
+    const c = state.commish;
+    if (!c.median && c.field === 8) return '';
+    const bits = [];
+    if (c.median) bits.push('a second weekly game vs the league median');
+    if (c.field !== 8) bits.push(`a ${c.field}-team playoff`);
+    return `<div class="notice" style="margin-bottom:14px"><span>Commissioner what-if on: ${bits.join(' and ')}. Only on this phone.</span><a class="link" href="#/settings">Change</a></div>`;
+  }
+
+  function playoffRace(limit) {
+    const field = S.playoffTeams;
+    const rows = state.commish.median ? medianRows() : S.standings.map((t) => ({ t, w: t.w, l: t.l, chip: t.playoff }));
+    let h = '<div class="list">';
+    rows.slice(0, limit || rows.length).forEach((r, i) => {
+      const t = r.t;
+      if (i === field) h += `<div class="cutline">Playoff line · top ${field} in</div>`;
+      const chip = r.chip === 'clinched' ? '<span class="chip ink">Clinched</span>' : r.chip === 'eliminated' ? '<span class="chip">Out</span>' : '';
+      h += `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
+        <span class="rank">${i + 1}</span>${badge(t)}
+        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${f2(t.pf)} PF · ${t.streak}</span></span>
+        ${chip}<span class="right big num">${r.w}-${r.l}</span></a>`;
+    });
+    return h + '</div>';
+  }
+  function medianRows() {
+    return S.medianStandings().map((r) => ({ t: T(r.id), w: r.w, l: r.l, chip: '' }));
+  }
+
+  /* ---- Home: the pitch ---- */
+  function pageHome() {
+    const st = stories();
+    const games = S.raw.matchups.length;
+    const champs = S.history.filter((h) => h.champion).length;
+    const fid = state.me;
+    const luckItems = [...S.teams].sort((a, b) => b.luck - a.luck).map((t) => ({
+      id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck),
+      tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Actual</span><span>${rec(t)}</span></div><div class="tt-row"><span>Points say</span><span>${f1(t.expW)}-${f1(t.gp - t.expW)}</span></div>`,
+    }));
+
+    const yes = '<span class="ck yes" aria-label="Yes">✓</span>';
+    const no = '<span class="ck no" aria-label="No">—</span>';
+    const part = '<span class="ck part">Partly</span>';
+    const compare = [
+      ['Scores, standings, matchups', yes, yes],
+      ['All-play record: your record if you played everyone, every week', no, yes],
+      ['Luck index and expected wins', no, yes],
+      ['Weekly score heatmap and trend lines', no, yes],
+      ['Power rankings by formula, with weekly movement', no, yes],
+      ['Beat-the-projection tracker', no, yes],
+      ['16 seasons of champions and rings in one place', part, yes],
+      ['Commissioner what-ifs: test a rule before we vote on it', no, yes],
+      ['Our name, our colors, no ads', no, yes],
+    ];
+
+    const built = [
+      ['📊', 'Stats Lab', 'Nine charts Yahoo never made: weekly trends, heatmap, consistency, PF vs PA, luck.', '#/stats'],
+      ['🍀', 'Luck, exposed', 'All-play record and expected wins show who is good and who is lucky.', '#/standings'],
+      ['⚡', 'Power rankings', 'A formula, not vibes: season strength, last 3 weeks and record. Arrows every week.', '#/power'],
+      ['🏆', 'History and rings', 'Every champion since 2011 and the rings leaderboard, on one screen.', '#/history'],
+      ['🎛️', 'Commissioner mode', 'Flip a rule (median game, playoff size) and watch the standings change.', '#/settings'],
+      ['📱', 'Built for the iPhone', 'One-handed, light or dark mode, and everything highlights your team.', null],
+    ];
+    const roadmap = [
+      {
+        phase: 'Next', when: 'Before the 2027 draft', items: [
+          ['🔐', 'Logins for all 12', 'One-tap sign-in by email link. No passwords to forget.'],
+          ['📝', 'Weekly recap, written for us', 'Every Tuesday: winners, losers, robbery of the week, bench blunder of the week.'],
+          ['👤', 'Player pages', 'Game-by-game logs for every rostered player, in MFFL scoring.'],
+          ['🗳️', 'Rule votes', 'Propose a change, see its effect in commissioner mode, then the league votes.'],
+          ['🏟️', 'Draft room recap', 'Draft board, grades and how every pick aged.'],
+        ],
+      },
+      {
+        phase: 'Then', when: 'During the 2027 season', items: [
+          ['🔴', 'Live game-day scores', 'Scores update during games, with a win-probability bar.'],
+          ['🎲', 'Playoff odds', 'Thousands of simulated finishes every week: your real chance to make it.'],
+          ['🤝', 'Trade tracker', 'Who won the trade, scored over the rest of the season.'],
+          ['⚔️', 'Rivalry pages', 'All-time head-to-head between any two teams.'],
+          ['🔔', 'Home-screen app and alerts', 'Add it to your iPhone like an app. Alerts for scores and trades.'],
+        ],
+      },
+      {
+        phase: 'Forever', when: 'Every season after', items: [
+          ['📚', 'The record book', 'Highs, lows and streaks across every season, updated automatically.'],
+          ['🎖️', 'Trophy room', 'Banners for every champion, plus season awards we vote on.'],
+          ['🗄️', 'Our history, owned by us', 'Nothing lost when an app changes or shuts down a feature.'],
+        ],
+      },
+    ];
+
+    const pickPrompt = state.me
+      ? ''
+      : `<div class="notice" style="margin:14px 0 0"><span>Pick your team and every chart lights up yours in gold.</span><button class="btn gold sm" data-open-picker>Pick team</button></div>`;
+
+    return `
+      <section class="hero">
+        <div class="eyebrow">MFFL · Season XVI · A preview for 2027</div>
+        <h1>This is what <em>MFFL</em> could be.</h1>
+        <p>Sixteen seasons in, our league deserves more than a Yahoo tab. One site built only for the 12 of us, with the stats Yahoo never shows and the history it never kept.</p>
+        <div class="hero-cta">
+          <a class="btn gold" href="#/stats">Explore the stats</a>
+          <button class="btn hero-ghost" data-open-picker>${state.me ? `${T(state.me).emoji} ${esc(T(state.me).short)}` : 'Pick your team'}</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b class="num">${games}</b><span>Real games</span></div>
+          <div class="hero-stat"><b class="num">16</b><span>Seasons</span></div>
+          <div class="hero-stat"><b class="num">${champs}</b><span>Champions</span></div>
+        </div>
+      </section>
+      ${pickPrompt}
+
+      <div class="pitch-h">
+        <div class="eyebrow gold-e">Live demo · real 2026 numbers</div>
+        <h2>Every number below is ours.</h2>
+        <p>Weeks 1-${S.lastWeek} of this season, pulled from our league. Tap anything.</p>
+      </div>
+      <div class="stories">${st.map(storyCard).join('')}</div>
+
+      <div class="grid grid-2" style="margin-top:14px">
+        <section class="card">
+          <div class="card-h"><div><h3>The playoff race</h3><p class="sub">${S.left} weeks left · top ${S.playoffTeams} make it</p></div><a class="link" href="#/standings">Standings</a></div>
+          ${whatIfBanner()}
+          ${playoffRace()}
+        </section>
+        ${chartCard({
+          key: 'home-luck', title: 'Good or just lucky?',
+          sub: 'Wins above (or below) what each team’s weekly scores would earn against the whole league',
+          draw: (w) => C.hbars(luckItems, { width: w, diverging: true, highlight: fid, muted: !!fid, label: 'Luck: wins vs expected' }),
+          table: table(['Team', 'Record', 'Expected', 'Luck'], [...S.teams].sort((a, b) => b.luck - a.luck).map((t) => [esc(t.name), rec(t), f1(t.expW), sign(t.luck)])),
+        })}
+      </div>
+
+      <div class="pitch-h">
+        <div class="eyebrow gold-e">Why switch</div>
+        <h2>Yahoo gives us a scoreboard. MFFL gives us the story.</h2>
+      </div>
+      <section class="card compare">
+        <div class="compare-h"><span></span><span>Yahoo</span><span class="me">MFFL</span></div>
+        ${compare.map((r) => `<div class="compare-r"><span>${r[0]}</span><span>${r[1]}</span><span class="me">${r[2]}</span></div>`).join('')}
+      </section>
+
+      <div class="pitch-h">
+        <div class="eyebrow gold-e">Built and working today</div>
+        <h2>Already in this demo</h2>
+        <p>Not mockups. Open each one.</p>
+      </div>
+      <div class="features">
+        ${built.map((f) => `${f[3] ? `<a class="feature" href="${f[3]}">` : '<div class="feature">'}
+          <span class="f-ico">${f[0]}</span><span class="f-t">${f[1]}</span><span class="f-d">${f[2]}</span>${f[3] ? '<span class="f-go">Open →</span></a>' : '</div>'}`).join('')}
+      </div>
+
+      <div class="pitch-h">
+        <div class="eyebrow gold-e">The roadmap</div>
+        <h2>Where we take it next</h2>
+        <p>What we could add, in order, if the league is in.</p>
+      </div>
+      <div class="road">
+        ${roadmap.map((p, i) => `<section class="phase">
+          <div class="phase-h"><span class="phase-n">${i + 1}</span><div><b>${p.phase}</b><span>${p.when}</span></div></div>
+          <div class="phase-items">${p.items.map((it) => `<div class="pi"><span class="f-ico">${it[0]}</span><div><b>${it[1]}</b><span>${it[2]}</span></div></div>`).join('')}</div>
+        </section>`).join('')}
+      </div>
+
+      <div class="pitch-h">
+        <div class="eyebrow gold-e">How we get there</div>
+        <h2>Two ways to run 2027</h2>
+      </div>
+      <div class="grid grid-2">
+        <section class="card option">
+          <span class="chip gold">Easiest start</span>
+          <h3>Keep Yahoo for the games, use MFFL for everything else</h3>
+          <p>We draft, set lineups and make moves on Yahoo exactly like now. This site pulls our league’s results and turns them into stats, recaps and history. Nothing changes for anyone on game day.</p>
+        </section>
+        <section class="card option">
+          <span class="chip">The full move</span>
+          <h3>MFFL runs the whole league</h3>
+          <p>Lineups, waivers, trades and live scoring here too. More to build, and it needs a live NFL stats feed, so it is the step after the first one works.</p>
+        </section>
+      </div>
+
+      <section class="cta">
+        <div class="eyebrow">Season XVII · 2027</div>
+        <h2>Are you in?</h2>
+        <p>Click around, find your team, check your luck. Then tell the group chat what you would add.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a class="btn gold" href="#/standings">See the standings</a>
+          <a class="btn hero-ghost" href="#/history">Our history</a>
+        </div>
+      </section>`;
+  }
+
+  /* ---- Standings ---- */
+  function pageStandings() {
+    const field = S.playoffTeams;
+    const median = state.commish.median;
+    const mRows = median ? Object.fromEntries(S.medianStandings().map((r) => [r.id, r])) : null;
+    const cols = [
+      { key: 'rank', label: 'Team', get: (t) => (median ? mRows[t.id].rank : t.rank), dir: 1 },
+      { key: 'w', label: 'W-L', get: (t) => (median ? mRows[t.id].rank : t.rank), dir: 1 },
+      { key: 'pf', label: 'PF', get: (t) => t.pf, dir: -1 },
+      { key: 'pa', label: 'PA', get: (t) => t.pa, dir: -1 },
+      { key: 'ap', label: 'All-play', get: (t) => t.apPct, dir: -1 },
+      { key: 'xw', label: 'Exp W', get: (t) => t.expW, dir: -1 },
+      { key: 'luck', label: 'Luck', get: (t) => t.luck, dir: -1 },
+      { key: 'streak', label: 'Strk', get: (t) => (t.streakWin ? 1 : -1) * t.streakLen, dir: -1 },
+    ];
+    const sc = cols.find((c) => c.key === state.sort.key) || cols[0];
+    const rows = [...S.teams].sort((a, b) => (sc.get(a) - sc.get(b)) * sc.dir * state.sort.dir || a.rank - b.rank);
+    const defaultSort = sc.key === 'rank' || sc.key === 'w';
+    const th = cols
+      .map((c) => {
+        const on = c.key === sc.key;
+        const ariaSort = on ? (state.sort.dir === 1 ? 'descending' : 'ascending') : null;
+        return `<th class="sortable" data-sort="${c.key}" ${ariaSort ? `aria-sort="${ariaSort}"` : ''} tabindex="0" role="button">${c.label}</th>`;
+      })
+      .join('');
+    const body = rows
+      .map((t, i) => {
+        const r = median ? mRows[t.id] : t;
+        const chip = !median && t.playoff === 'clinched' ? ' <span class="chip ink" title="Clinched a playoff spot">x</span>' : !median && t.playoff === 'eliminated' ? ' <span class="chip">e</span>' : '';
+        const cut = defaultSort && i === field - 1 && state.sort.dir === 1;
+        return `<tr class="${state.me === t.id ? 'is-me' : ''}${cut ? ' cut' : ''}">
+        <td class="team"><span class="rank">${median ? r.rank : t.rank}</span><a href="#/team/${t.id}">${badge(t)}<span>${esc(t.short)}</span></a>${chip}</td>
+        <td><b>${r.w}-${r.l}</b>${median && r.move ? ` <span class="move ${r.move > 0 ? 'up' : 'down'}">${r.move > 0 ? '▲' : '▼'}${Math.abs(r.move)}</span>` : ''}</td>
+        <td>${f2(t.pf)}</td><td>${f2(t.pa)}</td><td>${t.apW}-${t.apL}</td><td>${f1(t.expW)}</td>
+        <td class="${t.luck > 0.5 ? 'pos' : t.luck < -0.5 ? 'neg' : ''}">${sign(t.luck)}</td><td>${t.streak}</td></tr>`;
+      })
+      .join('');
+    const fid = focusId();
+    const apItems = [...S.teams].sort((a, b) => b.apPct - a.apPct).map((t) => ({
+      id: t.id, label: t.short, emoji: t.emoji, value: t.apPct * 100, text: `${t.apW}-${t.apL}`,
+      tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>All-play</span><span>${t.apW}-${t.apL} (${f1(t.apPct * 100)}%)</span></div><div class="tt-row"><span>Real record</span><span>${rec(t)}</span></div>`,
+    }));
+    return `
+      <h1 class="section-title">Standings</h1>
+      <p class="section-sub">Through Week ${S.lastWeek} · ${S.left} weeks left · top ${field} make the playoffs${median ? ' · median what-if on' : ''}</p>
+      ${whatIfBanner()}
+      <section class="card">
+        <div class="table-wrap"><table class="t standings"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>
+        <p class="sub" style="margin-top:10px">Tap a column to sort. <b>x</b> clinched. <b>All-play</b>: your record if you played all 11 teams every week. <b>Exp W</b>: wins that record is worth over ${S.lastWeek} games. <b>Luck</b>: real wins minus expected.</p>
+      </section>
+      <div class="grid grid-2" style="margin-top:14px">
+        <section class="card">
+          <div class="card-h"><div><h3>Playoff picture</h3><p class="sub">Clinched means in no matter how the last ${S.left} weeks go</p></div></div>
+          ${playoffRace()}
+        </section>
+        ${chartCard({
+          key: 'st-ap', title: 'All-play record', sub: 'Win % if every team played every other team each week',
+          legend: legendHl(T(fid)),
+          draw: (w) => C.hbars(apItems, { width: w, highlight: fid, muted: true, label: 'All-play win percentage' }),
+          table: table(['Team', 'All-play', 'Win %'], apItems.map((d) => [esc(T(d.id).name), d.text, f1(d.value) + '%'])),
+        })}
+      </div>`;
+  }
+
+  /* ---- Matchups ---- */
+  function pageMatchups(week) {
+    const wk = Math.min(S.lastWeek, Math.max(1, +week || S.lastWeek));
+    const games = S.raw.matchups.filter((m) => m.week === wk);
+    const W = S.weekly[wk];
+    const bar = S.weeks.map((w) => `<a href="#/matchups/${w}" ${w === wk ? 'aria-current="true"' : ''}>Wk ${w}</a>`).join('');
+    const cards = games
+      .map((m) => {
+        const A = T(m.a), B = T(m.b);
+        const aWin = m.aPts > m.bPts;
+        const margin = Math.abs(m.aPts - m.bPts);
+        const winner = aWin ? A : B;
+        const winProj = aWin ? m.aProj : m.bProj, loseProj = aWin ? m.bProj : m.aProj;
+        const tags = [];
+        if (winProj < loseProj) tags.push('<span class="chip gold">Upset</span>');
+        if (margin < 5) tags.push('<span class="chip">Nail-biter</span>');
+        if (margin >= 50) tags.push('<span class="chip">Blowout</span>');
+        if (W.high.id === m.a || W.high.id === m.b) tags.push('<span class="chip ink">Week high</span>');
+        const side = (t, pts, proj, win) => `<a class="mside ${win ? 'win' : 'lose'}" href="#/team/${t.id}">${badge(t)}
+          <span class="grow"><span class="name">${esc(t.name)}</span><span class="proj num">Proj ${f2(proj)} · ${sign(pts - proj)} vs proj</span></span>
+          <span class="score">${f2(pts)}</span></a>`;
+        return `<article class="mcard">${side(A, m.aPts, m.aProj, aWin)}${side(B, m.bPts, m.bProj, !aWin)}
+          <div class="mfoot"><span>${esc(winner.short)} by ${f2(margin)}</span>${tags.join('')}</div></article>`;
+      })
+      .join('');
+    const hi = T(W.high.id), lo = T(W.low.id);
+    return `
+      <h1 class="section-title">Matchups</h1>
+      <p class="section-sub">Real Yahoo scores and projections, every week</p>
+      <nav class="weekbar" aria-label="Choose week">${bar}</nav>
+      <div class="tiles" style="margin-bottom:14px">
+        <div class="tile"><div class="label">Week high</div><div class="value num">${f2(W.high.pts)}</div><div class="note">${hi.emoji} ${esc(hi.short)}</div></div>
+        <div class="tile"><div class="label">Week low</div><div class="value num">${f2(W.low.pts)}</div><div class="note">${lo.emoji} ${esc(lo.short)}</div></div>
+        <div class="tile"><div class="label">Median</div><div class="value num">${f2(W.median)}</div><div class="note">Half the league beat this</div></div>
+        <div class="tile"><div class="label">Upsets</div><div class="value num">${games.filter((m) => (m.aPts > m.bPts) === (m.aProj < m.bProj)).length}</div><div class="note">Lower projection won</div></div>
+      </div>
+      <div class="grid grid-2">${cards}</div>
+      <p class="sub" style="margin-top:14px">Box scores player by player arrive with player stats in the next phase.</p>`;
+  }
+
+  /* ---- Teams ---- */
+  function pageTeams() {
+    return `
+      <h1 class="section-title">Teams</h1>
+      <p class="section-sub">All 12, in standings order. The line is points per week.</p>
+      <section class="card"><div class="list">
+        ${S.standings.map((t) => `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
+          <span class="rank">${t.rank}</span>${badge(t)}
+          <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · ${f1(t.avg)} per week${t.rings ? ` · <span class="rings">${'◯'.repeat(t.rings)} ${plural(t.rings, 'ring')}</span>` : ''}</span></span>
+          ${C.spark(t.games.map((g) => g.pts), { width: 72, height: 28 })}</a>`).join('')}
+      </div></section>`;
+  }
+
+  function pageTeam(id) {
+    const t = T(id);
+    if (!t) return `<div class="empty">No such team. <a class="link" href="#/teams">All teams</a></div>`;
+    const r = S.raw.rosters[id];
+    const med = S.weeks.map((w) => S.weekly[w].median);
+    const others = S.teams.filter((o) => o.id !== id);
+    const statusChip = (s) => (!s ? '' : s === 'Q' ? '<span class="chip warn">Q</span>' : s === 'O' || s.startsWith('IR') ? `<span class="chip crit">${s}</span>` : `<span class="chip">${s}</span>`);
+    const player = (p, slot) => `<div class="roster-row"><span class="slot">${esc(slot || p.pos)}</span><span class="p">${esc(p.name)}<span class="nfl">${esc(p.pos)} · ${esc(p.nfl)}</span></span>${statusChip(p.status)}</div>`;
+    const best = t.high, worst = t.low;
+    const log = t.games
+      .map((g) => {
+        const o = T(g.opp);
+        const tags = [g.weekHigh ? '<span class="chip ink">High</span>' : '', g.weekLow ? '<span class="chip">Low</span>' : '', g.upset ? '<span class="chip gold">Upset</span>' : ''].join(' ');
+        return `<tr><td>${g.week}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
+          <td><span class="wl ${g.win ? 'w' : 'l'}">${g.win ? 'W' : 'L'}</span></td><td>${sign(g.margin, f2)}</td><td>${sign(g.vsProj, f1)}</td><td>${g.allPlayW}-${g.allPlayL}</td><td>${tags}</td></tr>`;
+      })
+      .join('');
+    const isMe = state.me === id;
+    return `
+      <section class="card">
+        <div class="team-head">${badge(t, 'lg')}
+          <div style="min-width:0"><h1>${esc(t.name)}</h1>
+          <div class="meta">${rec(t)} · ${ord(t.rank)} place · ${ord(t.pfRank)} in points${t.rings ? ` · <span class="rings">${plural(t.rings, 'ring')}</span>` : ''}</div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${t.playoff === 'clinched' ? '<span class="chip ink">Playoffs clinched</span>' : t.inLine ? '<span class="chip">In playoff position</span>' : `<span class="chip">${t.gamesBack} ${t.gamesBack === 1 ? 'game' : 'games'} out</span>`}<span class="chip">${t.streak}</span>
+          <button class="chip ${isMe ? 'gold' : ''}" data-set-me="${id}">${isMe ? '★ My team' : '☆ This is my team'}</button></div></div>
+        </div>
+        <div class="tiles" style="margin-top:16px">
+          <div class="tile"><div class="label">Points per week</div><div class="value num">${f1(t.avg)}</div><div class="note">League ${f1(S.leagueAvg)}</div></div>
+          <div class="tile"><div class="label">All-play</div><div class="value num">${t.apW}-${t.apL}</div><div class="note">${ord(t.apRank)} best</div></div>
+          <div class="tile"><div class="label">Luck</div><div class="value num">${sign(t.luck)}</div><div class="note">${f1(t.expW)} expected wins</div></div>
+          <div class="tile"><div class="label">Beat median</div><div class="value num">${t.medianW}/${t.gp}</div><div class="note">weeks above half the league</div></div>
+          <div class="tile"><div class="label">Best week</div><div class="value num">${f2(best.pts)}</div><div class="note">Week ${best.week} vs ${esc(T(best.opp).short)}</div></div>
+          <div class="tile"><div class="label">Worst week</div><div class="value num">${f2(worst.pts)}</div><div class="note">Week ${worst.week} vs ${esc(T(worst.opp).short)}</div></div>
+          <div class="tile"><div class="label">Vs Yahoo projection</div><div class="value num">${sign(t.vsProjAvg)}</div><div class="note">per week · beat it ${t.beatProj}×</div></div>
+          <div class="tile"><div class="label">Points against</div><div class="value num">${f1(t.pa / t.gp)}</div><div class="note">per week · ${f2(t.pa)} total</div></div>
+        </div>
+      </section>
+      <div class="grid" style="margin-top:14px">
+        ${chartCard({
+          key: 'team-line', title: 'Points by week', sub: `${esc(t.name)} against the league median and the other 11 teams`,
+          legend: `<div class="legend"><span><i style="background:var(--gold)"></i>${esc(t.short)}</span><span><i style="background:var(--ref)"></i>League median</span><span><i style="background:var(--mute)"></i>Other teams</span></div>`,
+          draw: (w) => C.lines([...others.map((o) => ({ id: o.id, values: o.games.map((g) => g.pts) })), { id, values: t.games.map((g) => g.pts) }], {
+            width: w, height: 240, weeks: S.weeks, highlight: id, ref: { label: 'Median', values: med }, label: `${t.name} points by week`,
+            bandTip: (i) => { const g = t.games[i]; return `<b>Week ${g.week}</b><div class="tt-row"><span>${esc(t.short)}</span><span>${f2(g.pts)}</span></div><div class="tt-row"><span>Median</span><span>${f2(med[i])}</span></div><div class="tt-row tt-muted"><span>${g.win ? 'Won' : 'Lost'} vs ${esc(T(g.opp).short)}</span><span>${f2(g.oppPts)}</span></div>`; },
+          }),
+          table: table(['Week', 'Points', 'Median', 'Result'], t.games.map((g, i) => [g.week, f2(g.pts), f2(med[i]), g.win ? 'W' : 'L'])),
+        })}
+        <section class="card">
+          <div class="card-h"><div><h3>Game log</h3><p class="sub">AP = all-play that week</p></div></div>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Wk</th><th>Opp</th><th>Pts</th><th>Opp</th><th></th><th>Margin</th><th>Vs proj</th><th>AP</th><th></th></tr></thead><tbody>${log}</tbody></table></div>
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Roster</h3><p class="sub">As of Week ${D.asOfWeek}</p></div></div>
+          ${r.starters.map((p) => player(p, p.slot)).join('')}
+          <div class="roster-group"><div class="eyebrow">Bench</div>${r.bench.map((p) => player(p, 'BN')).join('')}</div>
+          ${r.ir && r.ir.length ? `<div class="roster-group"><div class="eyebrow">Injured reserve</div>${r.ir.map((p) => player(p, 'IR')).join('')}</div>` : ''}
+        </section>
+      </div>`;
+  }
+
+  /* ---- Stats Lab ---- */
+  function pageStats() {
+    const fid = focusId();
+    const ft = T(fid);
+    const med = S.weeks.map((w) => S.weekly[w].median);
+    const sorted = (f) => [...S.teams].sort((a, b) => f(b) - f(a));
+    const opts = S.standings.map((t) => `<option value="${t.id}" ${t.id === fid ? 'selected' : ''}>${t.emoji} ${esc(t.name)}</option>`).join('');
+    const ramp = heatRamp();
+    const heatLegend = `<div class="scale"><span>Low</span><span class="bar"></span><span>High</span><span style="margin-left:10px">● small dot = loss</span></div>`;
+    return `
+      <h1 class="section-title">Stats Lab</h1>
+      <p class="section-sub">Nine charts Yahoo doesn’t have. Pick a team to follow it in gold through all of them.</p>
+      <div class="filters"><label class="select"><span class="sr">Highlight team</span><select data-focus>${opts}</select></label></div>
+      <div class="grid grid-2">
+        ${chartCard({
+          key: 'sl-lines', title: 'Points per week', sub: 'Every team, every week. Gray line: league median.',
+          legend: legendHl(ft, '<span><i style="background:var(--ref)"></i>League median</span>'),
+          draw: (w) => C.lines(S.teams.map((t) => ({ id: t.id, values: t.games.map((g) => g.pts) })), {
+            width: w, height: 260, weeks: S.weeks, highlight: fid, ref: { values: med }, label: 'Points per week',
+            bandTip: (i) => { const W = S.weekly[S.weeks[i]]; const g = ft.games[i]; return `<b>Week ${S.weeks[i]}</b><div class="tt-row"><span>${esc(ft.short)}</span><span>${f2(g.pts)}</span></div><div class="tt-row"><span>High · ${esc(T(W.high.id).short)}</span><span>${f2(W.high.pts)}</span></div><div class="tt-row"><span>Median</span><span>${f2(W.median)}</span></div><div class="tt-row"><span>Low · ${esc(T(W.low.id).short)}</span><span>${f2(W.low.pts)}</span></div>`; },
+          }),
+          table: table(['Week', 'High', 'Median', 'Low'], S.weeks.map((w) => [w, `${f2(S.weekly[w].high.pts)} ${esc(T(S.weekly[w].high.id).short)}`, f2(S.weekly[w].median), `${f2(S.weekly[w].low.pts)} ${esc(T(S.weekly[w].low.id).short)}`])),
+        })}
+        ${chartCard({
+          key: 'sl-luck', title: 'Luck index', sub: 'Real wins minus wins expected from all-play. Right = lucky.',
+          draw: (w) => C.hbars(sorted((t) => t.luck).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div><div class="tt-row"><span>Expected</span><span>${f1(t.expW)} wins</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Luck index' }),
+          table: table(['Team', 'Wins', 'Expected', 'Luck'], sorted((t) => t.luck).map((t) => [esc(t.name), t.w, f1(t.expW), sign(t.luck)])),
+        })}
+        ${chartCard({
+          key: 'sl-scatter', title: 'Points for vs points against', sub: 'Lines mark the league average. Top-right: scoring a lot and still getting hit.',
+          draw: (w) => C.scatter(S.teams.map((t) => ({ id: t.id, label: t.short, x: t.pf, y: t.pa, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>PF</span><span>${f2(t.pf)}</span></div><div class="tt-row"><span>PA</span><span>${f2(t.pa)}</span></div><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div>` })), {
+            width: w, height: 320, highlight: fid, meanX: S.leagueAvg * S.lastWeek, meanY: S.leagueAvg * S.lastWeek, xTitle: 'Points for', yTitle: 'Points against',
+            quadrants: [{ x: 'r', y: 't', text: 'Good + unlucky' }, { x: 'r', y: 'b', text: 'Good + lucky' }, { x: 'l', y: 't', text: 'Rough year' }, { x: 'l', y: 'b', text: 'Soft schedule' }], label: 'Points for versus points against',
+          }),
+          table: table(['Team', 'PF', 'PA', 'Diff'], sorted((t) => t.pf).map((t) => [esc(t.name), f2(t.pf), f2(t.pa), sign(t.pf - t.pa, f2)])),
+        })}
+        ${chartCard({
+          key: 'sl-ranges', title: 'Consistency', sub: 'Each team’s lowest to highest week; the dot is the average',
+          draw: (w) => C.ranges(sorted((t) => t.avg).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, min: t.low.pts, max: t.high.pts, avg: t.avg, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>High</span><span>${f2(t.high.pts)}</span></div><div class="tt-row"><span>Average</span><span>${f2(t.avg)}</span></div><div class="tt-row"><span>Low</span><span>${f2(t.low.pts)}</span></div><div class="tt-row tt-muted"><span>Swing (SD)</span><span>${f1(t.sd)}</span></div>` })), { width: w, highlight: fid, label: 'Consistency ranges' }),
+          table: table(['Team', 'Low', 'Avg', 'High', 'SD'], sorted((t) => t.avg).map((t) => [esc(t.name), f2(t.low.pts), f2(t.avg), f2(t.high.pts), f1(t.sd)])),
+        })}
+      </div>
+      <div class="grid" style="margin-top:14px">
+        ${chartCard({
+          key: 'sl-heat', title: 'Weekly score heatmap', sub: 'Stronger gold = bigger score. Rows in standings order.',
+          legend: heatLegend,
+          draw: (w) => C.heatmap(S.standings.map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, cells: t.games.map((g) => ({ v: g.pts, win: g.win, tipHtml: `<b>${esc(t.short)} · Week ${g.week}</b><div class="tt-row"><span>${g.win ? 'Won' : 'Lost'} vs ${esc(T(g.opp).short)}</span><span>${f2(g.pts)}</span></div><div class="tt-row tt-muted"><span>Opponent</span><span>${f2(g.oppPts)}</span></div>` })) })), S.weeks, { width: w, ramp, highlight: fid, label: 'Weekly score heatmap' }),
+          table: table(['Team', ...S.weeks.map((w) => 'W' + w)], S.standings.map((t) => [esc(t.short), ...t.games.map((g) => f1(g.pts))])),
+        })}
+      </div>
+      <div class="grid grid-2" style="margin-top:14px">
+        ${chartCard({
+          key: 'sl-proj', title: 'Beat the projection', sub: 'Average points above or below Yahoo’s projection each week',
+          draw: (w) => C.hbars(sorted((t) => t.vsProjAvg).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.vsProjAvg, text: sign(t.vsProjAvg), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Per week</span><span>${sign(t.vsProjAvg)}</span></div><div class="tt-row"><span>Beat projection</span><span>${t.beatProj} of ${t.gp}</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Points versus projection' }),
+          table: table(['Team', 'Vs proj / wk', 'Weeks beaten'], sorted((t) => t.vsProjAvg).map((t) => [esc(t.name), sign(t.vsProjAvg), `${t.beatProj}/${t.gp}`])),
+        })}
+        ${chartCard({
+          key: 'sl-highs', title: 'Weekly high scores', sub: 'Times each team had the top score of the week',
+          draw: (w) => C.hbars(sorted((t) => t.weekHighs + t.avg / 1e4).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.weekHighs, text: String(t.weekHighs), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Week highs</span><span>${t.weekHighs}</span></div><div class="tt-row"><span>Week lows</span><span>${t.weekLows}</span></div>` })), { width: w, highlight: fid, muted: true, label: 'Weekly high score count' }),
+          table: table(['Team', 'Highs', 'Lows'], sorted((t) => t.weekHighs).map((t) => [esc(t.name), t.weekHighs, t.weekLows])),
+        })}
+        ${chartCard({
+          key: 'sl-slope', title: 'Standings vs points', sub: 'Left: place in the standings. Right: place by points scored.',
+          draw: (w) => C.slope(S.teams.map((t) => ({ id: t.id, label: t.short, left: t.rank, right: t.pfRank, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Standings</span><span>${ord(t.rank)}</span></div><div class="tt-row"><span>Points</span><span>${ord(t.pfRank)}</span></div>` })), { width: w, highlight: fid, leftTitle: 'Standings', rightTitle: 'Points', label: 'Standings rank versus points rank' }),
+          table: table(['Team', 'Standings', 'Points rank'], S.standings.map((t) => [esc(t.name), t.rank, t.pfRank])),
+        })}
+        ${chartCard({
+          key: 'sl-median', title: 'Beat the median', sub: 'Weeks each team outscored half the league',
+          draw: (w) => C.hbars(sorted((t) => t.medianW + t.avg / 1e4).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.medianW, text: `${t.medianW}/${t.gp}`, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Above median</span><span>${t.medianW} of ${t.gp} weeks</span></div>` })), { width: w, highlight: fid, muted: true, label: 'Weeks above the league median' }),
+          table: table(['Team', 'Weeks above median'], sorted((t) => t.medianW).map((t) => [esc(t.name), `${t.medianW}/${t.gp}`])),
+        })}
+      </div>`;
+  }
+
+  /* ---- Power rankings ---- */
+  function pagePower() {
+    const fid = focusId();
+    const ft = T(fid);
+    const P = S.power;
+    const list = P.map((p) => {
+      const t = T(p.id);
+      const mv = p.move > 0 ? `<span class="move up">▲ ${p.move}</span>` : p.move < 0 ? `<span class="move down">▼ ${-p.move}</span>` : '<span class="move flat">–</span>';
+      return `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
+        <span class="rank">${p.rank}</span>${badge(t)}
+        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · all-play ${t.apW}-${t.apL} · last 3: ${f1(t.last3)}/wk</span></span>
+        <span class="right"><span class="big num">${f1(p.score)}</span><br>${mv}</span></a>`;
+    }).join('');
+    const hist = S.weeks.map((w) => S.powerHistory[w]);
+    const rankOf = (id, i) => hist[i].find((r) => r.id === id).rank;
+    return `
+      <h1 class="section-title">Power rankings</h1>
+      <p class="section-sub">Week ${S.lastWeek}. Score = 50% season all-play, 30% last-3-weeks all-play, 20% record. Arrows vs last week.</p>
+      <div class="grid grid-2">
+        <section class="card"><div class="list">${list}</div></section>
+        ${chartCard({
+          key: 'pw-lines', title: 'Rank over the season', sub: 'Higher is better. Pick a team in the Stats Lab or on its page.',
+          legend: legendHl(ft),
+          draw: (w) => C.lines(S.teams.map((t) => ({ id: t.id, values: S.weeks.map((_, i) => 13 - rankOf(t.id, i)) })), {
+            width: w, height: 260, weeks: S.weeks, highlight: fid, invert: true, label: 'Power rank by week',
+            bandTip: (i) => `<b>Week ${S.weeks[i]}</b>` + hist[i].slice(0, 5).map((r) => `<div class="tt-row"><span>${r.rank}. ${esc(T(r.id).short)}</span><span>${f1(r.score)}</span></div>`).join('') + (rankOf(fid, i) > 5 ? `<div class="tt-row tt-muted"><span>${rankOf(fid, i)}. ${esc(ft.short)}</span></div>` : ''),
+          }),
+          table: table(['Team', ...S.weeks.map((w) => 'W' + w)], P.map((p) => [esc(T(p.id).short), ...S.weeks.map((_, i) => rankOf(p.id, i))])),
+        })}
+      </div>`;
+  }
+
+  /* ---- History ---- */
+  function pageHistory() {
+    const H = [...S.history].sort((a, b) => b.year - a.year);
+    const rings = S.teams.filter((t) => t.rings).sort((a, b) => b.rings - a.rings || a.name.localeCompare(b.name));
+    const R = S.records;
+    const rr = (k, label, g, val) => `<div class="tl-row"><div class="grow" style="flex:1;min-width:0"><div class="eyebrow">${label}</div><div style="font-weight:750">${T(g.team).emoji} ${esc(T(g.team).name)}</div><div class="sub">Week ${g.week} vs ${esc(T(g.opp).short)}</div></div><div class="big num" style="font-weight:850;font-size:20px">${val}</div></div>`;
+    return `
+      <h1 class="section-title">History</h1>
+      <p class="section-sub">Sixteen seasons of MFFL, 2011 to now</p>
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-h"><div><h3>Champions</h3><p class="sub">${esc(D.historyNote || '')}</p></div></div>
+          <div class="timeline">${H.map((h) => {
+            const t = h.champion && T(h.champion);
+            const body = t ? `${badge(t)}<a class="grow" href="#/team/${t.id}" style="flex:1;font-weight:750">${esc(t.name)}</a><span class="chip gold">Champion</span>`
+              : h.status === 'current' ? `<span class="badge">🏈</span><span style="flex:1;font-weight:750">Season XVI in progress</span><span class="chip ink">Live</span>`
+              : h.status === 'unknown' ? `<span class="badge">?</span><span class="muted" style="flex:1">Champion unconfirmed</span>`
+              : `<span class="badge">🏆</span><span class="muted" style="flex:1">Former member</span>`;
+            const roman = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'][h.year - 2011];
+            return `<div class="tl-row"><div class="tl-year"><b>${h.year}</b><span>${roman}</span></div>${body}</div>`;
+          }).join('')}</div>
+        </section>
+        <div class="grid" style="align-content:start">
+          <section class="card">
+            <div class="card-h"><div><h3>Rings leaderboard</h3><p class="sub">Current teams only</p></div></div>
+            ${rings.map((t) => `<a class="ring-row" href="#/team/${t.id}">${badge(t)}<span style="font-weight:750">${esc(t.name)}</span><span class="ring-icons" aria-label="${plural(t.rings, 'ring')}">${'<i></i>'.repeat(t.rings)}</span></a>`).join('')}
+          </section>
+          <section class="card">
+            <div class="card-h"><div><h3>2026 record book</h3><p class="sub">Through Week ${S.lastWeek}</p></div></div>
+            <div class="timeline">
+              ${rr('high', 'Highest score', R.high, f2(R.high.pts))}
+              ${rr('low', 'Lowest score', R.low, f2(R.low.pts))}
+              ${rr('blow', 'Biggest blowout', R.blowout, '+' + f2(R.blowout.margin))}
+              ${rr('close', 'Closest win', R.closest, '+' + f2(R.closest.margin))}
+              ${rr('hl', 'Highest score in a loss', R.highLoss, f2(R.highLoss.pts))}
+              ${rr('lw', 'Lowest score in a win', R.lowWin, f2(R.lowWin.pts))}
+              ${rr('bp', 'Furthest above projection', R.bestVsProj, sign(R.bestVsProj.vsProj, f2))}
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  /* ---- Settings ---- */
+  function pageSettings() {
+    const s = D.settings;
+    const sc = s.scoring;
+    const yd = s.vsYahooDefault;
+    const kv = (rows) => `<div class="kv">${rows.map(([k, v, d]) => `<div>${k}${d ? `<span class="def">Yahoo default: ${esc(d)}</span>` : ''}</div><div>${v}</div>`).join('')}</div>`;
+    const dflt = (k) => (yd[k] ? yd[k].replace(/^.*\(Yahoo\s*/, '').replace(/\)$/, '') : null);
+    const c = state.commish;
+    const teamsOpts = `<option value="">No team picked</option>` + S.standings.map((t) => `<option value="${t.id}" ${state.me === t.id ? 'selected' : ''}>${t.emoji} ${esc(t.name)}</option>`).join('');
+    return `
+      <h1 class="section-title">League settings</h1>
+      <p class="section-sub">${esc(s.format)}</p>
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-h"><div><h3>This phone</h3><p class="sub">Saved on this device only</p></div></div>
+          <div class="switch"><span>My team</span><label class="select"><span class="sr">My team</span><select data-me-select>${teamsOpts}</select></label></div>
+          <div class="switch"><span>Appearance</span><div class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map((m) => `<button data-theme-set="${m}" aria-pressed="${state.theme === m}">${m === 'auto' ? 'Auto' : m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div></div>
+        </section>
+        <section class="card commish">
+          <div class="card-h"><div><span class="chip gold">Commissioner mode</span><h3 style="margin-top:8px">Try a rule before we vote on it</h3><p class="sub">Changes the standings and playoff picture on this phone only. Nobody else sees it.</p></div></div>
+          <label class="switch"><span><b>Median game</b><br><span class="sub">Each week, a second W or L for beating half the league</span></span><input type="checkbox" data-commish="median" ${c.median ? 'checked' : ''}></label>
+          <div class="switch"><span><b>Playoff teams</b><br><span class="sub">Real setting: 8</span></span><div class="seg" role="group" aria-label="Playoff teams">${[4, 6, 8].map((n) => `<button data-field="${n}" aria-pressed="${c.field === n}">${n}</button>`).join('')}</div></div>
+          ${c.median || c.field !== 8 ? '<div style="display:flex;gap:8px;margin-top:6px"><a class="btn" href="#/standings">See standings</a><button class="btn ghost" data-commish-reset>Reset</button></div>' : ''}
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Season</h3></div></div>
+          ${kv([
+            ['Teams', '12'],
+            ['Regular season', `Weeks 1-${s.regularSeasonWeeks}`],
+            ['Playoffs', `${s.playoffs.teams} teams, Weeks ${s.playoffs.weeks[0]}-${s.playoffs.weeks[s.playoffs.weeks.length - 1]}`],
+            ['Reseeding', s.playoffs.reseeding ? 'Yes' : 'No'],
+            ['Tiebreaker', esc(s.playoffs.tiebreaker)],
+            ['Draft', `${esc(s.draft.type)}, ${new Date(s.draft.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`],
+            ['Trade deadline', new Date(s.trades.deadline + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })],
+            ['Trade review', esc(s.trades.review)],
+            ['Waivers', `${esc(s.waivers.type)}, ${esc(s.waivers.period)}`],
+            ['Injured to IR directly', s.waivers.injuredDirectToIR ? 'Yes' : 'No'],
+          ])}
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Roster</h3></div></div>
+          ${kv([
+            ['Starters', s.roster.starters.join(', ')],
+            ['Bench', String(s.roster.bench)],
+            ['Injured reserve', String(s.roster.ir)],
+          ])}
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Offense scoring</h3><p class="sub">Full PPR</p></div></div>
+          ${kv([
+            ['Passing yards', `1 per ${sc.offense.passYdsPerPoint}`],
+            ['Passing TD', sc.offense.passTD],
+            ['Interception', sc.offense.int, dflt('int')],
+            ['Rushing yards', `1 per ${sc.offense.rushYdsPerPoint}`],
+            ['Rushing TD', sc.offense.rushTD],
+            ['Reception', sc.offense.reception, dflt('reception')],
+            ['Receiving yards', `1 per ${sc.offense.recYdsPerPoint}`],
+            ['Receiving TD', sc.offense.recTD],
+            ['Return yards', `1 per ${sc.offense.returnYdsPerPoint}`, dflt('returnYds')],
+            ['Return TD', sc.offense.returnTD],
+            ['2-point conversion', sc.offense.twoPoint, dflt('twoPoint')],
+            ['Fumble lost', sc.offense.fumbleLost],
+          ])}
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Kicker and defense</h3></div></div>
+          ${kv([
+            ['FG made', `1 per ${sc.kicker.fgYdsPerPoint} yards`, dflt('fgYds')],
+            ['FG missed', sc.kicker.fgMissedAnyDistance, dflt('fgMissed')],
+            ['PAT made', sc.kicker.patMade],
+            ['PAT missed', sc.kicker.patMissed, dflt('patMissed')],
+            ['Sack', sc.defense.sack],
+            ['Interception', sc.defense.int],
+            ['Fumble recovery', sc.defense.fumbleRecovery],
+            ['Defensive TD', sc.defense.td],
+            ['Safety', sc.defense.safety, dflt('safety')],
+            ['Blocked kick', sc.defense.blockedKick, dflt('blockedKick')],
+            ['Kick/punt return TD', sc.defense.kickPuntReturnTD, dflt('kickPuntReturnTD')],
+            ...sc.defense.pointsAllowed.map((p) => [`Points allowed ${p.range}`, p.pts, dflt({ '14-20': 'pa14to20', '21-27': 'pa21to27', '28-34': 'pa28to34' }[p.range] || '')]),
+          ])}
+        </section>
+      </div>
+      <p class="sub" style="margin-top:14px">Not a cash league. Rules shown are the real 2026 Yahoo settings.</p>`;
+  }
+
+  /* ---------------- Shell: nav, sheets, router ---------------- */
+  const icons = {
+    home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+    standings: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+    matchups: '<svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 12h18"/></svg>',
+    stats: '<svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg>',
+    more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>',
+  };
+  const routes = {
+    '': { title: 'Home', render: pageHome, nav: 'home' },
+    standings: { title: 'Standings', render: pageStandings, nav: 'standings' },
+    matchups: { title: 'Matchups', render: pageMatchups, nav: 'matchups' },
+    stats: { title: 'Stats Lab', render: pageStats, nav: 'stats' },
+    teams: { title: 'Teams', render: pageTeams, nav: 'more' },
+    team: { title: 'Team', render: pageTeam, nav: 'more' },
+    power: { title: 'Power rankings', render: pagePower, nav: 'more' },
+    history: { title: 'History', render: pageHistory, nav: 'more' },
+    settings: { title: 'League settings', render: pageSettings, nav: 'more' },
+  };
+  const moreLinks = [
+    ['teams', '👥', 'Teams', 'All 12 rosters and team pages'],
+    ['power', '⚡', 'Power rankings', 'Who is actually the best right now'],
+    ['history', '🏆', 'History', 'Champions and rings since 2011'],
+    ['settings', '⚙️', 'League settings', 'Scoring, rules, commissioner mode'],
+  ];
+
+  function shell() {
+    document.body.innerHTML = `
+      <a class="sr" href="#main">Skip to content</a>
+      <header class="topbar"><div class="topbar-in">
+        <a class="brand" href="#/" aria-label="MFFL home">MFFL<span class="xvi">XVI</span></a>
+        <nav class="topnav" aria-label="Main">
+          ${[['', 'Home'], ['standings', 'Standings'], ['matchups', 'Matchups'], ['stats', 'Stats Lab'], ['power', 'Power'], ['teams', 'Teams'], ['history', 'History'], ['settings', 'Settings']].map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}
+        </nav>
+        <div class="top-actions"><button class="me-btn" data-open-picker aria-label="Pick your team"></button></div>
+      </div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="foot"><span>MFFL · Season XVI · Data through Week <span data-lastweek></span></span><span>Demo for 2027 · Not affiliated with Yahoo</span></footer>
+      <nav class="botnav" aria-label="Main"><div class="botnav-in">
+        <a href="#/" data-nav="home">${icons.home}<span>Home</span></a>
+        <a href="#/standings" data-nav="standings">${icons.standings}<span>Standings</span></a>
+        <a href="#/matchups" data-nav="matchups">${icons.matchups}<span>Matchups</span></a>
+        <a href="#/stats" data-nav="stats">${icons.stats}<span>Stats</span></a>
+        <button data-nav="more" data-open-more aria-haspopup="dialog">${icons.more}<span>More</span></button>
+      </div></nav>
+      <div class="tooltip" role="tooltip" id="tt"></div>
+      <div class="scrim" hidden></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>`;
+    $('[data-lastweek]').textContent = S.lastWeek;
+    renderMeBtn();
+  }
+
+  function renderMeBtn() {
+    const b = $('.me-btn');
+    const t = state.me && T(state.me);
+    b.innerHTML = t ? `<span class="badge is-me">${t.emoji}</span><span class="t">${esc(t.short)}</span>` : `<span class="badge">＋</span><span class="t">My team</span>`;
+  }
+
+  let lastFocus = null;
+  function openSheet(html) {
+    const sheet = $('.sheet');
+    const scrim = $('.scrim');
+    lastFocus = document.activeElement;
+    sheet.innerHTML = `<div class="grab"></div>${html}`;
+    sheet.hidden = false;
+    scrim.hidden = false;
+    requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); });
+    const first = sheet.querySelector('button, a');
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+  }
+  function closeSheet() {
+    const sheet = $('.sheet');
+    const scrim = $('.scrim');
+    if (sheet.hidden) return;
+    sheet.classList.remove('on');
+    scrim.classList.remove('on');
+    setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 230);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function openPicker() {
+    openSheet(`<h2 id="sheet-title">Which team is yours?</h2><p class="sub">Your team shows in gold on every chart. Saved on this phone.</p>
+      <div class="pick-grid">${S.standings.map((t) => `<button class="pick" data-pick="${t.id}" aria-pressed="${state.me === t.id}"><span class="badge">${t.emoji}</span>${esc(t.name)}</button>`).join('')}</div>
+      ${state.me ? '<div style="margin-top:12px"><button class="btn ghost" data-pick="">Clear my team</button></div>' : ''}`);
+  }
+  function openMore() {
+    openSheet(`<h2 id="sheet-title">More</h2>
+      <div class="more-list">${moreLinks.map(([r, ico, l, d]) => `<a href="#/${r}" data-close><span class="ico">${ico}</span><span>${l}<small>${d}</small></span></a>`).join('')}</div>`);
+  }
+
+  function setTheme(m) {
+    state.theme = m;
+    store.set('theme', m);
+    if (m === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', m);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--page').trim());
+    route(true);
+  }
+  function setMe(id) {
+    state.me = id || null;
+    store.set('me', state.me);
+    state.focus = null;
+    renderMeBtn();
+    route(true);
+  }
+
+  function parse() {
+    const h = location.hash.replace(/^#\/?/, '');
+    const [name, arg] = h.split('/');
+    return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined, known: !!routes[name] || !h };
+  }
+  let lastRoute = '';
+  function route(keepScroll) {
+    const r = parse();
+    const def = routes[r.name];
+    charts = {};
+    lastWidths = new Map();
+    hideTip();
+    const main = $('main');
+    main.innerHTML = `<div class="view">${def.render(r.arg)}</div>`;
+    const key = r.name + '/' + (r.arg || '');
+    const title = r.name === 'team' && T(r.arg) ? T(r.arg).name : def.title;
+    document.title = r.name === '' ? 'MFFL · This is what our league could be' : `${title} · MFFL`;
+    $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', false));
+    $$(`[data-nav="${def.nav}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
+    $$('[data-route]').forEach((a) => {
+      const on = a.dataset.route === r.name || (r.name === 'team' && a.dataset.route === 'teams');
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (!keepScroll && key !== lastRoute) window.scrollTo(0, 0);
+    lastRoute = key;
+    drawCharts(true);
+    const wb = $('.weekbar [aria-current="true"]');
+    if (wb) wb.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  /* ---------------- Tooltip ---------------- */
+  let tipEl = null;
+  let tipOwner = null;
+  function showTip(el, x, y) {
+    const tt = $('#tt');
+    if (tipEl && tipEl !== el) tipEl.classList.remove('on');
+    tipEl = el;
+    if (el.classList.contains('band')) el.classList.add('on');
+    tt.innerHTML = el.getAttribute('data-tip');
+    tt.classList.add('on');
+    const r = tt.getBoundingClientRect();
+    const vw = window.innerWidth;
+    let left = x - r.width / 2;
+    left = Math.max(8, Math.min(vw - r.width - 8, left));
+    let top = y - r.height - 14;
+    if (top < 60) top = y + 18;
+    tt.style.left = left + 'px';
+    tt.style.top = top + 'px';
+  }
+  function hideTip() {
+    const tt = $('#tt');
+    if (tt) tt.classList.remove('on');
+    if (tipEl) tipEl.classList.remove('on');
+    tipEl = null;
+    tipOwner = null;
+  }
+
+  /* ---------------- Events ---------------- */
+  function bind() {
+    window.addEventListener('hashchange', () => { closeSheet(); route(); });
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawCharts(false), 120); });
+    window.addEventListener('scroll', () => { if (tipOwner !== 'mouse') hideTip(); }, { passive: true });
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onMq = () => { if (state.theme === 'auto') route(true); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = e.target.closest && e.target.closest('[data-tip]');
+      if (el) { tipOwner = 'mouse'; showTip(el, e.clientX, e.clientY); }
+      else if (tipOwner === 'mouse') hideTip();
+    });
+    document.addEventListener('focusin', (e) => {
+      const el = e.target.closest && e.target.closest('[data-tip]');
+      if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); tipOwner = 'focus'; showTip(el, r.left + r.width / 2, r.top); }
+    });
+    document.addEventListener('focusout', () => { if (tipOwner === 'focus') hideTip(); });
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      const tipTarget = t.closest('[data-tip]');
+      if (tipTarget && !t.closest('a')) {
+        if (tipEl === tipTarget && tipOwner === 'tap') hideTip();
+        else { tipOwner = 'tap'; showTip(tipTarget, e.clientX, e.clientY); }
+        return;
+      } else if (tipOwner === 'tap') hideTip();
+
+      if (t.closest('[data-open-picker]')) { e.preventDefault(); openPicker(); return; }
+      if (t.closest('[data-open-more]')) { e.preventDefault(); openMore(); return; }
+      if (t.closest('.scrim')) { closeSheet(); return; }
+      const pick = t.closest('[data-pick]');
+      if (pick) { closeSheet(); setMe(pick.dataset.pick); return; }
+      if (t.closest('[data-close]')) { closeSheet(); return; }
+      const sm = t.closest('[data-set-me]');
+      if (sm) { setMe(state.me === sm.dataset.setMe ? null : sm.dataset.setMe); return; }
+      const tg = t.closest('[data-toggle-table]');
+      if (tg) {
+        const box = tg.nextElementSibling;
+        const open = box.hidden;
+        box.hidden = !open;
+        tg.setAttribute('aria-expanded', String(open));
+        tg.textContent = open ? 'Hide table' : 'Show table';
+        return;
+      }
+      const th = t.closest('th[data-sort]');
+      if (th) { sortBy(th.dataset.sort); return; }
+      const ts = t.closest('[data-theme-set]');
+      if (ts) { setTheme(ts.dataset.themeSet); return; }
+      const fb = t.closest('[data-field]');
+      if (fb) { state.commish = { ...state.commish, field: +fb.dataset.field }; saveCommish(); return; }
+      if (t.closest('[data-commish-reset]')) { state.commish = { median: false, field: 8 }; saveCommish(); return; }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSheet(); hideTip(); }
+      const th = e.target.closest && e.target.closest('th[data-sort]');
+      if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortBy(th.dataset.sort); }
+    });
+    document.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.matches('[data-focus]')) { state.focus = t.value; route(true); }
+      if (t.matches('[data-me-select]')) setMe(t.value);
+      if (t.matches('[data-commish="median"]')) { state.commish = { ...state.commish, median: t.checked }; saveCommish(); }
+    });
+  }
+  function sortBy(key) {
+    if (state.sort.key === key) state.sort = { key, dir: -state.sort.dir };
+    else state.sort = { key, dir: 1 };
+    route(true);
+    const th = $(`th[data-sort="${key}"]`);
+    if (th) th.focus({ preventScroll: true });
+  }
+  function saveCommish() {
+    store.set('commish', state.commish);
+    rebuild();
+    route(true);
+  }
+
+  shell();
+  bind();
+  if (state.theme !== 'auto') document.documentElement.setAttribute('data-theme', state.theme);
+  route();
+})();
+
+</script>
+</body>
+</html>
