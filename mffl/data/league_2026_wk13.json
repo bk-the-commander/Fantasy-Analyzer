@@ -1,0 +1,208 @@
+{
+  "league": "MFFL XVI",
+  "season": 2026,
+  "asOfWeek": 13,
+  "source": "Yahoo screenshots supplied by the commissioner, Week 13 (before Sunday games)",
+  "notes": [
+    "Owners are first names only on purpose: this repository is public.",
+    "Standings are through Week 12 (12 games played).",
+    "Rosters marked complete:false have not been supplied yet."
+  ],
+  "teams": [
+    {"id": "cornbreads", "name": "Cornbreads", "owner": "Matt", "emoji": "🌽", "rings": 0, "w": 8, "l": 4, "t": 0, "pf": 1655.62},
+    {"id": "ryanc", "name": "HardHittin'RyanC", "owner": "Ryan", "emoji": "💥", "rings": 3, "w": 8, "l": 4, "t": 0, "pf": 1390.36},
+    {"id": "tribe", "name": "The Tribe", "owner": "Billy", "emoji": "🦅", "rings": 3, "w": 7, "l": 5, "t": 0, "pf": 1577.36},
+    {"id": "njigba", "name": "Njigba please", "owner": "Marc", "emoji": "👽", "rings": 2, "w": 7, "l": 5, "t": 0, "pf": 1486.74},
+    {"id": "fns", "name": "The FN's", "owner": "Andrew M", "emoji": null, "rings": 1, "w": 7, "l": 5, "t": 0, "pf": 1421.46},
+    {"id": "phippadelphia", "name": "Phippadelphia", "owner": "Zach", "emoji": null, "rings": 0, "w": 6, "l": 6, "t": 0, "pf": 1529.02},
+    {"id": "saints", "name": "the saints", "owner": "Alex", "emoji": null, "rings": 3, "w": 6, "l": 6, "t": 0, "pf": 1481.98},
+    {"id": "killerbs", "name": "Killer B's", "owner": "Drew", "emoji": "🐝", "rings": 0, "w": 6, "l": 6, "t": 0, "pf": 1299.24},
+    {"id": "woodfellas", "name": "Woodfellas", "owner": "Connor", "emoji": "🍝", "rings": 0, "w": 5, "l": 7, "t": 0, "pf": 1469.26},
+    {"id": "griddy", "name": "Griddy & Beau's", "owner": "Andrew P", "emoji": null, "rings": 0, "w": 4, "l": 8, "t": 0, "pf": 1499.34},
+    {"id": "metop", "name": "MeTopTerriBottom", "owner": "Oscar", "emoji": "🤪", "rings": 0, "w": 4, "l": 8, "t": 0, "pf": 1297.20},
+    {"id": "nohamstrings", "name": "No hamstrings", "owner": "Daniel", "emoji": null, "rings": 2, "w": 4, "l": 8, "t": 0, "pf": 1286.38}
+  ],
+  "ringsNote": "Njigba please's 2 rings were won under its previous owner, before Marc took over in Week 3 of 2026.",
+  "rosters": {
+    "nohamstrings": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "C. Williams", "pos": "QB", "nfl": "CHI"},
+        {"slot": "RB", "name": "D. Montgomery", "pos": "RB", "nfl": "HOU"},
+        {"slot": "RB", "name": "J. Mason", "pos": "RB", "nfl": "MIN"},
+        {"slot": "WR", "name": "L. Burden III", "pos": "WR", "nfl": "CHI"},
+        {"slot": "WR", "name": "T. Dell", "pos": "WR", "nfl": "HOU", "status": "Q"},
+        {"slot": "TE", "name": "T. Hockenson", "pos": "TE", "nfl": "MIN"},
+        {"slot": "FLEX", "name": "D. Vele", "pos": "WR", "nfl": "NO"},
+        {"slot": "K", "name": "C. Little", "pos": "K", "nfl": "JAX"},
+        {"slot": "DEF", "name": "Vikings", "pos": "DEF", "nfl": "MIN"}
+      ],
+      "bench": [
+        {"name": "D. Henry", "pos": "RB", "nfl": "BAL", "status": "BYE"},
+        {"name": "D. Boston", "pos": "WR", "nfl": "CLE", "status": "Q"},
+        {"name": "K. Pitts Sr.", "pos": "TE", "nfl": "ATL"},
+        {"name": "C. Kiner", "pos": "RB", "nfl": "NE"},
+        {"name": "J. Addison", "pos": "WR", "nfl": "MIN", "status": "Q"}
+      ],
+      "ir": [{"name": "J. Love", "pos": "RB", "nfl": "ARI", "status": "IR-R"}]
+    },
+    "metop": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "B. Purdy", "pos": "QB", "nfl": "SF", "status": "Q"},
+        {"slot": "RB", "name": "S. Barkley", "pos": "RB", "nfl": "PHI"},
+        {"slot": "RB", "name": "C. Rodriguez Jr.", "pos": "RB", "nfl": "JAX"},
+        {"slot": "WR", "name": "D. Smith", "pos": "WR", "nfl": "PHI", "status": "Q"},
+        {"slot": "WR", "name": "K. Concepcion Jr.", "pos": "WR", "nfl": "CLE"},
+        {"slot": "TE", "name": "S. Roush", "pos": "TE", "nfl": "CHI"},
+        {"slot": "FLEX", "name": "A. Jones Sr.", "pos": "RB", "nfl": "MIN"},
+        {"slot": "K", "name": "C. Boswell", "pos": "K", "nfl": "PIT"},
+        {"slot": "DEF", "name": "Eagles", "pos": "DEF", "nfl": "PHI"}
+      ],
+      "bench": [
+        {"name": "A. Jeanty", "pos": "RB", "nfl": "LV", "status": "BYE"},
+        {"name": "G. Wilson", "pos": "WR", "nfl": "NYJ", "status": "BYE"},
+        {"name": "J. Milton", "pos": "QB", "nfl": "PHI"},
+        {"name": "T. Warren", "pos": "TE", "nfl": "IND", "status": "BYE"},
+        {"name": "W. Shipley", "pos": "RB", "nfl": "PHI"}
+      ],
+      "ir": [{"name": "T. Bigsby", "pos": "RB", "nfl": "PHI", "status": "IR-R"}]
+    },
+    "griddy": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "C. Ward", "pos": "QB", "nfl": "TEN"},
+        {"slot": "RB", "name": "C. Hubbard", "pos": "RB", "nfl": "CAR"},
+        {"slot": "RB", "name": "T. Etienne Jr.", "pos": "RB", "nfl": "NO"},
+        {"slot": "WR", "name": "J. Williams", "pos": "WR", "nfl": "DET"},
+        {"slot": "WR", "name": "N. Collins", "pos": "WR", "nfl": "HOU"},
+        {"slot": "TE", "name": "H. Fannin Jr.", "pos": "TE", "nfl": "CLE", "status": "Q"},
+        {"slot": "FLEX", "name": "T. Higgins", "pos": "WR", "nfl": "CIN", "status": "Q"},
+        {"slot": "K", "name": "D. Stevens", "pos": "K", "nfl": "WAS"},
+        {"slot": "DEF", "name": "Broncos", "pos": "DEF", "nfl": "DEN"}
+      ],
+      "bench": [
+        {"name": "J. Taylor", "pos": "RB", "nfl": "IND", "status": "BYE"},
+        {"name": "D. Goedert", "pos": "TE", "nfl": "PHI", "status": "O"},
+        {"name": "G. Bernard", "pos": "WR", "nfl": "PIT"},
+        {"name": "K. Monangai", "pos": "RB", "nfl": "CHI"},
+        {"name": "S. McGowan", "pos": "RB", "nfl": "IND", "status": "O"}
+      ],
+      "ir": []
+    },
+    "woodfellas": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "T. Lawrence", "pos": "QB", "nfl": "JAX"},
+        {"slot": "RB", "name": "O. Hampton", "pos": "RB", "nfl": "LAC"},
+        {"slot": "RB", "name": "D. Swift", "pos": "RB", "nfl": "CHI"},
+        {"slot": "WR", "name": "J. Jefferson", "pos": "WR", "nfl": "MIN"},
+        {"slot": "WR", "name": "C. Watson", "pos": "WR", "nfl": "GB", "status": "Q"},
+        {"slot": "TE", "name": "T. Kelce", "pos": "TE", "nfl": "KC"},
+        {"slot": "FLEX", "name": "T. Allgeier", "pos": "RB", "nfl": "ARI"},
+        {"slot": "K", "name": "T. Bass", "pos": "K", "nfl": "BUF"},
+        {"slot": "DEF", "name": "Buccaneers", "pos": "DEF", "nfl": "TB"}
+      ],
+      "bench": [
+        {"name": "Z. Flowers", "pos": "WR", "nfl": "BAL", "status": "BYE"},
+        {"name": "D. Samuel Sr.", "pos": "WR", "nfl": "SF", "status": "O"},
+        {"name": "K. Allen", "pos": "WR", "nfl": "SF"},
+        {"name": "K. Vidal", "pos": "RB", "nfl": "LAC", "status": "O"},
+        {"name": "S. Perine", "pos": "RB", "nfl": "CIN"}
+      ],
+      "ir": [{"name": "R. Harvey", "pos": "RB", "nfl": "DEN", "status": "IR-R"}]
+    },
+    "killerbs": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "J. Love", "pos": "QB", "nfl": "GB"},
+        {"slot": "RB", "name": "C. McCaffrey", "pos": "RB", "nfl": "SF"},
+        {"slot": "RB", "name": "J. Price", "pos": "RB", "nfl": "SEA", "status": "Q"},
+        {"slot": "WR", "name": "M. Nabers", "pos": "WR", "nfl": "NYG", "status": "Q"},
+        {"slot": "WR", "name": "S. Diggs", "pos": "WR", "nfl": "WAS"},
+        {"slot": "TE", "name": "A. Barner", "pos": "TE", "nfl": "SEA"},
+        {"slot": "FLEX", "name": "J. Jacobs", "pos": "RB", "nfl": "GB", "status": "Q"},
+        {"slot": "K", "name": "C. McLaughlin", "pos": "K", "nfl": "TB"},
+        {"slot": "DEF", "name": "49ers", "pos": "DEF", "nfl": "SF"}
+      ],
+      "bench": [
+        {"name": "C. Loveland", "pos": "TE", "nfl": "CHI", "status": "O"},
+        {"name": "K. Shakir", "pos": "WR", "nfl": "BUF"},
+        {"name": "W. Marks", "pos": "RB", "nfl": "HOU"},
+        {"name": "B. Aiyuk", "pos": "WR", "nfl": "WAS", "status": "NA"},
+        {"name": "Seahawks", "pos": "DEF", "nfl": "SEA"}
+      ],
+      "ir": [{"name": "A. Brown", "pos": "WR", "nfl": "NE", "status": "IR"}]
+    },
+    "saints": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "J. Allen", "pos": "QB", "nfl": "BUF"},
+        {"slot": "RB", "name": "B. Robinson", "pos": "RB", "nfl": "ATL"},
+        {"slot": "RB", "name": "D. Singletary", "pos": "RB", "nfl": "NYG"},
+        {"slot": "WR", "name": "M. Golden", "pos": "WR", "nfl": "GB", "status": "Q"},
+        {"slot": "WR", "name": "J. Cameron", "pos": "WR", "nfl": "JAX"},
+        {"slot": "TE", "name": "T. McBride", "pos": "TE", "nfl": "ARI"},
+        {"slot": "FLEX", "name": "R. Dowdle", "pos": "RB", "nfl": "PIT"},
+        {"slot": "K", "name": "C. Santos", "pos": "K", "nfl": "CHI"},
+        {"slot": "DEF", "name": "Bengals", "pos": "DEF", "nfl": "CIN"}
+      ],
+      "bench": [
+        {"name": "C. Skattebo", "pos": "RB", "nfl": "NYG", "status": "O"},
+        {"name": "C. Douglas", "pos": "WR", "nfl": "MIA"},
+        {"name": "P. Washington", "pos": "WR", "nfl": "JAX", "status": "O"},
+        {"name": "D. Sampson", "pos": "RB", "nfl": "CLE"},
+        {"name": "M. Fields", "pos": "WR", "nfl": "NYG"}
+      ],
+      "ir": [{"name": "R. Doubs", "pos": "WR", "nfl": "NE", "status": "IR-R"}]
+    },
+    "phippadelphia": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "C. Stroud", "pos": "QB", "nfl": "HOU"},
+        {"slot": "RB", "name": "B. Irving", "pos": "RB", "nfl": "TB"},
+        {"slot": "RB", "name": "K. Walker III", "pos": "RB", "nfl": "KC"},
+        {"slot": "WR", "name": "A. St. Brown", "pos": "WR", "nfl": "DET"},
+        {"slot": "WR", "name": "C. Olave", "pos": "WR", "nfl": "NO"},
+        {"slot": "TE", "name": "S. LaPorta", "pos": "TE", "nfl": "DET"},
+        {"slot": "FLEX", "name": "Z. Charbonnet", "pos": "RB", "nfl": "SEA"},
+        {"slot": "K", "name": "J. Myers", "pos": "K", "nfl": "SEA"},
+        {"slot": "DEF", "name": "Cowboys", "pos": "DEF", "nfl": "DAL"}
+      ],
+      "bench": [
+        {"name": "O. Gordon II", "pos": "RB", "nfl": "MIA"},
+        {"name": "J. Croskey-Merritt", "pos": "RB", "nfl": "WAS"},
+        {"name": "D. Metcalf", "pos": "WR", "nfl": "PIT"},
+        {"name": "K. Cousins", "pos": "QB", "nfl": "MIN"},
+        {"name": "S. Shrader", "pos": "K", "nfl": "IND", "status": "BYE"}
+      ],
+      "ir": [{"name": "B. Robinson Jr.", "pos": "RB", "nfl": "ATL", "status": "IR"}]
+    },
+    "fns": {
+      "complete": true,
+      "starters": [
+        {"slot": "QB", "name": "P. Mahomes", "pos": "QB", "nfl": "KC"},
+        {"slot": "RB", "name": "J. Cook III", "pos": "RB", "nfl": "BUF"},
+        {"slot": "RB", "name": "E. Johnson", "pos": "RB", "nfl": "KC"},
+        {"slot": "WR", "name": "T. McMillan", "pos": "WR", "nfl": "CAR"},
+        {"slot": "WR", "name": "R. Odunze", "pos": "WR", "nfl": "CHI"},
+        {"slot": "TE", "name": "G. Kittle", "pos": "TE", "nfl": "SF"},
+        {"slot": "FLEX", "name": "Q. Judkins", "pos": "RB", "nfl": "CLE"},
+        {"slot": "K", "name": "B. Aubrey", "pos": "K", "nfl": "DAL"},
+        {"slot": "DEF", "name": "Texans", "pos": "DEF", "nfl": "HOU"}
+      ],
+      "bench": [
+        {"name": "J. Waddle", "pos": "WR", "nfl": "DEN"},
+        {"name": "J. Downs", "pos": "WR", "nfl": "KC"},
+        {"name": "J. Coker", "pos": "WR", "nfl": "CAR"},
+        {"name": "M. Lemon", "pos": "WR", "nfl": "PHI"},
+        {"name": "S. Tucker", "pos": "RB", "nfl": "TB"}
+      ],
+      "ir": [{"name": "K. Gainwell", "pos": "RB", "nfl": "TB", "status": "IR"}]
+    },
+    "tribe": {"complete": false},
+    "cornbreads": {"complete": false},
+    "ryanc": {"complete": false},
+    "njigba": {"complete": false}
+  }
+}
