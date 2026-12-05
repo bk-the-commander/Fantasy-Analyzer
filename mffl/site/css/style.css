@@ -259,6 +259,7 @@ svg.chart .line-mute { fill: none; stroke: var(--mute); stroke-width: 1.5; strok
 svg.chart .line-ref { fill: none; stroke: var(--ref); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 svg.chart .line-hl { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 svg.chart .dot { fill: var(--mark); stroke: var(--surface); stroke-width: 2; }
+svg.chart .dot-mute { fill: var(--mute); }
 svg.chart .dot-hl { fill: var(--acc); stroke: var(--surface); stroke-width: 2; }
 svg.chart .band { fill: transparent; }
 svg.chart .band.on { fill: var(--ink); fill-opacity: 0.05; }
@@ -447,3 +448,64 @@ html.lock, html.lock body { overflow: hidden; }
 .switch input { font-size: 16px; }
 .team-head h1 { overflow-wrap: anywhere; }
 .team-head > div { flex: 1; }
+
+/* ---------- Power rankings ---------- */
+.theme-card { background: linear-gradient(135deg, var(--turf), var(--turf-2)); color: #f4f7f2; }
+.theme-card .eyebrow { color: #ffb68a; }
+.theme-line { font-size: 16px; font-weight: 650; line-height: 1.4; margin: 6px 0 14px; letter-spacing: -0.01em; }
+.theme-card .btn.ghost { background: rgba(0, 0, 0, 0.28); color: #f4f7f2; box-shadow: inset 0 0 0 1px rgba(244, 247, 242, 0.25); }
+.pr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-actions .btn.sm { height: 44px; }
+details.pr { border-top: 1px solid var(--line); }
+details.pr:first-child { border-top: 0; }
+details.pr > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 4px; min-height: 60px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+details.pr > summary::-webkit-details-marker { display: none; }
+details.pr > summary:active { background: var(--surface-2); }
+details.pr > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 10px; }
+details.pr .grow { flex: 1; min-width: 0; }
+details.pr .name { display: block; font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.pr .meta { display: block; color: var(--ink-2); font-size: 12.5px; }
+details.pr .right { text-align: right; flex: none; line-height: 1.15; }
+details.pr .big { font-weight: 850; font-size: 17px; letter-spacing: -0.02em; }
+details.pr .chip { flex: none; }
+details.pr[open] > summary { background: var(--surface-2); border-radius: 12px; }
+.pr-body { padding: 10px 4px 16px; }
+.comps { display: grid; gap: 6px; margin-bottom: 12px; }
+.comp { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); }
+.comp .num { text-align: right; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; }
+.meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.meter i, .odds i { display: block; height: 100%; border-radius: 999px; background: var(--ink-3); }
+.is-me-row .meter i, .is-me-row .odds i { background: var(--acc); }
+.blurb { font-size: 15px; line-height: 1.5; margin: 0 0 6px; }
+.blurb-key { font-size: 14px; font-weight: 700; margin: 0 0 12px; }
+.grid.tight { gap: 10px; }
+.grid.tight .card { padding: 14px; }
+.grid.tight .row-link { min-height: 48px; padding: 6px 2px; gap: 10px; }
+@media (max-width: 759px) { .grid-2.tight { grid-template-columns: 1fr 1fr; } .grid-2.tight .card-h { margin-bottom: 4px; } .grid-2.tight .card .sub { font-size: 12px; } .grid-2.tight .badge { display: none; } }
+.empty { font-size: 13.5px; }
+.grid.tight .empty { padding: 10px 4px; text-align: left; }
+sup { font-size: 0.7em; line-height: 0; margin-left: 1px; color: var(--ink-3); }
+
+/* ---------- Playoffs ---------- */
+.odds { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; max-width: 220px; }
+.pickrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
+.pickrow button { min-height: 52px; padding: 6px 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.pickrow button[aria-pressed='true'] { background: var(--acc-soft); border-color: var(--acc); }
+.pickrow button[aria-pressed='true'] .pk-pct { color: var(--acc-text); }
+.pickrow .pk-name { font-weight: 750; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pickrow .pk-pct { font-size: 12px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 14px; }
+.pickrow .pk-v { align-self: center; font-size: 11px; font-weight: 750; color: var(--ink-3); text-transform: uppercase; }
+button.link { background: none; border: 0; font: inherit; font-weight: 700; font-size: 13.5px; }
+
+/* ---------- Toast & copy sheet ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 86px); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 80; background: var(--ink); color: var(--page); font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); transition: opacity 0.2s, transform 0.2s; max-width: calc(100vw - 32px); text-align: center; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 900px) { .toast { bottom: 28px; } }
+.post-text { width: 100%; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 12px; resize: vertical; min-height: 40vh; }
+details.pr .gap { display: block; margin-top: 4px; }
+.how { margin: 0; display: grid; gap: 0; }
+.how > div { padding: 10px 0; border-top: 1px solid var(--line); }
+.how > div:first-child { border-top: 0; }
+.how dt { display: flex; justify-content: space-between; font-weight: 750; }
+.how dd { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+@media (min-width: 760px) { .how { grid-template-columns: 1fr 1fr; column-gap: 24px; } .how > div:nth-child(2) { border-top: 0; } }

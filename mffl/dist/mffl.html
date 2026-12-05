@@ -9,12 +9,7 @@
 <meta property="og:title" content="MFFL · This is what our league could be">
 <meta property="og:description" content="Real 2026 stats, luck index, power rankings and 16 seasons of history. Tap in.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mffl-league.github.io/">
 <meta property="og:site_name" content="MFFL">
-<meta property="og:image" content="https://mffl-league.github.io/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="This is what MFFL could be. Luck index, power rankings, every champion since 2011.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#06100b" media="(prefers-color-scheme: dark)">
@@ -292,6 +287,7 @@ svg.chart .line-mute { fill: none; stroke: var(--mute); stroke-width: 1.5; strok
 svg.chart .line-ref { fill: none; stroke: var(--ref); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 svg.chart .line-hl { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 svg.chart .dot { fill: var(--mark); stroke: var(--surface); stroke-width: 2; }
+svg.chart .dot-mute { fill: var(--mute); }
 svg.chart .dot-hl { fill: var(--acc); stroke: var(--surface); stroke-width: 2; }
 svg.chart .band { fill: transparent; }
 svg.chart .band.on { fill: var(--ink); fill-opacity: 0.05; }
@@ -481,19 +477,101 @@ html.lock, html.lock body { overflow: hidden; }
 .team-head h1 { overflow-wrap: anywhere; }
 .team-head > div { flex: 1; }
 
+/* ---------- Power rankings ---------- */
+.theme-card { background: linear-gradient(135deg, var(--turf), var(--turf-2)); color: #f4f7f2; }
+.theme-card .eyebrow { color: #ffb68a; }
+.theme-line { font-size: 16px; font-weight: 650; line-height: 1.4; margin: 6px 0 14px; letter-spacing: -0.01em; }
+.theme-card .btn.ghost { background: rgba(0, 0, 0, 0.28); color: #f4f7f2; box-shadow: inset 0 0 0 1px rgba(244, 247, 242, 0.25); }
+.pr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-actions .btn.sm { height: 44px; }
+details.pr { border-top: 1px solid var(--line); }
+details.pr:first-child { border-top: 0; }
+details.pr > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 4px; min-height: 60px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+details.pr > summary::-webkit-details-marker { display: none; }
+details.pr > summary:active { background: var(--surface-2); }
+details.pr > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 10px; }
+details.pr .grow { flex: 1; min-width: 0; }
+details.pr .name { display: block; font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.pr .meta { display: block; color: var(--ink-2); font-size: 12.5px; }
+details.pr .right { text-align: right; flex: none; line-height: 1.15; }
+details.pr .big { font-weight: 850; font-size: 17px; letter-spacing: -0.02em; }
+details.pr .chip { flex: none; }
+details.pr[open] > summary { background: var(--surface-2); border-radius: 12px; }
+.pr-body { padding: 10px 4px 16px; }
+.comps { display: grid; gap: 6px; margin-bottom: 12px; }
+.comp { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); }
+.comp .num { text-align: right; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; }
+.meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.meter i, .odds i { display: block; height: 100%; border-radius: 999px; background: var(--ink-3); }
+.is-me-row .meter i, .is-me-row .odds i { background: var(--acc); }
+.blurb { font-size: 15px; line-height: 1.5; margin: 0 0 6px; }
+.blurb-key { font-size: 14px; font-weight: 700; margin: 0 0 12px; }
+.grid.tight { gap: 10px; }
+.grid.tight .card { padding: 14px; }
+.grid.tight .row-link { min-height: 48px; padding: 6px 2px; gap: 10px; }
+@media (max-width: 759px) { .grid-2.tight { grid-template-columns: 1fr 1fr; } .grid-2.tight .card-h { margin-bottom: 4px; } .grid-2.tight .card .sub { font-size: 12px; } .grid-2.tight .badge { display: none; } }
+.empty { font-size: 13.5px; }
+.grid.tight .empty { padding: 10px 4px; text-align: left; }
+sup { font-size: 0.7em; line-height: 0; margin-left: 1px; color: var(--ink-3); }
+
+/* ---------- Playoffs ---------- */
+.odds { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; max-width: 220px; }
+.pickrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
+.pickrow button { min-height: 52px; padding: 6px 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.pickrow button[aria-pressed='true'] { background: var(--acc-soft); border-color: var(--acc); }
+.pickrow button[aria-pressed='true'] .pk-pct { color: var(--acc-text); }
+.pickrow .pk-name { font-weight: 750; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pickrow .pk-pct { font-size: 12px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 14px; }
+.pickrow .pk-v { align-self: center; font-size: 11px; font-weight: 750; color: var(--ink-3); text-transform: uppercase; }
+button.link { background: none; border: 0; font: inherit; font-weight: 700; font-size: 13.5px; }
+
+/* ---------- Toast & copy sheet ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 86px); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 80; background: var(--ink); color: var(--page); font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); transition: opacity 0.2s, transform 0.2s; max-width: calc(100vw - 32px); text-align: center; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 900px) { .toast { bottom: 28px; } }
+.post-text { width: 100%; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 12px; resize: vertical; min-height: 40vh; }
+details.pr .gap { display: block; margin-top: 4px; }
+.how { margin: 0; display: grid; gap: 0; }
+.how > div { padding: 10px 0; border-top: 1px solid var(--line); }
+.how > div:first-child { border-top: 0; }
+.how dt { display: flex; justify-content: space-between; font-weight: 750; }
+.how dd { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+@media (min-width: 760px) { .how { grid-template-columns: 1fr 1fr; column-gap: 24px; } .how > div:nth-child(2) { border-top: 0; } }
+
 </style>
 </head>
 <body>
 <noscript><p style="padding:20px">MFFL needs JavaScript turned on.</p></noscript>
 <script>
-window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Yahoo screenshots supplied by the commissioner, Week 13 (before Sunday games)","notes":["No owner names anywhere: the site shows team names only.","Standings are through Week 12 (12 games played).","All 12 rosters supplied (Week 13, before Sunday games)."],"teams":[{"id":"cornbreads","name":"Cornbreads","emoji":"🌽","rings":0,"w":8,"l":4,"t":0,"pf":1655.62,"short":"Cornbreads"},{"id":"ryanc","name":"HardHittin'RyanC","emoji":"💥","rings":3,"w":8,"l":4,"t":0,"pf":1390.36,"short":"RyanC"},{"id":"tribe","name":"The Tribe","emoji":"🦅","rings":3,"w":7,"l":5,"t":0,"pf":1577.36,"short":"Tribe"},{"id":"njigba","name":"Njigba please","emoji":"👽","rings":0,"w":7,"l":5,"t":0,"pf":1486.74,"short":"Njigba"},{"id":"fns","name":"The FN's","emoji":"⚡","rings":1,"w":7,"l":5,"t":0,"pf":1421.46,"short":"FN's"},{"id":"phippadelphia","name":"Phippadelphia","emoji":"🔔","rings":0,"w":6,"l":6,"t":0,"pf":1529.02,"short":"Phipp"},{"id":"saints","name":"the saints","emoji":"😇","rings":2,"w":6,"l":6,"t":0,"pf":1481.98,"short":"Saints"},{"id":"killerbs","name":"Killer B's","emoji":"🐝","rings":0,"w":6,"l":6,"t":0,"pf":1299.24,"short":"Killer B's"},{"id":"woodfellas","name":"Woodfellas","emoji":"🍝","rings":0,"w":5,"l":7,"t":0,"pf":1469.26,"short":"Woodfellas"},{"id":"griddy","name":"Griddy & Beau's","emoji":"🕺","rings":0,"w":4,"l":8,"t":0,"pf":1499.34,"short":"Griddy"},{"id":"metop","name":"MeTopTerriBottom","emoji":"🤪","rings":0,"w":4,"l":8,"t":0,"pf":1297.2,"short":"MeTop"},{"id":"nohamstrings","name":"No hamstrings","emoji":"🦵","rings":2,"w":4,"l":8,"t":0,"pf":1286.38,"short":"No Hams"}],"rosters":{"nohamstrings":{"complete":true,"starters":[{"slot":"QB","name":"C. Williams","pos":"QB","nfl":"CHI"},{"slot":"RB","name":"D. Montgomery","pos":"RB","nfl":"HOU"},{"slot":"RB","name":"J. Mason","pos":"RB","nfl":"MIN"},{"slot":"WR","name":"L. Burden III","pos":"WR","nfl":"CHI"},{"slot":"WR","name":"T. Dell","pos":"WR","nfl":"HOU","status":"Q"},{"slot":"TE","name":"T. Hockenson","pos":"TE","nfl":"MIN"},{"slot":"FLEX","name":"D. Vele","pos":"WR","nfl":"NO"},{"slot":"K","name":"C. Little","pos":"K","nfl":"JAX"},{"slot":"DEF","name":"Vikings","pos":"DEF","nfl":"MIN"}],"bench":[{"name":"D. Henry","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"D. Boston","pos":"WR","nfl":"CLE","status":"Q"},{"name":"K. Pitts Sr.","pos":"TE","nfl":"ATL"},{"name":"C. Kiner","pos":"RB","nfl":"NE"},{"name":"J. Addison","pos":"WR","nfl":"MIN","status":"Q"}],"ir":[{"name":"J. Love","pos":"RB","nfl":"ARI","status":"IR-R"}]},"metop":{"complete":true,"starters":[{"slot":"QB","name":"B. Purdy","pos":"QB","nfl":"SF","status":"Q"},{"slot":"RB","name":"S. Barkley","pos":"RB","nfl":"PHI"},{"slot":"RB","name":"C. Rodriguez Jr.","pos":"RB","nfl":"JAX"},{"slot":"WR","name":"D. Smith","pos":"WR","nfl":"PHI","status":"Q"},{"slot":"WR","name":"K. Concepcion Jr.","pos":"WR","nfl":"CLE"},{"slot":"TE","name":"S. Roush","pos":"TE","nfl":"CHI"},{"slot":"FLEX","name":"A. Jones Sr.","pos":"RB","nfl":"MIN"},{"slot":"K","name":"C. Boswell","pos":"K","nfl":"PIT"},{"slot":"DEF","name":"Eagles","pos":"DEF","nfl":"PHI"}],"bench":[{"name":"A. Jeanty","pos":"RB","nfl":"LV","status":"BYE"},{"name":"G. Wilson","pos":"WR","nfl":"NYJ","status":"BYE"},{"name":"J. Milton","pos":"QB","nfl":"PHI"},{"name":"T. Warren","pos":"TE","nfl":"IND","status":"BYE"},{"name":"W. Shipley","pos":"RB","nfl":"PHI"}],"ir":[{"name":"T. Bigsby","pos":"RB","nfl":"PHI","status":"IR-R"}]},"griddy":{"complete":true,"starters":[{"slot":"QB","name":"C. Ward","pos":"QB","nfl":"TEN"},{"slot":"RB","name":"C. Hubbard","pos":"RB","nfl":"CAR"},{"slot":"RB","name":"T. Etienne Jr.","pos":"RB","nfl":"NO"},{"slot":"WR","name":"J. Williams","pos":"WR","nfl":"DET"},{"slot":"WR","name":"N. Collins","pos":"WR","nfl":"HOU"},{"slot":"TE","name":"H. Fannin Jr.","pos":"TE","nfl":"CLE","status":"Q"},{"slot":"FLEX","name":"T. Higgins","pos":"WR","nfl":"CIN","status":"Q"},{"slot":"K","name":"D. Stevens","pos":"K","nfl":"WAS"},{"slot":"DEF","name":"Broncos","pos":"DEF","nfl":"DEN"}],"bench":[{"name":"J. Taylor","pos":"RB","nfl":"IND","status":"BYE"},{"name":"D. Goedert","pos":"TE","nfl":"PHI","status":"O"},{"name":"G. Bernard","pos":"WR","nfl":"PIT"},{"name":"K. Monangai","pos":"RB","nfl":"CHI"},{"name":"S. McGowan","pos":"RB","nfl":"IND","status":"O"}],"ir":[]},"woodfellas":{"complete":true,"starters":[{"slot":"QB","name":"T. Lawrence","pos":"QB","nfl":"JAX"},{"slot":"RB","name":"O. Hampton","pos":"RB","nfl":"LAC"},{"slot":"RB","name":"D. Swift","pos":"RB","nfl":"CHI"},{"slot":"WR","name":"J. Jefferson","pos":"WR","nfl":"MIN"},{"slot":"WR","name":"C. Watson","pos":"WR","nfl":"GB","status":"Q"},{"slot":"TE","name":"T. Kelce","pos":"TE","nfl":"KC"},{"slot":"FLEX","name":"T. Allgeier","pos":"RB","nfl":"ARI"},{"slot":"K","name":"T. Bass","pos":"K","nfl":"BUF"},{"slot":"DEF","name":"Buccaneers","pos":"DEF","nfl":"TB"}],"bench":[{"name":"Z. Flowers","pos":"WR","nfl":"BAL","status":"BYE"},{"name":"D. Samuel Sr.","pos":"WR","nfl":"SF","status":"O"},{"name":"K. Allen","pos":"WR","nfl":"SF"},{"name":"K. Vidal","pos":"RB","nfl":"LAC","status":"O"},{"name":"S. Perine","pos":"RB","nfl":"CIN"}],"ir":[{"name":"R. Harvey","pos":"RB","nfl":"DEN","status":"IR-R"}]},"killerbs":{"complete":true,"starters":[{"slot":"QB","name":"J. Love","pos":"QB","nfl":"GB"},{"slot":"RB","name":"C. McCaffrey","pos":"RB","nfl":"SF"},{"slot":"RB","name":"J. Price","pos":"RB","nfl":"SEA","status":"Q"},{"slot":"WR","name":"M. Nabers","pos":"WR","nfl":"NYG","status":"Q"},{"slot":"WR","name":"S. Diggs","pos":"WR","nfl":"WAS"},{"slot":"TE","name":"A. Barner","pos":"TE","nfl":"SEA"},{"slot":"FLEX","name":"J. Jacobs","pos":"RB","nfl":"GB","status":"Q"},{"slot":"K","name":"C. McLaughlin","pos":"K","nfl":"TB"},{"slot":"DEF","name":"49ers","pos":"DEF","nfl":"SF"}],"bench":[{"name":"C. Loveland","pos":"TE","nfl":"CHI","status":"O"},{"name":"K. Shakir","pos":"WR","nfl":"BUF"},{"name":"W. Marks","pos":"RB","nfl":"HOU"},{"name":"B. Aiyuk","pos":"WR","nfl":"WAS","status":"NA"},{"name":"Seahawks","pos":"DEF","nfl":"SEA"}],"ir":[{"name":"A. Brown","pos":"WR","nfl":"NE","status":"IR"}]},"saints":{"complete":true,"starters":[{"slot":"QB","name":"J. Allen","pos":"QB","nfl":"BUF"},{"slot":"RB","name":"B. Robinson","pos":"RB","nfl":"ATL"},{"slot":"RB","name":"D. Singletary","pos":"RB","nfl":"NYG"},{"slot":"WR","name":"M. Golden","pos":"WR","nfl":"GB","status":"Q"},{"slot":"WR","name":"J. Cameron","pos":"WR","nfl":"JAX"},{"slot":"TE","name":"T. McBride","pos":"TE","nfl":"ARI"},{"slot":"FLEX","name":"R. Dowdle","pos":"RB","nfl":"PIT"},{"slot":"K","name":"C. Santos","pos":"K","nfl":"CHI"},{"slot":"DEF","name":"Bengals","pos":"DEF","nfl":"CIN"}],"bench":[{"name":"C. Skattebo","pos":"RB","nfl":"NYG","status":"O"},{"name":"C. Douglas","pos":"WR","nfl":"MIA"},{"name":"P. Washington","pos":"WR","nfl":"JAX","status":"O"},{"name":"D. Sampson","pos":"RB","nfl":"CLE"},{"name":"M. Fields","pos":"WR","nfl":"NYG"}],"ir":[{"name":"R. Doubs","pos":"WR","nfl":"NE","status":"IR-R"}]},"phippadelphia":{"complete":true,"starters":[{"slot":"QB","name":"C. Stroud","pos":"QB","nfl":"HOU"},{"slot":"RB","name":"B. Irving","pos":"RB","nfl":"TB"},{"slot":"RB","name":"K. Walker III","pos":"RB","nfl":"KC"},{"slot":"WR","name":"A. St. Brown","pos":"WR","nfl":"DET"},{"slot":"WR","name":"C. Olave","pos":"WR","nfl":"NO"},{"slot":"TE","name":"S. LaPorta","pos":"TE","nfl":"DET"},{"slot":"FLEX","name":"Z. Charbonnet","pos":"RB","nfl":"SEA"},{"slot":"K","name":"J. Myers","pos":"K","nfl":"SEA"},{"slot":"DEF","name":"Cowboys","pos":"DEF","nfl":"DAL"}],"bench":[{"name":"O. Gordon II","pos":"RB","nfl":"MIA"},{"name":"J. Croskey-Merritt","pos":"RB","nfl":"WAS"},{"name":"D. Metcalf","pos":"WR","nfl":"PIT"},{"name":"K. Cousins","pos":"QB","nfl":"MIN"},{"name":"S. Shrader","pos":"K","nfl":"IND","status":"BYE"}],"ir":[{"name":"B. Robinson Jr.","pos":"RB","nfl":"ATL","status":"IR"}]},"fns":{"complete":true,"starters":[{"slot":"QB","name":"P. Mahomes","pos":"QB","nfl":"KC"},{"slot":"RB","name":"J. Cook III","pos":"RB","nfl":"BUF"},{"slot":"RB","name":"E. Johnson","pos":"RB","nfl":"KC"},{"slot":"WR","name":"T. McMillan","pos":"WR","nfl":"CAR"},{"slot":"WR","name":"R. Odunze","pos":"WR","nfl":"CHI"},{"slot":"TE","name":"G. Kittle","pos":"TE","nfl":"SF"},{"slot":"FLEX","name":"Q. Judkins","pos":"RB","nfl":"CLE"},{"slot":"K","name":"B. Aubrey","pos":"K","nfl":"DAL"},{"slot":"DEF","name":"Texans","pos":"DEF","nfl":"HOU"}],"bench":[{"name":"J. Waddle","pos":"WR","nfl":"DEN"},{"name":"J. Downs","pos":"WR","nfl":"KC"},{"name":"J. Coker","pos":"WR","nfl":"CAR"},{"name":"M. Lemon","pos":"WR","nfl":"PHI"},{"name":"S. Tucker","pos":"RB","nfl":"TB"}],"ir":[{"name":"K. Gainwell","pos":"RB","nfl":"TB","status":"IR"}]},"tribe":{"complete":true,"starters":[{"slot":"QB","name":"D. Prescott","pos":"QB","nfl":"DAL"},{"slot":"RB","name":"B. Corum","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"J. Warren","pos":"RB","nfl":"PIT"},{"slot":"WR","name":"C. Lamb","pos":"WR","nfl":"DAL"},{"slot":"WR","name":"R. Rice","pos":"WR","nfl":"KC"},{"slot":"TE","name":"I. Likely","pos":"TE","nfl":"NYG"},{"slot":"FLEX","name":"C. Brown","pos":"RB","nfl":"CIN"},{"slot":"K","name":"D. Zvada","pos":"K","nfl":"NYG"},{"slot":"DEF","name":"Packers","pos":"DEF","nfl":"GB"}],"bench":[{"name":"L. McConkey","pos":"WR","nfl":"LAC"},{"name":"K. Mumpfield","pos":"WR","nfl":"LAR"},{"name":"M. Harrison Jr.","pos":"WR","nfl":"HOU","status":"Q"},{"name":"T. Tracy Jr.","pos":"RB","nfl":"NYG","status":"IR-R"},{"name":"Bears","pos":"DEF","nfl":"CHI"}],"ir":[{"name":"B. Tuten","pos":"RB","nfl":"JAX","status":"O"}]},"cornbreads":{"complete":true,"starters":[{"slot":"QB","name":"J. Burrow","pos":"QB","nfl":"CIN","status":"Q"},{"slot":"RB","name":"J. Gibbs","pos":"RB","nfl":"DET"},{"slot":"RB","name":"T. Pollard","pos":"RB","nfl":"TEN"},{"slot":"WR","name":"M. Evans","pos":"WR","nfl":"SF","status":"Q"},{"slot":"WR","name":"D. London","pos":"WR","nfl":"ATL"},{"slot":"TE","name":"C. Okonkwo","pos":"TE","nfl":"WAS"},{"slot":"FLEX","name":"M. Hollins","pos":"WR","nfl":"NE"},{"slot":"K","name":"K. Fairbairn","pos":"K","nfl":"HOU"},{"slot":"DEF","name":"Patriots","pos":"DEF","nfl":"NE"}],"bench":[{"name":"D. Kincaid","pos":"TE","nfl":"BUF"},{"name":"B. Hall","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"B. Allen","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"M. Stafford","pos":"QB","nfl":"LAR","status":"Q"},{"name":"M. Gesicki","pos":"TE","nfl":"CIN"}],"ir":[{"name":"D. Adams","pos":"WR","nfl":"LAR","status":"IR"}]},"ryanc":{"complete":true,"starters":[{"slot":"QB","name":"S. Darnold","pos":"QB","nfl":"SEA"},{"slot":"RB","name":"J. Williams","pos":"RB","nfl":"DAL"},{"slot":"RB","name":"J. Coleman","pos":"RB","nfl":"DEN"},{"slot":"WR","name":"J. Chase","pos":"WR","nfl":"CIN"},{"slot":"WR","name":"C. Tate","pos":"WR","nfl":"TEN","status":"Q"},{"slot":"TE","name":"H. Henry","pos":"TE","nfl":"NE"},{"slot":"FLEX","name":"J. Tyson","pos":"WR","nfl":"NO"},{"slot":"K","name":"W. Reichard","pos":"K","nfl":"MIN"},{"slot":"DEF","name":"Bills","pos":"DEF","nfl":"BUF"}],"bench":[{"name":"J. Meyers","pos":"WR","nfl":"JAX"},{"name":"B. Bowers","pos":"TE","nfl":"LV","status":"O"},{"name":"D. Maye","pos":"QB","nfl":"NE","status":"O"},{"name":"R. White","pos":"RB","nfl":"WAS"},{"name":"E. Egbuka","pos":"WR","nfl":"TB"}],"ir":[]},"njigba":{"complete":true,"starters":[{"slot":"QB","name":"J. Daniels","pos":"QB","nfl":"WAS"},{"slot":"RB","name":"K. Williams","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"R. Stevenson","pos":"RB","nfl":"NE"},{"slot":"WR","name":"J. Smith-Njigba","pos":"WR","nfl":"SEA"},{"slot":"WR","name":"G. Pickens","pos":"WR","nfl":"DAL"},{"slot":"TE","name":"T. Kraft","pos":"TE","nfl":"GB"},{"slot":"FLEX","name":"D. Moore","pos":"WR","nfl":"BUF"},{"slot":"K","name":"J. Bates","pos":"K","nfl":"DET"},{"slot":"DEF","name":"Panthers","pos":"DEF","nfl":"CAR"}],"bench":[{"name":"B. Strange","pos":"TE","nfl":"JAX","status":"O"},{"name":"J. Hill","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"K. Black","pos":"RB","nfl":"SF"},{"name":"J. Goff","pos":"QB","nfl":"DET"},{"name":"E. Ayomanor","pos":"WR","nfl":"TEN"}],"ir":[{"name":"D. Stribling","pos":"WR","nfl":"SF","status":"IR"}]}},"settings":{"format":"Head-to-head points, 12 teams, no divisions, scoring starts Week 1","regularSeasonWeeks":14,"playoffs":{"teams":8,"weeks":[15,16,17],"endsOn":"2027-01-04","reseeding":true,"tiebreaker":"Best regular-season record vs opponent, then wins","lockEliminatedTeams":false,"playMedian":false,"playSecondOpponent":false},"roster":{"starters":["QB","WR","WR","RB","RB","TE","W/R/T","K","DEF"],"bench":5,"ir":1},"draft":{"type":"Offline","date":"2026-09-08T22:02:00-04:00","pickTrades":false},"trades":{"maxPerSeason":null,"deadline":"2026-11-28","review":"None"},"waivers":{"type":"Continual rolling list","period":"1 day","weekly":"Game time - Tuesday","maxAcquisitionsSeason":null,"maxAcquisitionsWeek":null,"injuredDirectToIR":true,"postDraftPlayers":"Free agents"},"cash":false,"fractionalPoints":true,"negativePoints":true,"lockBenchedPlayers":false,"scoring":{"offense":{"passYdsPerPoint":25,"passTD":4,"int":-2,"rushYdsPerPoint":10,"rushTD":6,"reception":1,"recYdsPerPoint":10,"recTD":6,"returnYdsPerPoint":25,"returnTD":6,"twoPoint":3,"fumbleLost":-2,"offFumbleReturnTD":6},"kicker":{"fgYdsPerPoint":10,"fgMissedAnyDistance":-1,"patMade":1,"patMissed":-1},"defense":{"sack":1,"int":2,"fumbleRecovery":2,"td":6,"safety":3,"blockedKick":3,"kickPuntReturnTD":4,"extraPointReturned":2,"pointsAllowed":[{"range":"0","pts":10},{"range":"1-6","pts":7},{"range":"7-13","pts":4},{"range":"14-20","pts":2},{"range":"21-27","pts":1},{"range":"28-34","pts":0},{"range":"35+","pts":-4}]}},"vsYahooDefault":{"int":"-2 (Yahoo -1)","reception":"1 (Yahoo 0.5)","twoPoint":"3 (Yahoo 2)","returnYds":"1 per 25 (Yahoo 0)","fgMissed":"-1 every range (Yahoo 0)","patMissed":"-1 (Yahoo 0)","fgYds":"1 per 10 (Yahoo 0)","safety":"3 (Yahoo 2)","blockedKick":"3 (Yahoo 2)","kickPuntReturnTD":"4 (Yahoo 6)","pa14to20":"2 (Yahoo 1)","pa21to27":"1 (Yahoo 0)","pa28to34":"0 (Yahoo -1)"}},"matchups":[{"week":1,"a":"tribe","aPts":165.5,"aProj":121.5,"b":"phippadelphia","bPts":153.82,"bProj":126.39},{"week":1,"a":"fns","aPts":72.84,"aProj":120.27,"b":"ryanc","bPts":69.5,"bProj":121.37},{"week":1,"a":"griddy","aPts":115.06,"aProj":124.52,"b":"nohamstrings","bPts":153.06,"bProj":118.97},{"week":1,"a":"metop","aPts":83.22,"aProj":120.93,"b":"saints","bPts":160.56,"bProj":120.27},{"week":1,"a":"cornbreads","aPts":129.36,"aProj":123.89,"b":"woodfellas","bPts":176.6,"bProj":119.97},{"week":1,"a":"killerbs","aPts":103.16,"aProj":105.35,"b":"njigba","bPts":119.16,"bProj":120.44},{"week":2,"a":"tribe","aPts":150.86,"aProj":116.89,"b":"njigba","bPts":109.44,"bProj":125.37},{"week":2,"a":"fns","aPts":147.78,"aProj":120.71,"b":"saints","bPts":129.3,"bProj":128.17},{"week":2,"a":"killerbs","aPts":86.74,"aProj":123.09,"b":"ryanc","bPts":84.32,"bProj":113.39},{"week":2,"a":"cornbreads","aPts":171.98,"aProj":126.4,"b":"nohamstrings","bPts":63.16,"bProj":107.5},{"week":2,"a":"metop","aPts":118.08,"aProj":120.6,"b":"griddy","bPts":103.68,"bProj":111.16},{"week":2,"a":"phippadelphia","aPts":142.66,"aProj":125.88,"b":"woodfellas","bPts":101.92,"bProj":112.35},{"week":3,"a":"tribe","aPts":117.14,"aProj":124.54,"b":"ryanc","bPts":118.26,"bProj":112.95},{"week":3,"a":"fns","aPts":102.14,"aProj":107.69,"b":"metop","bPts":127.08,"bProj":125.51},{"week":3,"a":"phippadelphia","aPts":117.82,"aProj":127.87,"b":"nohamstrings","bPts":105.7,"bProj":113.5},{"week":3,"a":"griddy","aPts":128.14,"aProj":103.69,"b":"cornbreads","bPts":139.5,"bProj":127.1},{"week":3,"a":"njigba","aPts":120.24,"aProj":99.09,"b":"woodfellas","bPts":100.24,"bProj":119.02},{"week":3,"a":"killerbs","aPts":82.84,"aProj":116.19,"b":"saints","bPts":139.16,"bProj":132.52},{"week":4,"a":"tribe","aPts":130.7,"aProj":127.22,"b":"saints","bPts":103.94,"bProj":136.72},{"week":4,"a":"fns","aPts":167.0,"aProj":123.84,"b":"griddy","bPts":167.86,"bProj":129.89},{"week":4,"a":"ryanc","aPts":117.56,"aProj":111.88,"b":"woodfellas","bPts":108.24,"bProj":117.48},{"week":4,"a":"njigba","aPts":133.28,"aProj":121.78,"b":"nohamstrings","bPts":104.34,"bProj":127.77},{"week":4,"a":"phippadelphia","aPts":145.12,"aProj":124.76,"b":"cornbreads","bPts":95.58,"bProj":122.87},{"week":4,"a":"metop","aPts":88.72,"aProj":114.57,"b":"killerbs","bPts":104.72,"bProj":113.85},{"week":5,"a":"tribe","aPts":119.44,"aProj":128.19,"b":"metop","bPts":120.04,"bProj":109.67},{"week":5,"a":"fns","aPts":92.32,"aProj":118.07,"b":"killerbs","bPts":120.94,"bProj":103.92},{"week":5,"a":"ryanc","aPts":147.96,"aProj":122.46,"b":"nohamstrings","bPts":99.04,"bProj":119.88},{"week":5,"a":"phippadelphia","aPts":143.64,"aProj":121.15,"b":"griddy","bPts":108.18,"bProj":120.24},{"week":5,"a":"cornbreads","aPts":181.42,"aProj":134.08,"b":"njigba","bPts":144.04,"bProj":117.34},{"week":5,"a":"woodfellas","aPts":140.04,"aProj":120.8,"b":"saints","bPts":152.42,"bProj":136.57},{"week":6,"a":"tribe","aPts":133.72,"aProj":111.61,"b":"fns","bPts":115.68,"bProj":118.4},{"week":6,"a":"ryanc","aPts":133.5,"aProj":111.1,"b":"cornbreads","bPts":98.58,"bProj":110.55},{"week":6,"a":"saints","aPts":97.58,"aProj":126.57,"b":"nohamstrings","bPts":103.3,"bProj":120.91},{"week":6,"a":"killerbs","aPts":143.34,"aProj":119.25,"b":"griddy","bPts":120.14,"bProj":120.01},{"week":6,"a":"phippadelphia","aPts":103.88,"aProj":114.45,"b":"njigba","bPts":120.8,"bProj":127.22},{"week":6,"a":"metop","aPts":95.86,"aProj":105.76,"b":"woodfellas","bPts":130.54,"bProj":115.7},{"week":7,"a":"tribe","aPts":127.38,"aProj":115.39,"b":"killerbs","bPts":135.56,"bProj":126.09},{"week":7,"a":"fns","aPts":90.68,"aProj":113.94,"b":"woodfellas","bPts":112.68,"bProj":122.83},{"week":7,"a":"phippadelphia","aPts":114.42,"aProj":134.61,"b":"ryanc","bPts":128.74,"bProj":120.05},{"week":7,"a":"metop","aPts":104.32,"aProj":116.01,"b":"nohamstrings","bPts":115.32,"bProj":123.46},{"week":7,"a":"griddy","aPts":100.32,"aProj":123.52,"b":"njigba","bPts":156.22,"bProj":125.27},{"week":7,"a":"cornbreads","aPts":134.52,"aProj":130.16,"b":"saints","bPts":109.1,"bProj":114.8},{"week":8,"a":"tribe","aPts":139.4,"aProj":131.63,"b":"griddy","bPts":130.86,"bProj":114.71},{"week":8,"a":"fns","aPts":119.3,"aProj":120.62,"b":"nohamstrings","bPts":94.48,"bProj":114.22},{"week":8,"a":"ryanc","aPts":123.56,"aProj":123.47,"b":"njigba","bPts":112.98,"bProj":136.59},{"week":8,"a":"phippadelphia","aPts":92.98,"aProj":121.56,"b":"saints","bPts":120.06,"bProj":133.01},{"week":8,"a":"metop","aPts":104.7,"aProj":112.44,"b":"cornbreads","bPts":166.64,"bProj":132.72},{"week":8,"a":"killerbs","aPts":97.16,"aProj":85.39,"b":"woodfellas","bPts":123.2,"bProj":123.29},{"week":9,"a":"tribe","aPts":119.0,"aProj":126.32,"b":"woodfellas","bPts":102.38,"bProj":125.61},{"week":9,"a":"fns","aPts":100.28,"aProj":122.87,"b":"cornbreads","bPts":98.54,"bProj":123.48},{"week":9,"a":"ryanc","aPts":149.44,"aProj":129.39,"b":"griddy","bPts":113.84,"bProj":125.67},{"week":9,"a":"killerbs","aPts":114.88,"aProj":111.8,"b":"nohamstrings","bPts":126.14,"bProj":124.83},{"week":9,"a":"phippadelphia","aPts":150.04,"aProj":131.24,"b":"metop","bPts":94.38,"bProj":108.0},{"week":9,"a":"njigba","aPts":98.26,"aProj":128.12,"b":"saints","bPts":138.2,"bProj":127.21},{"week":10,"a":"tribe","aPts":165.62,"aProj":132.29,"b":"nohamstrings","bPts":101.88,"bProj":99.05},{"week":10,"a":"fns","aPts":146.92,"aProj":128.62,"b":"phippadelphia","bPts":109.24,"bProj":124.28},{"week":10,"a":"ryanc","aPts":95.22,"aProj":123.86,"b":"saints","bPts":145.16,"bProj":133.45},{"week":10,"a":"griddy","aPts":133.3,"aProj":127.68,"b":"woodfellas","bPts":104.88,"bProj":120.87},{"week":10,"a":"metop","aPts":99.86,"aProj":111.03,"b":"njigba","bPts":132.36,"bProj":126.1},{"week":10,"a":"killerbs","aPts":134.58,"aProj":113.86,"b":"cornbreads","bPts":165.06,"bProj":124.89},{"week":11,"a":"tribe","aPts":120.1,"aProj":139.4,"b":"cornbreads","bPts":131.0,"bProj":130.43},{"week":11,"a":"fns","aPts":143.86,"aProj":131.22,"b":"njigba","bPts":108.56,"bProj":99.08},{"week":11,"a":"metop","aPts":105.2,"aProj":112.68,"b":"ryanc","bPts":109.98,"bProj":120.05},{"week":11,"a":"woodfellas","aPts":125.92,"aProj":121.33,"b":"nohamstrings","bPts":92.16,"bProj":111.09},{"week":11,"a":"phippadelphia","aPts":97.86,"aProj":121.58,"b":"killerbs","bPts":107.1,"bProj":114.82},{"week":11,"a":"griddy","aPts":118.66,"aProj":124.84,"b":"saints","bPts":78.06,"bProj":115.76},{"week":12,"a":"tribe","aPts":88.5,"aProj":125.45,"b":"phippadelphia","bPts":157.54,"bProj":128.28},{"week":12,"a":"fns","aPts":122.66,"aProj":120.64,"b":"ryanc","bPts":112.32,"bProj":122.99},{"week":12,"a":"griddy","aPts":159.3,"aProj":105.04,"b":"nohamstrings","bPts":127.8,"bProj":109.98},{"week":12,"a":"metop","aPts":155.74,"aProj":116.5,"b":"saints","bPts":108.44,"bProj":126.67},{"week":12,"a":"cornbreads","aPts":143.44,"aProj":133.62,"b":"woodfellas","bPts":142.62,"bProj":124.19},{"week":12,"a":"killerbs","aPts":68.22,"aProj":98.94,"b":"njigba","bPts":131.4,"bProj":127.57}],"matchupsNote":"Weeks 1-12 from Yahoo All Matchups screenshots (score and Yahoo projection). Njigba please was run by its previous owner in Weeks 1-3.","history":[{"year":2011,"champion":null,"status":"former"},{"year":2012,"champion":"saints"},{"year":2013,"champion":"ryanc"},{"year":2014,"champion":"saints"},{"year":2015,"champion":"ryanc"},{"year":2016,"champion":"nohamstrings"},{"year":2017,"champion":null,"status":"former"},{"year":2018,"champion":null,"status":"former"},{"year":2019,"champion":"tribe"},{"year":2020,"champion":"tribe"},{"year":2021,"champion":"ryanc"},{"year":2022,"champion":"nohamstrings"},{"year":2023,"champion":null,"status":"unknown"},{"year":2024,"champion":"fns"},{"year":2025,"champion":"tribe"},{"year":2026,"champion":null,"status":"current"}],"historyNote":"Champions from the commissioner, 2026-12-05. 2023 unconfirmed. Former members are not named."};
+window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Yahoo screenshots supplied by the commissioner, Week 13 (before Sunday games)","notes":["No owner names anywhere: the site shows team names only.","Standings are through Week 12 (12 games played).","All 12 rosters supplied (Week 13, before Sunday games)."],"teams":[{"id":"cornbreads","name":"Cornbreads","emoji":"🌽","rings":0,"w":8,"l":4,"t":0,"pf":1655.62,"short":"Cornbreads"},{"id":"ryanc","name":"HardHittin'RyanC","emoji":"💥","rings":3,"w":8,"l":4,"t":0,"pf":1390.36,"short":"RyanC"},{"id":"tribe","name":"The Tribe","emoji":"🦅","rings":3,"w":7,"l":5,"t":0,"pf":1577.36,"short":"Tribe"},{"id":"njigba","name":"Njigba please","emoji":"👽","rings":0,"w":7,"l":5,"t":0,"pf":1486.74,"short":"Njigba","footnote":"Weeks 1-3 were played under the team’s previous manager.","footnoteWeeks":[1,2,3]},{"id":"fns","name":"The FN's","emoji":"⚡","rings":1,"w":7,"l":5,"t":0,"pf":1421.46,"short":"FN's"},{"id":"phippadelphia","name":"Phippadelphia","emoji":"🔔","rings":0,"w":6,"l":6,"t":0,"pf":1529.02,"short":"Phipp"},{"id":"saints","name":"the saints","emoji":"😇","rings":2,"w":6,"l":6,"t":0,"pf":1481.98,"short":"Saints"},{"id":"killerbs","name":"Killer B's","emoji":"🐝","rings":0,"w":6,"l":6,"t":0,"pf":1299.24,"short":"Killer B's"},{"id":"woodfellas","name":"Woodfellas","emoji":"🍝","rings":0,"w":5,"l":7,"t":0,"pf":1469.26,"short":"Woodfellas"},{"id":"griddy","name":"Griddy & Beau's","emoji":"🕺","rings":0,"w":4,"l":8,"t":0,"pf":1499.34,"short":"Griddy"},{"id":"metop","name":"MeTopTerriBottom","emoji":"🤪","rings":0,"w":4,"l":8,"t":0,"pf":1297.2,"short":"MeTop"},{"id":"nohamstrings","name":"No hamstrings","emoji":"🦵","rings":2,"w":4,"l":8,"t":0,"pf":1286.38,"short":"No Hams"}],"rosters":{"nohamstrings":{"complete":true,"starters":[{"slot":"QB","name":"C. Williams","pos":"QB","nfl":"CHI"},{"slot":"RB","name":"D. Montgomery","pos":"RB","nfl":"HOU"},{"slot":"RB","name":"J. Mason","pos":"RB","nfl":"MIN"},{"slot":"WR","name":"L. Burden III","pos":"WR","nfl":"CHI"},{"slot":"WR","name":"T. Dell","pos":"WR","nfl":"HOU","status":"Q"},{"slot":"TE","name":"T. Hockenson","pos":"TE","nfl":"MIN"},{"slot":"FLEX","name":"D. Vele","pos":"WR","nfl":"NO"},{"slot":"K","name":"C. Little","pos":"K","nfl":"JAX"},{"slot":"DEF","name":"Vikings","pos":"DEF","nfl":"MIN"}],"bench":[{"name":"D. Henry","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"D. Boston","pos":"WR","nfl":"CLE","status":"Q"},{"name":"K. Pitts Sr.","pos":"TE","nfl":"ATL"},{"name":"C. Kiner","pos":"RB","nfl":"NE"},{"name":"J. Addison","pos":"WR","nfl":"MIN","status":"Q"}],"ir":[{"name":"J. Love","pos":"RB","nfl":"ARI","status":"IR-R"}]},"metop":{"complete":true,"starters":[{"slot":"QB","name":"B. Purdy","pos":"QB","nfl":"SF","status":"Q"},{"slot":"RB","name":"S. Barkley","pos":"RB","nfl":"PHI"},{"slot":"RB","name":"C. Rodriguez Jr.","pos":"RB","nfl":"JAX"},{"slot":"WR","name":"D. Smith","pos":"WR","nfl":"PHI","status":"Q"},{"slot":"WR","name":"K. Concepcion Jr.","pos":"WR","nfl":"CLE"},{"slot":"TE","name":"S. Roush","pos":"TE","nfl":"CHI"},{"slot":"FLEX","name":"A. Jones Sr.","pos":"RB","nfl":"MIN"},{"slot":"K","name":"C. Boswell","pos":"K","nfl":"PIT"},{"slot":"DEF","name":"Eagles","pos":"DEF","nfl":"PHI"}],"bench":[{"name":"A. Jeanty","pos":"RB","nfl":"LV","status":"BYE"},{"name":"G. Wilson","pos":"WR","nfl":"NYJ","status":"BYE"},{"name":"J. Milton","pos":"QB","nfl":"PHI"},{"name":"T. Warren","pos":"TE","nfl":"IND","status":"BYE"},{"name":"W. Shipley","pos":"RB","nfl":"PHI"}],"ir":[{"name":"T. Bigsby","pos":"RB","nfl":"PHI","status":"IR-R"}]},"griddy":{"complete":true,"starters":[{"slot":"QB","name":"C. Ward","pos":"QB","nfl":"TEN"},{"slot":"RB","name":"C. Hubbard","pos":"RB","nfl":"CAR"},{"slot":"RB","name":"T. Etienne Jr.","pos":"RB","nfl":"NO"},{"slot":"WR","name":"J. Williams","pos":"WR","nfl":"DET"},{"slot":"WR","name":"N. Collins","pos":"WR","nfl":"HOU"},{"slot":"TE","name":"H. Fannin Jr.","pos":"TE","nfl":"CLE","status":"Q"},{"slot":"FLEX","name":"T. Higgins","pos":"WR","nfl":"CIN","status":"Q"},{"slot":"K","name":"D. Stevens","pos":"K","nfl":"WAS"},{"slot":"DEF","name":"Broncos","pos":"DEF","nfl":"DEN"}],"bench":[{"name":"J. Taylor","pos":"RB","nfl":"IND","status":"BYE"},{"name":"D. Goedert","pos":"TE","nfl":"PHI","status":"O"},{"name":"G. Bernard","pos":"WR","nfl":"PIT"},{"name":"K. Monangai","pos":"RB","nfl":"CHI"},{"name":"S. McGowan","pos":"RB","nfl":"IND","status":"O"}],"ir":[]},"woodfellas":{"complete":true,"starters":[{"slot":"QB","name":"T. Lawrence","pos":"QB","nfl":"JAX"},{"slot":"RB","name":"O. Hampton","pos":"RB","nfl":"LAC"},{"slot":"RB","name":"D. Swift","pos":"RB","nfl":"CHI"},{"slot":"WR","name":"J. Jefferson","pos":"WR","nfl":"MIN"},{"slot":"WR","name":"C. Watson","pos":"WR","nfl":"GB","status":"Q"},{"slot":"TE","name":"T. Kelce","pos":"TE","nfl":"KC"},{"slot":"FLEX","name":"T. Allgeier","pos":"RB","nfl":"ARI"},{"slot":"K","name":"T. Bass","pos":"K","nfl":"BUF"},{"slot":"DEF","name":"Buccaneers","pos":"DEF","nfl":"TB"}],"bench":[{"name":"Z. Flowers","pos":"WR","nfl":"BAL","status":"BYE"},{"name":"D. Samuel Sr.","pos":"WR","nfl":"SF","status":"O"},{"name":"K. Allen","pos":"WR","nfl":"SF"},{"name":"K. Vidal","pos":"RB","nfl":"LAC","status":"O"},{"name":"S. Perine","pos":"RB","nfl":"CIN"}],"ir":[{"name":"R. Harvey","pos":"RB","nfl":"DEN","status":"IR-R"}]},"killerbs":{"complete":true,"starters":[{"slot":"QB","name":"J. Love","pos":"QB","nfl":"GB"},{"slot":"RB","name":"C. McCaffrey","pos":"RB","nfl":"SF"},{"slot":"RB","name":"J. Price","pos":"RB","nfl":"SEA","status":"Q"},{"slot":"WR","name":"M. Nabers","pos":"WR","nfl":"NYG","status":"Q"},{"slot":"WR","name":"S. Diggs","pos":"WR","nfl":"WAS"},{"slot":"TE","name":"A. Barner","pos":"TE","nfl":"SEA"},{"slot":"FLEX","name":"J. Jacobs","pos":"RB","nfl":"GB","status":"Q"},{"slot":"K","name":"C. McLaughlin","pos":"K","nfl":"TB"},{"slot":"DEF","name":"49ers","pos":"DEF","nfl":"SF"}],"bench":[{"name":"C. Loveland","pos":"TE","nfl":"CHI","status":"O"},{"name":"K. Shakir","pos":"WR","nfl":"BUF"},{"name":"W. Marks","pos":"RB","nfl":"HOU"},{"name":"B. Aiyuk","pos":"WR","nfl":"WAS","status":"NA"},{"name":"Seahawks","pos":"DEF","nfl":"SEA"}],"ir":[{"name":"A. Brown","pos":"WR","nfl":"NE","status":"IR"}]},"saints":{"complete":true,"starters":[{"slot":"QB","name":"J. Allen","pos":"QB","nfl":"BUF"},{"slot":"RB","name":"B. Robinson","pos":"RB","nfl":"ATL"},{"slot":"RB","name":"D. Singletary","pos":"RB","nfl":"NYG"},{"slot":"WR","name":"M. Golden","pos":"WR","nfl":"GB","status":"Q"},{"slot":"WR","name":"J. Cameron","pos":"WR","nfl":"JAX"},{"slot":"TE","name":"T. McBride","pos":"TE","nfl":"ARI"},{"slot":"FLEX","name":"R. Dowdle","pos":"RB","nfl":"PIT"},{"slot":"K","name":"C. Santos","pos":"K","nfl":"CHI"},{"slot":"DEF","name":"Bengals","pos":"DEF","nfl":"CIN"}],"bench":[{"name":"C. Skattebo","pos":"RB","nfl":"NYG","status":"O"},{"name":"C. Douglas","pos":"WR","nfl":"MIA"},{"name":"P. Washington","pos":"WR","nfl":"JAX","status":"O"},{"name":"D. Sampson","pos":"RB","nfl":"CLE"},{"name":"M. Fields","pos":"WR","nfl":"NYG"}],"ir":[{"name":"R. Doubs","pos":"WR","nfl":"NE","status":"IR-R"}]},"phippadelphia":{"complete":true,"starters":[{"slot":"QB","name":"C. Stroud","pos":"QB","nfl":"HOU"},{"slot":"RB","name":"B. Irving","pos":"RB","nfl":"TB"},{"slot":"RB","name":"K. Walker III","pos":"RB","nfl":"KC"},{"slot":"WR","name":"A. St. Brown","pos":"WR","nfl":"DET"},{"slot":"WR","name":"C. Olave","pos":"WR","nfl":"NO"},{"slot":"TE","name":"S. LaPorta","pos":"TE","nfl":"DET"},{"slot":"FLEX","name":"Z. Charbonnet","pos":"RB","nfl":"SEA"},{"slot":"K","name":"J. Myers","pos":"K","nfl":"SEA"},{"slot":"DEF","name":"Cowboys","pos":"DEF","nfl":"DAL"}],"bench":[{"name":"O. Gordon II","pos":"RB","nfl":"MIA"},{"name":"J. Croskey-Merritt","pos":"RB","nfl":"WAS"},{"name":"D. Metcalf","pos":"WR","nfl":"PIT"},{"name":"K. Cousins","pos":"QB","nfl":"MIN"},{"name":"S. Shrader","pos":"K","nfl":"IND","status":"BYE"}],"ir":[{"name":"B. Robinson Jr.","pos":"RB","nfl":"ATL","status":"IR"}]},"fns":{"complete":true,"starters":[{"slot":"QB","name":"P. Mahomes","pos":"QB","nfl":"KC"},{"slot":"RB","name":"J. Cook III","pos":"RB","nfl":"BUF"},{"slot":"RB","name":"E. Johnson","pos":"RB","nfl":"KC"},{"slot":"WR","name":"T. McMillan","pos":"WR","nfl":"CAR"},{"slot":"WR","name":"R. Odunze","pos":"WR","nfl":"CHI"},{"slot":"TE","name":"G. Kittle","pos":"TE","nfl":"SF"},{"slot":"FLEX","name":"Q. Judkins","pos":"RB","nfl":"CLE"},{"slot":"K","name":"B. Aubrey","pos":"K","nfl":"DAL"},{"slot":"DEF","name":"Texans","pos":"DEF","nfl":"HOU"}],"bench":[{"name":"J. Waddle","pos":"WR","nfl":"DEN"},{"name":"J. Downs","pos":"WR","nfl":"KC"},{"name":"J. Coker","pos":"WR","nfl":"CAR"},{"name":"M. Lemon","pos":"WR","nfl":"PHI"},{"name":"S. Tucker","pos":"RB","nfl":"TB"}],"ir":[{"name":"K. Gainwell","pos":"RB","nfl":"TB","status":"IR"}]},"tribe":{"complete":true,"starters":[{"slot":"QB","name":"D. Prescott","pos":"QB","nfl":"DAL"},{"slot":"RB","name":"B. Corum","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"J. Warren","pos":"RB","nfl":"PIT"},{"slot":"WR","name":"C. Lamb","pos":"WR","nfl":"DAL"},{"slot":"WR","name":"R. Rice","pos":"WR","nfl":"KC"},{"slot":"TE","name":"I. Likely","pos":"TE","nfl":"NYG"},{"slot":"FLEX","name":"C. Brown","pos":"RB","nfl":"CIN"},{"slot":"K","name":"D. Zvada","pos":"K","nfl":"NYG"},{"slot":"DEF","name":"Packers","pos":"DEF","nfl":"GB"}],"bench":[{"name":"L. McConkey","pos":"WR","nfl":"LAC"},{"name":"K. Mumpfield","pos":"WR","nfl":"LAR"},{"name":"M. Harrison Jr.","pos":"WR","nfl":"HOU","status":"Q"},{"name":"T. Tracy Jr.","pos":"RB","nfl":"NYG","status":"IR-R"},{"name":"Bears","pos":"DEF","nfl":"CHI"}],"ir":[{"name":"B. Tuten","pos":"RB","nfl":"JAX","status":"O"}]},"cornbreads":{"complete":true,"starters":[{"slot":"QB","name":"J. Burrow","pos":"QB","nfl":"CIN","status":"Q"},{"slot":"RB","name":"J. Gibbs","pos":"RB","nfl":"DET"},{"slot":"RB","name":"T. Pollard","pos":"RB","nfl":"TEN"},{"slot":"WR","name":"M. Evans","pos":"WR","nfl":"SF","status":"Q"},{"slot":"WR","name":"D. London","pos":"WR","nfl":"ATL"},{"slot":"TE","name":"C. Okonkwo","pos":"TE","nfl":"WAS"},{"slot":"FLEX","name":"M. Hollins","pos":"WR","nfl":"NE"},{"slot":"K","name":"K. Fairbairn","pos":"K","nfl":"HOU"},{"slot":"DEF","name":"Patriots","pos":"DEF","nfl":"NE"}],"bench":[{"name":"D. Kincaid","pos":"TE","nfl":"BUF"},{"name":"B. Hall","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"B. Allen","pos":"RB","nfl":"NYJ","status":"BYE"},{"name":"M. Stafford","pos":"QB","nfl":"LAR","status":"Q"},{"name":"M. Gesicki","pos":"TE","nfl":"CIN"}],"ir":[{"name":"D. Adams","pos":"WR","nfl":"LAR","status":"IR"}]},"ryanc":{"complete":true,"starters":[{"slot":"QB","name":"S. Darnold","pos":"QB","nfl":"SEA"},{"slot":"RB","name":"J. Williams","pos":"RB","nfl":"DAL"},{"slot":"RB","name":"J. Coleman","pos":"RB","nfl":"DEN"},{"slot":"WR","name":"J. Chase","pos":"WR","nfl":"CIN"},{"slot":"WR","name":"C. Tate","pos":"WR","nfl":"TEN","status":"Q"},{"slot":"TE","name":"H. Henry","pos":"TE","nfl":"NE"},{"slot":"FLEX","name":"J. Tyson","pos":"WR","nfl":"NO"},{"slot":"K","name":"W. Reichard","pos":"K","nfl":"MIN"},{"slot":"DEF","name":"Bills","pos":"DEF","nfl":"BUF"}],"bench":[{"name":"J. Meyers","pos":"WR","nfl":"JAX"},{"name":"B. Bowers","pos":"TE","nfl":"LV","status":"O"},{"name":"D. Maye","pos":"QB","nfl":"NE","status":"O"},{"name":"R. White","pos":"RB","nfl":"WAS"},{"name":"E. Egbuka","pos":"WR","nfl":"TB"}],"ir":[]},"njigba":{"complete":true,"starters":[{"slot":"QB","name":"J. Daniels","pos":"QB","nfl":"WAS"},{"slot":"RB","name":"K. Williams","pos":"RB","nfl":"LAR"},{"slot":"RB","name":"R. Stevenson","pos":"RB","nfl":"NE"},{"slot":"WR","name":"J. Smith-Njigba","pos":"WR","nfl":"SEA"},{"slot":"WR","name":"G. Pickens","pos":"WR","nfl":"DAL"},{"slot":"TE","name":"T. Kraft","pos":"TE","nfl":"GB"},{"slot":"FLEX","name":"D. Moore","pos":"WR","nfl":"BUF"},{"slot":"K","name":"J. Bates","pos":"K","nfl":"DET"},{"slot":"DEF","name":"Panthers","pos":"DEF","nfl":"CAR"}],"bench":[{"name":"B. Strange","pos":"TE","nfl":"JAX","status":"O"},{"name":"J. Hill","pos":"RB","nfl":"BAL","status":"BYE"},{"name":"K. Black","pos":"RB","nfl":"SF"},{"name":"J. Goff","pos":"QB","nfl":"DET"},{"name":"E. Ayomanor","pos":"WR","nfl":"TEN"}],"ir":[{"name":"D. Stribling","pos":"WR","nfl":"SF","status":"IR"}]}},"settings":{"format":"Head-to-head points, 12 teams, no divisions, scoring starts Week 1","regularSeasonWeeks":14,"playoffs":{"teams":8,"weeks":[15,16,17],"endsOn":"2027-01-04","reseeding":true,"tiebreaker":"Best regular-season record vs opponent, then wins","lockEliminatedTeams":false,"playMedian":false,"playSecondOpponent":false,"tiebreakerScope":"Decides a tied playoff game, not the standings."},"roster":{"starters":["QB","WR","WR","RB","RB","TE","W/R/T","K","DEF"],"bench":5,"ir":1},"draft":{"type":"Offline","date":"2026-09-08T22:02:00-04:00","pickTrades":false},"trades":{"maxPerSeason":null,"deadline":"2026-11-28","review":"None"},"waivers":{"type":"Continual rolling list","period":"1 day","weekly":"Game time - Tuesday","maxAcquisitionsSeason":null,"maxAcquisitionsWeek":null,"injuredDirectToIR":true,"postDraftPlayers":"Free agents"},"cash":false,"fractionalPoints":true,"negativePoints":true,"lockBenchedPlayers":false,"scoring":{"offense":{"passYdsPerPoint":25,"passTD":4,"int":-2,"rushYdsPerPoint":10,"rushTD":6,"reception":1,"recYdsPerPoint":10,"recTD":6,"returnYdsPerPoint":25,"returnTD":6,"twoPoint":3,"fumbleLost":-2,"offFumbleReturnTD":6},"kicker":{"fgYdsPerPoint":10,"fgMissedAnyDistance":-1,"patMade":1,"patMissed":-1},"defense":{"sack":1,"int":2,"fumbleRecovery":2,"td":6,"safety":3,"blockedKick":3,"kickPuntReturnTD":4,"extraPointReturned":2,"pointsAllowed":[{"range":"0","pts":10},{"range":"1-6","pts":7},{"range":"7-13","pts":4},{"range":"14-20","pts":2},{"range":"21-27","pts":1},{"range":"28-34","pts":0},{"range":"35+","pts":-4}]}},"vsYahooDefault":{"int":"-2 (Yahoo -1)","reception":"1 (Yahoo 0.5)","twoPoint":"3 (Yahoo 2)","returnYds":"1 per 25 (Yahoo 0)","fgMissed":"-1 every range (Yahoo 0)","patMissed":"-1 (Yahoo 0)","fgYds":"1 per 10 (Yahoo 0)","safety":"3 (Yahoo 2)","blockedKick":"3 (Yahoo 2)","kickPuntReturnTD":"4 (Yahoo 6)","pa14to20":"2 (Yahoo 1)","pa21to27":"1 (Yahoo 0)","pa28to34":"0 (Yahoo -1)"},"standingsTiebreaker":"Points for","standingsTiebreakerNote":"Verified: Yahoo's standings after Week 5 (seven 3-2 teams) and Week 12 order teams tied on wins by points for, not head-to-head."},"matchups":[{"week":1,"a":"tribe","aPts":165.5,"aProj":121.5,"b":"phippadelphia","bPts":153.82,"bProj":126.39},{"week":1,"a":"fns","aPts":72.84,"aProj":120.27,"b":"ryanc","bPts":69.5,"bProj":121.37},{"week":1,"a":"griddy","aPts":115.06,"aProj":124.52,"b":"nohamstrings","bPts":153.06,"bProj":118.97},{"week":1,"a":"metop","aPts":83.22,"aProj":120.93,"b":"saints","bPts":160.56,"bProj":120.27},{"week":1,"a":"cornbreads","aPts":129.36,"aProj":123.89,"b":"woodfellas","bPts":176.6,"bProj":119.97},{"week":1,"a":"killerbs","aPts":103.16,"aProj":105.35,"b":"njigba","bPts":119.16,"bProj":120.44},{"week":2,"a":"tribe","aPts":150.86,"aProj":116.89,"b":"njigba","bPts":109.44,"bProj":125.37},{"week":2,"a":"fns","aPts":147.78,"aProj":120.71,"b":"saints","bPts":129.3,"bProj":128.17},{"week":2,"a":"killerbs","aPts":86.74,"aProj":123.09,"b":"ryanc","bPts":84.32,"bProj":113.39},{"week":2,"a":"cornbreads","aPts":171.98,"aProj":126.4,"b":"nohamstrings","bPts":63.16,"bProj":107.5},{"week":2,"a":"metop","aPts":118.08,"aProj":120.6,"b":"griddy","bPts":103.68,"bProj":111.16},{"week":2,"a":"phippadelphia","aPts":142.66,"aProj":125.88,"b":"woodfellas","bPts":101.92,"bProj":112.35},{"week":3,"a":"tribe","aPts":117.14,"aProj":124.54,"b":"ryanc","bPts":118.26,"bProj":112.95},{"week":3,"a":"fns","aPts":102.14,"aProj":107.69,"b":"metop","bPts":127.08,"bProj":125.51},{"week":3,"a":"phippadelphia","aPts":117.82,"aProj":127.87,"b":"nohamstrings","bPts":105.7,"bProj":113.5},{"week":3,"a":"griddy","aPts":128.14,"aProj":103.69,"b":"cornbreads","bPts":139.5,"bProj":127.1},{"week":3,"a":"njigba","aPts":120.24,"aProj":99.09,"b":"woodfellas","bPts":100.24,"bProj":119.02},{"week":3,"a":"killerbs","aPts":82.84,"aProj":116.19,"b":"saints","bPts":139.16,"bProj":132.52},{"week":4,"a":"tribe","aPts":130.7,"aProj":127.22,"b":"saints","bPts":103.94,"bProj":136.72},{"week":4,"a":"fns","aPts":167.0,"aProj":123.84,"b":"griddy","bPts":167.86,"bProj":129.89},{"week":4,"a":"ryanc","aPts":117.56,"aProj":111.88,"b":"woodfellas","bPts":108.24,"bProj":117.48},{"week":4,"a":"njigba","aPts":133.28,"aProj":121.78,"b":"nohamstrings","bPts":104.34,"bProj":127.77},{"week":4,"a":"phippadelphia","aPts":145.12,"aProj":124.76,"b":"cornbreads","bPts":95.58,"bProj":122.87},{"week":4,"a":"metop","aPts":88.72,"aProj":114.57,"b":"killerbs","bPts":104.72,"bProj":113.85},{"week":5,"a":"tribe","aPts":119.44,"aProj":128.19,"b":"metop","bPts":120.04,"bProj":109.67},{"week":5,"a":"fns","aPts":92.32,"aProj":118.07,"b":"killerbs","bPts":120.94,"bProj":103.92},{"week":5,"a":"ryanc","aPts":147.96,"aProj":122.46,"b":"nohamstrings","bPts":99.04,"bProj":119.88},{"week":5,"a":"phippadelphia","aPts":143.64,"aProj":121.15,"b":"griddy","bPts":108.18,"bProj":120.24},{"week":5,"a":"cornbreads","aPts":181.42,"aProj":134.08,"b":"njigba","bPts":144.04,"bProj":117.34},{"week":5,"a":"woodfellas","aPts":140.04,"aProj":120.8,"b":"saints","bPts":152.42,"bProj":136.57},{"week":6,"a":"tribe","aPts":133.72,"aProj":111.61,"b":"fns","bPts":115.68,"bProj":118.4},{"week":6,"a":"ryanc","aPts":133.5,"aProj":111.1,"b":"cornbreads","bPts":98.58,"bProj":110.55},{"week":6,"a":"saints","aPts":97.58,"aProj":126.57,"b":"nohamstrings","bPts":103.3,"bProj":120.91},{"week":6,"a":"killerbs","aPts":143.34,"aProj":119.25,"b":"griddy","bPts":120.14,"bProj":120.01},{"week":6,"a":"phippadelphia","aPts":103.88,"aProj":114.45,"b":"njigba","bPts":120.8,"bProj":127.22},{"week":6,"a":"metop","aPts":95.86,"aProj":105.76,"b":"woodfellas","bPts":130.54,"bProj":115.7},{"week":7,"a":"tribe","aPts":127.38,"aProj":115.39,"b":"killerbs","bPts":135.56,"bProj":126.09},{"week":7,"a":"fns","aPts":90.68,"aProj":113.94,"b":"woodfellas","bPts":112.68,"bProj":122.83},{"week":7,"a":"phippadelphia","aPts":114.42,"aProj":134.61,"b":"ryanc","bPts":128.74,"bProj":120.05},{"week":7,"a":"metop","aPts":104.32,"aProj":116.01,"b":"nohamstrings","bPts":115.32,"bProj":123.46},{"week":7,"a":"griddy","aPts":100.32,"aProj":123.52,"b":"njigba","bPts":156.22,"bProj":125.27},{"week":7,"a":"cornbreads","aPts":134.52,"aProj":130.16,"b":"saints","bPts":109.1,"bProj":114.8},{"week":8,"a":"tribe","aPts":139.4,"aProj":131.63,"b":"griddy","bPts":130.86,"bProj":114.71},{"week":8,"a":"fns","aPts":119.3,"aProj":120.62,"b":"nohamstrings","bPts":94.48,"bProj":114.22},{"week":8,"a":"ryanc","aPts":123.56,"aProj":123.47,"b":"njigba","bPts":112.98,"bProj":136.59},{"week":8,"a":"phippadelphia","aPts":92.98,"aProj":121.56,"b":"saints","bPts":120.06,"bProj":133.01},{"week":8,"a":"metop","aPts":104.7,"aProj":112.44,"b":"cornbreads","bPts":166.64,"bProj":132.72},{"week":8,"a":"killerbs","aPts":97.16,"aProj":85.39,"b":"woodfellas","bPts":123.2,"bProj":123.29},{"week":9,"a":"tribe","aPts":119.0,"aProj":126.32,"b":"woodfellas","bPts":102.38,"bProj":125.61},{"week":9,"a":"fns","aPts":100.28,"aProj":122.87,"b":"cornbreads","bPts":98.54,"bProj":123.48},{"week":9,"a":"ryanc","aPts":149.44,"aProj":129.39,"b":"griddy","bPts":113.84,"bProj":125.67},{"week":9,"a":"killerbs","aPts":114.88,"aProj":111.8,"b":"nohamstrings","bPts":126.14,"bProj":124.83},{"week":9,"a":"phippadelphia","aPts":150.04,"aProj":131.24,"b":"metop","bPts":94.38,"bProj":108.0},{"week":9,"a":"njigba","aPts":98.26,"aProj":128.12,"b":"saints","bPts":138.2,"bProj":127.21},{"week":10,"a":"tribe","aPts":165.62,"aProj":132.29,"b":"nohamstrings","bPts":101.88,"bProj":99.05},{"week":10,"a":"fns","aPts":146.92,"aProj":128.62,"b":"phippadelphia","bPts":109.24,"bProj":124.28},{"week":10,"a":"ryanc","aPts":95.22,"aProj":123.86,"b":"saints","bPts":145.16,"bProj":133.45},{"week":10,"a":"griddy","aPts":133.3,"aProj":127.68,"b":"woodfellas","bPts":104.88,"bProj":120.87},{"week":10,"a":"metop","aPts":99.86,"aProj":111.03,"b":"njigba","bPts":132.36,"bProj":126.1},{"week":10,"a":"killerbs","aPts":134.58,"aProj":113.86,"b":"cornbreads","bPts":165.06,"bProj":124.89},{"week":11,"a":"tribe","aPts":120.1,"aProj":139.4,"b":"cornbreads","bPts":131.0,"bProj":130.43},{"week":11,"a":"fns","aPts":143.86,"aProj":131.22,"b":"njigba","bPts":108.56,"bProj":99.08},{"week":11,"a":"metop","aPts":105.2,"aProj":112.68,"b":"ryanc","bPts":109.98,"bProj":120.05},{"week":11,"a":"woodfellas","aPts":125.92,"aProj":121.33,"b":"nohamstrings","bPts":92.16,"bProj":111.09},{"week":11,"a":"phippadelphia","aPts":97.86,"aProj":121.58,"b":"killerbs","bPts":107.1,"bProj":114.82},{"week":11,"a":"griddy","aPts":118.66,"aProj":124.84,"b":"saints","bPts":78.06,"bProj":115.76},{"week":12,"a":"tribe","aPts":88.5,"aProj":125.45,"b":"phippadelphia","bPts":157.54,"bProj":128.28},{"week":12,"a":"fns","aPts":122.66,"aProj":120.64,"b":"ryanc","bPts":112.32,"bProj":122.99},{"week":12,"a":"griddy","aPts":159.3,"aProj":105.04,"b":"nohamstrings","bPts":127.8,"bProj":109.98},{"week":12,"a":"metop","aPts":155.74,"aProj":116.5,"b":"saints","bPts":108.44,"bProj":126.67},{"week":12,"a":"cornbreads","aPts":143.44,"aProj":133.62,"b":"woodfellas","bPts":142.62,"bProj":124.19},{"week":12,"a":"killerbs","aPts":68.22,"aProj":98.94,"b":"njigba","bPts":131.4,"bProj":127.57}],"matchupsNote":"Weeks 1-12 from Yahoo All Matchups screenshots (score and Yahoo projection). Njigba please was run by its previous owner in Weeks 1-3.","schedule":[{"week":13,"a":"tribe","b":"njigba"},{"week":13,"a":"nohamstrings","b":"cornbreads"},{"week":13,"a":"griddy","b":"metop"},{"week":13,"a":"ryanc","b":"killerbs"},{"week":13,"a":"phippadelphia","b":"woodfellas"},{"week":13,"a":"fns","b":"saints"},{"week":14,"a":"tribe","b":"ryanc"},{"week":14,"a":"nohamstrings","b":"phippadelphia"},{"week":14,"a":"njigba","b":"woodfellas"},{"week":14,"a":"cornbreads","b":"griddy"},{"week":14,"a":"killerbs","b":"saints"},{"week":14,"a":"metop","b":"fns"}],"scheduleNote":"Remaining regular-season pairings (Weeks 13-14), from the commissioner, 2026-12-05.","history":[{"year":2011,"champion":null,"status":"former"},{"year":2012,"champion":"saints"},{"year":2013,"champion":"ryanc"},{"year":2014,"champion":"saints"},{"year":2015,"champion":"ryanc"},{"year":2016,"champion":"nohamstrings"},{"year":2017,"champion":null,"status":"former"},{"year":2018,"champion":null,"status":"former"},{"year":2019,"champion":"tribe"},{"year":2020,"champion":"tribe"},{"year":2021,"champion":"ryanc"},{"year":2022,"champion":"nohamstrings"},{"year":2023,"champion":null,"status":"unknown"},{"year":2024,"champion":"fns"},{"year":2025,"champion":"tribe"},{"year":2026,"champion":null,"status":"current"}],"historyNote":"Champions from the commissioner, 2026-12-05. 2023 unconfirmed. Former members are not named."};
 
 </script>
 <script>
 /* MFFL stats engine: turns raw weekly matchups into every number the site shows.
-   Pure functions, no DOM, so it also runs under node for the checks in mffl/tests. */
+   Pure functions, no DOM, so it also runs under node (see mffl/tests/verify.js). */
 (function (root) {
   'use strict';
+
+  /* Power ranking model. Every knob lives here; the Power page prints this
+     object in "How this works", so what the page says is what the code does. */
+  const POWER = {
+    // Share of the final score. A part with no data for a week (roster health
+    // before Week 13, outlook after the last regular-season game) drops out and
+    // the rest are rescaled to 100%.
+    weights: { resume: 0.45, form: 0.3, roster: 0.15, outlook: 0.1 },
+    resume: { allPlay: 0.6, record: 0.4 }, // inside "resume": season all-play vs win %
+    formWeeks: 3, // "form" = all-play over the last N weeks
+    outlookGames: 2, // "outlook" = how soft the next N opponents are
+    roster: {
+      // Penalty per starter by injury/bye status (1 = a likely zero).
+      penalty: { O: 1, IR: 1, 'IR-R': 1, NA: 1, BYE: 1, D: 0.6, Q: 0.3 },
+      // Kickers and defenses get no extra weight: half a normal slot.
+      slotWeight: { K: 0.5, DEF: 0.5 },
+      // A problem with a healthy, eligible sub on the bench is half as bad: it can be fixed.
+      fixableShare: 0.5,
+    },
+    gapLabel: 3, // power rank this many spots from standings = "overrated" / "underrated"
+  };
 
   const sum = (a) => a.reduce((s, x) => s + x, 0);
   const mean = (a) => (a.length ? sum(a) / a.length : 0);
@@ -507,9 +585,41 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
   };
   const r2 = (x) => Math.round(x * 100) / 100;
+  // Standard normal CDF (Abramowitz-Stegun 7.1.26), for win probabilities.
+  const phi = (z) => {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-(z * z) / 2);
+    return z >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+  };
 
-  // Standings order: wins, then points for (this is how Yahoo ranks MFFL).
+  // Standings order: wins, then points for. Verified against Yahoo's own
+  // standings after Week 5 (seven 3-2 teams, ordered by PF, not head-to-head)
+  // and after Week 12 (Cornbreads above RyanC despite losing to them).
   const standingsSort = (a, b) => b.w - a.w || b.pf - a.pf;
+
+  // Which bench players can fill a lineup slot.
+  const fits = (slot, pos) => (slot === 'FLEX' ? ['RB', 'WR', 'TE'].includes(pos) : slot === pos);
+
+  /* Lineup health from a roster snapshot: 1 = every starter healthy. */
+  function lineupHealth(r) {
+    const cfg = POWER.roster;
+    let total = 0;
+    let pen = 0;
+    const issues = [];
+    const healthy = (p) => !p.status;
+    r.starters.forEach((p) => {
+      const w = cfg.slotWeight[p.slot] || 1;
+      total += w;
+      const base = p.status ? cfg.penalty[p.status] || 0 : 0;
+      if (!base) return;
+      // Only a healthy bench player who is eligible for this exact slot counts as a fix.
+      const fix = r.bench.find((b) => healthy(b) && fits(p.slot, b.pos)) || null;
+      const share = fix ? cfg.fixableShare : 1;
+      pen += base * w * share;
+      issues.push({ slot: p.slot, name: p.name, pos: p.pos, nfl: p.nfl, status: p.status, fix });
+    });
+    return { score: 1 - pen / total, issues };
+  }
 
   function build(D) {
     const teams = D.teams.map((t) => ({ ...t }));
@@ -518,6 +628,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     const lastWeek = weeks[weeks.length - 1];
     const regularSeasonWeeks = (D.settings && D.settings.regularSeasonWeeks) || 14;
     const playoffTeams = (D.settings && D.settings.playoffs && D.settings.playoffs.teams) || 8;
+    const schedule = (D.schedule || []).filter((g) => g.week > lastWeek && g.week <= regularSeasonWeeks);
 
     // Per-team game logs.
     const log = Object.fromEntries(teams.map((t) => [t.id, []]));
@@ -534,7 +645,9 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       const pts = rows.map((r) => r.pts);
       const hi = rows.reduce((a, b) => (b.pts > a.pts ? b : a));
       const lo = rows.reduce((a, b) => (b.pts < a.pts ? b : a));
-      weekly[w] = { median: median(pts), mean: mean(pts), high: hi, low: lo, rows };
+      const games = D.matchups.filter((m) => m.week === w);
+      const upsets = games.filter((m) => m.aPts > m.bPts !== m.aProj > m.bProj).length;
+      weekly[w] = { median: median(pts), mean: mean(pts), high: hi, low: lo, rows, upsets, games: games.length };
     });
 
     teams.forEach((t) => {
@@ -544,6 +657,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         x.margin = r2(x.pts - x.oppPts);
         x.vsProj = r2(x.pts - x.proj);
         x.upset = x.win && x.proj < x.oppProj;
+        x.upsetLoss = !x.win && x.proj > x.oppProj;
         const wk = weekly[x.week];
         x.beatMedian = x.pts > wk.median;
         x.weekHigh = wk.high.id === t.id;
@@ -573,13 +687,10 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       t.vsProjAvg = mean(g.map((x) => x.vsProj));
       t.beatProj = g.filter((x) => x.vsProj > 0).length;
       t.last3 = mean(pts.slice(-3));
-      // Current streak.
-      let n = 0;
-      const lastWin = g[g.length - 1].win;
-      for (let i = g.length - 1; i >= 0 && g[i].win === lastWin; i--) n++;
-      t.streak = (lastWin ? 'W' : 'L') + n;
-      t.streakWin = lastWin;
-      t.streakLen = n;
+      const s = streakAt(g, g.length);
+      t.streak = s.text;
+      t.streakWin = s.win;
+      t.streakLen = s.len;
     });
 
     const standings = [...teams].sort(standingsSort);
@@ -589,41 +700,99 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     const byAP = [...teams].sort((a, b) => b.apPct - a.apPct || b.pf - a.pf);
     byAP.forEach((t, i) => (t.apRank = i + 1));
 
-    // Power rankings: 50% all-play, 30% recent all-play (last 3), 20% record.
-    function powerAt(week) {
+    /* Who each team plays after a given week (played games, then the schedule). */
+    function oppsAfter(id, week, n) {
+      const out = [];
+      for (let w = week + 1; w <= regularSeasonWeeks && out.length < n; w++) {
+        const g = log[id].find((x) => x.week === w);
+        if (g) out.push({ week: w, opp: g.opp });
+        else {
+          const s = schedule.find((x) => x.week === w && (x.a === id || x.b === id));
+          if (s) out.push({ week: w, opp: s.a === id ? s.b : s.a });
+        }
+      }
+      return out;
+    }
+
+    /* Standings as they stood after a given week. */
+    function standingsAt(week) {
       const rows = teams.map((t) => {
         const g = t.games.filter((x) => x.week <= week);
-        const r = g.slice(-3);
-        const ap = sum(g.map((x) => x.allPlayW)) / (g.length * 11);
-        const rap = sum(r.map((x) => x.allPlayW)) / (r.length * 11);
-        const win = g.filter((x) => x.win).length / g.length;
-        return { id: t.id, score: 100 * (0.5 * ap + 0.3 * rap + 0.2 * win), ap, rap, win };
+        return { id: t.id, w: g.filter((x) => x.win).length, l: g.filter((x) => !x.win).length, pf: r2(sum(g.map((x) => x.pts))) };
       });
-      rows.sort((a, b) => b.score - a.score);
+      rows.sort(standingsSort);
       rows.forEach((r, i) => (r.rank = i + 1));
       return rows;
     }
-    const powerHistory = {};
-    weeks.forEach((w) => (powerHistory[w] = powerAt(w)));
-    const power = powerHistory[lastWeek].map((r) => {
-      const prev = lastWeek > weeks[0] ? powerHistory[lastWeek - 1].find((p) => p.id === r.id).rank : r.rank;
-      return { ...r, prev, move: prev - r.rank };
-    });
 
-    // Playoff picture. With the schedule for the remaining weeks unknown, every
-    // team is allowed any result; that only widens the possibilities, so a
-    // "clinched" or "eliminated" call made under it is always true.
-    const left = regularSeasonWeeks - lastWeek;
-    function playoffStatus(t, field) {
-      const others = teams.filter((o) => o.id !== t.id);
-      const worstAhead = others.filter((o) => o.w + left >= t.w).length; // ties broken against t
-      const bestAhead = others.filter((o) => o.w > t.w + left).length; // ties broken for t
-      if (worstAhead < field) return 'clinched';
-      if (bestAhead >= field) return 'eliminated';
-      return 'alive';
+    // Roster snapshot: the rosters in the data are from before the next week's
+    // games, so they inform the ranking made after the last played week.
+    const rosterWeek = D.rosters ? (D.asOfWeek || lastWeek + 1) - 1 : null;
+    const health = {};
+    if (D.rosters) teams.forEach((t) => D.rosters[t.id] && (health[t.id] = lineupHealth(D.rosters[t.id])));
+
+    /* Power rankings after a given week. */
+    function powerAt(week) {
+      const st = Object.fromEntries(standingsAt(week).map((r) => [r.id, r]));
+      const apThrough = Object.fromEntries(
+        teams.map((t) => {
+          const g = t.games.filter((x) => x.week <= week);
+          return [t.id, sum(g.map((x) => x.allPlayW)) / (g.length * (teams.length - 1))];
+        })
+      );
+      const W = POWER.weights;
+      const rows = teams.map((t) => {
+        const g = t.games.filter((x) => x.week <= week);
+        const recent = g.slice(-POWER.formWeeks);
+        const ap = apThrough[t.id];
+        const winPct = g.filter((x) => x.win).length / g.length;
+        const comps = {
+          resume: POWER.resume.allPlay * ap + POWER.resume.record * winPct,
+          form: sum(recent.map((x) => x.allPlayW)) / (recent.length * (teams.length - 1)),
+          roster: week === rosterWeek && health[t.id] ? health[t.id].score : null,
+          outlook: null,
+        };
+        const next = oppsAfter(t.id, week, POWER.outlookGames);
+        if (next.length) comps.outlook = 1 - mean(next.map((n) => apThrough[n.opp]));
+        let num = 0;
+        let den = 0;
+        Object.keys(W).forEach((k) => {
+          if (comps[k] === null) return;
+          num += W[k] * comps[k];
+          den += W[k];
+        });
+        return { id: t.id, score: (100 * num) / den, comps, ap, winPct, next, standRank: st[t.id].rank, w: st[t.id].w, l: st[t.id].l, pf: st[t.id].pf };
+      });
+      rows.sort((a, b) => b.score - a.score || a.standRank - b.standRank);
+      rows.forEach((r, i) => {
+        r.rank = i + 1;
+        r.gap = r.standRank - r.rank; // + = better than their record says
+        r.label = r.gap >= POWER.gapLabel ? 'underrated' : r.gap <= -POWER.gapLabel ? 'overrated' : null;
+      });
+      return rows;
     }
+    const powerHistory = {};
+    weeks.forEach((w) => {
+      const rows = powerAt(w);
+      const prev = powerHistory[w - 1];
+      rows.forEach((r) => {
+        r.prev = prev ? prev.find((p) => p.id === r.id).rank : null;
+        r.move = r.prev === null ? 0 : r.prev - r.rank;
+      });
+      powerHistory[w] = rows;
+    });
+    const power = powerHistory[lastWeek];
+
+    /* Playoff picture from the real remaining schedule. */
+    const covered = new Set(schedule.map((g) => g.week));
+    let schedOK = true;
+    for (let w = lastWeek + 1; w <= regularSeasonWeeks; w++) if (!covered.has(w)) schedOK = false;
+    function playoffs(picks, field) {
+      return schedOK ? playoffCalc(teams, schedule, field || playoffTeams, picks || {}) : playoffBounds(teams, regularSeasonWeeks - lastWeek, field || playoffTeams);
+    }
+    const P = playoffs({}, playoffTeams);
     standings.forEach((t) => {
-      t.playoff = playoffStatus(t, playoffTeams);
+      Object.assign(t, { playoff: P.teams[t.id].status, odds: P.teams[t.id].odds, clinchWins: P.teams[t.id].clinchWins, destiny: P.teams[t.id].destiny });
       t.inLine = t.rank <= playoffTeams;
     });
     const cut = standings[playoffTeams - 1];
@@ -656,7 +825,10 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         .map((r, i) => ({ ...r, rank: i + 1, move: r.realRank - (i + 1) }));
     }
 
-    const history = (D.history || []).map((h) => ({ ...h }));
+    // NFL teams on bye in the roster-snapshot week (from players marked BYE).
+    const byes = D.rosters
+      ? [...new Set(Object.values(D.rosters).flatMap((r) => [...r.starters, ...r.bench]).filter((p) => p.status === 'BYE').map((p) => p.nfl))].sort()
+      : [];
 
     return {
       raw: D,
@@ -664,23 +836,132 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       byId,
       weeks,
       lastWeek,
-      left,
+      left: regularSeasonWeeks - lastWeek,
       playoffTeams,
       regularSeasonWeeks,
+      schedule,
       weekly,
       standings,
+      standingsAt,
       byPF,
       byAP,
       power,
       powerHistory,
+      rosterWeek,
+      health,
+      byes,
+      playoffs,
       records,
       medianStandings,
-      history,
+      history: (D.history || []).map((h) => ({ ...h })),
       leagueAvg: mean(allGames.map((g) => g.pts)),
+      config: POWER,
     };
   }
 
-  const api = { build, mean, median, sd, standingsSort };
+  function streakAt(g, n) {
+    if (!n) return { text: '', win: false, len: 0 };
+    const lastWin = g[n - 1].win;
+    let len = 0;
+    for (let i = n - 1; i >= 0 && g[i].win === lastWin; i--) len++;
+    return { text: (lastWin ? 'W' : 'L') + len, win: lastWin, len };
+  }
+
+  /* Exact playoff math over every way the remaining games can go.
+     - clinched / eliminated: true in every outcome, with every tie in wins
+       broken against (or for) the team, so a points-for swing can't undo it.
+     - odds: each game weighted by the two teams' season scoring (normal
+       approximation), ties broken by projected points for.
+     picks: { "week:a:b": winnerId } fixes games for the scenario tool. */
+  function playoffCalc(teams, games, field, picks) {
+    const ids = teams.map((t) => t.id);
+    const ix = Object.fromEntries(ids.map((id, i) => [id, i]));
+    const n = ids.length;
+    const key = (g) => `${g.week}:${g.a}:${g.b}`;
+    const left = new Array(n).fill(0);
+    games.forEach((g) => { left[ix[g.a]]++; left[ix[g.b]]++; });
+    const gs = games.map((g) => {
+      const A = teams[ix[g.a]], B = teams[ix[g.b]];
+      const pA = phi((A.avg - B.avg) / Math.sqrt(A.sd ** 2 + B.sd ** 2 || 1));
+      const pk = picks[key(g)];
+      return { ...g, key: key(g), pA, pick: pk || null };
+    });
+    const free = gs.filter((g) => !g.pick);
+    const projPF = teams.map((t, i) => t.pf + t.avg * left[i]);
+    const baseW = teams.map((t) => t.w);
+    const alwaysIn = new Array(n).fill(true);
+    const alwaysOut = new Array(n).fill(true);
+    const odds = new Array(n).fill(0);
+    // allInWith[i][k]: in every outcome where team i wins >= k more games, it is in.
+    const allInWith = ids.map((_, i) => new Array(left[i] + 1).fill(true));
+    const seenWith = ids.map((_, i) => new Array(left[i] + 1).fill(false));
+    let totalP = 0;
+    const order = ids.map((_, i) => i);
+    for (let mask = 0; mask < 1 << free.length; mask++) {
+      const w = baseW.slice();
+      const more = new Array(n).fill(0);
+      let p = 1;
+      gs.forEach((g) => {
+        let aWins;
+        if (g.pick) aWins = g.pick === g.a;
+        else {
+          const bit = (mask >> free.indexOf(g)) & 1;
+          aWins = bit === 1;
+          p *= aWins ? g.pA : 1 - g.pA;
+        }
+        const wi = aWins ? ix[g.a] : ix[g.b];
+        w[wi]++;
+        more[wi]++;
+      });
+      totalP += p;
+      order.sort((a, b) => w[b] - w[a] || projPF[b] - projPF[a]);
+      order.forEach((ti, pos) => { if (pos < field) odds[ti] += p; });
+      for (let i = 0; i < n; i++) {
+        let ge = 0;
+        let gt = 0;
+        for (let j = 0; j < n; j++) {
+          if (j === i) continue;
+          if (w[j] >= w[i]) ge++;
+          if (w[j] > w[i]) gt++;
+        }
+        const worstIn = ge < field; // in even if every tie goes against them
+        const bestIn = gt < field; // in if every tie goes their way
+        if (!worstIn) alwaysIn[i] = false;
+        if (bestIn) alwaysOut[i] = false;
+        for (let k = 0; k <= more[i]; k++) {
+          seenWith[i][k] = true;
+          if (!worstIn) allInWith[i][k] = false;
+        }
+      }
+    }
+    const out = {};
+    ids.forEach((id, i) => {
+      let clinchWins = null;
+      for (let k = 0; k <= left[i]; k++) if (seenWith[i][k] && allInWith[i][k]) { clinchWins = k; break; }
+      out[id] = {
+        status: alwaysIn[i] ? 'clinched' : alwaysOut[i] ? 'eliminated' : 'alive',
+        odds: totalP ? odds[i] / totalP : 0,
+        clinchWins, // fewest more wins that guarantee a spot (null = can't do it alone)
+        destiny: seenWith[i][left[i]] && allInWith[i][left[i]], // win out = in
+        left: left[i],
+      };
+    });
+    return { exact: true, games: gs, teams: out, field };
+  }
+
+  /* Fallback when the remaining schedule is unknown: any team can win any game. */
+  function playoffBounds(teams, left, field) {
+    const out = {};
+    teams.forEach((t) => {
+      const others = teams.filter((o) => o.id !== t.id);
+      const worstAhead = others.filter((o) => o.w + left >= t.w).length;
+      const bestAhead = others.filter((o) => o.w > t.w + left).length;
+      out[t.id] = { status: worstAhead < field ? 'clinched' : bestAhead >= field ? 'eliminated' : 'alive', odds: null, clinchWins: null, destiny: false, left };
+    });
+    return { exact: false, games: [], teams: out, field };
+  }
+
+  const api = { build, mean, median, sd, standingsSort, lineupHealth, playoffCalc, POWER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MFFLStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -805,7 +1086,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     // Hover bands: one per week.
     const bw = (W - m.l - m.r) / Math.max(1, weeks.length - 1);
     weeks.forEach((w, i) => {
-      s += `<rect class="band" x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" ${tip(opts.bandTip(i))} tabindex="-1"/>`;
+      s += `<rect class="band" x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" ${tip(opts.bandTip(i))} tabindex="0" aria-label="Week ${w}"/>`;
     });
     return s + `</svg>`;
   }
@@ -873,30 +1154,45 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         const qy = q.y === 't' ? m.t + 10 : H - m.b - 6;
         s += `<text class="quad" x="${qx}" y="${qy}" text-anchor="${q.x === 'r' ? 'end' : 'start'}">${esc(q.text)}</text>`;
       });
-    // Labels: place right of dot; nudge to avoid vertical collisions.
-    const placed = [];
-    const sorted = [...points].sort((a, b) => sy(a.y) - sy(b.y));
-    sorted.forEach((p) => {
+    // Labels: try spots around each dot and keep the first that hits no other
+    // label, no dot and stays inside the plot; two lines when p.sub is given.
+    const boxes = [];
+    const dots = points.map((p) => ({ x: sx(p.x), y: sy(p.y) }));
+    const lineH = 12;
+    const overlap = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+    const order = [...points].sort((a, b) => (b.id === opts.highlight) - (a.id === opts.highlight) || sy(a.y) - sy(b.y));
+    order.forEach((p) => {
       const px = sx(p.x);
-      let py = sy(p.y);
-      const right = px < W - 90;
-      let ly = py;
-      for (let k = 0; k < 6; k++) {
-        const clash = placed.find((q) => Math.abs(q.y - ly) < 12 && Math.abs(q.x - px) < 80 && q.right === right);
-        if (!clash) break;
-        ly = clash.y + 12;
+      const py = sy(p.y);
+      const w = Math.max(p.label.length, (p.sub || '').length) * 6.4 + 4;
+      const h = p.sub ? lineH * 2 : lineH;
+      const spots = [
+        [8, -h / 2, 'start'], [-8, -h / 2, 'end'], [-w / 2, -h - 8, 'middle'], [-w / 2, 8, 'middle'],
+        [8, -h - 2, 'start'], [8, 2, 'start'], [-8, -h - 2, 'end'], [-8, 2, 'end'],
+      ];
+      let best = null;
+      let bestHits = 1e9;
+      for (const [dx, dy, anchor] of spots) {
+        const x1 = anchor === 'start' ? px + dx : anchor === 'end' ? px + dx - w : px + dx;
+        const b = { x1, x2: x1 + w, y1: py + dy, y2: py + dy + h };
+        let hits = boxes.filter((o) => overlap(o, b)).length * 3 + dots.filter((d) => d.x > b.x1 - 4 && d.x < b.x2 + 4 && d.y > b.y1 - 4 && d.y < b.y2 + 4).length;
+        if (b.x1 < m.l || b.x2 > W - 2 || b.y1 < 2 || b.y2 > H - m.b) hits += 5;
+        if (hits < bestHits) { best = { b, anchor }; bestHits = hits; }
+        if (!hits) break;
       }
-      placed.push({ x: px, y: ly, right });
-      p._lx = right ? px + 8 : px - 8;
-      p._ly = ly;
-      p._anchor = right ? 'start' : 'end';
+      boxes.push(best.b);
+      p._box = best.b;
+      p._anchor = best.anchor;
     });
     points.forEach((p) => {
       const hl = p.id === opts.highlight;
+      const b = p._box;
+      const tx = p._anchor === 'start' ? b.x1 : p._anchor === 'end' ? b.x2 : (b.x1 + b.x2) / 2;
       s += `<g ${tip(p.tipHtml)} tabindex="0" class="pt${hl ? ' is-hl' : ''}">`;
       s += `<circle class="hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="14"/>`;
       s += `<circle class="${hl ? 'dot-hl' : 'dot'}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${hl ? 6 : 5}"/>`;
-      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${p._lx}" y="${p._ly}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.label)}</text>`;
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${tx}" y="${b.y1 + lineH / 2}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.label)}</text>`;
+      if (p.sub) s += `<text class="tick" x="${tx}" y="${b.y1 + lineH * 1.5}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.sub)}</text>`;
       s += `</g>`;
     });
     return s + `</svg>`;
@@ -954,6 +1250,49 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     return s + `</svg>`;
   }
 
+
+  /* Bump chart: rank (1 at top) by week, one line per team, names at the right end.
+     series: {id,label,ranks[],scores[]} */
+  function bump(series, opts) {
+    const W = opts.width;
+    const n = series.length;
+    const rowH = W < 420 ? 20 : 22;
+    const m = { t: 10, r: Math.min(96, W * 0.26), b: 26, l: 26 };
+    const H = m.t + (n - 1) * rowH + m.b + 8;
+    const weeks = opts.weeks;
+    const x = (i) => m.l + (i / (weeks.length - 1 || 1)) * (W - m.l - m.r);
+    const y = (r) => m.t + (r - 1) * rowH + 4;
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    for (let r = 1; r <= n; r++) {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(r)}" y2="${y(r)}"/>`;
+      s += `<text class="tick" x="${m.l - 8}" y="${y(r)}" text-anchor="end" dominant-baseline="central">${r}</text>`;
+    }
+    weeks.forEach((w, i) => {
+      if (weeks.length <= 14 || i % 2 === 0) s += `<text class="tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${opts.xPrefix || ''}${w}</text>`;
+    });
+    if (opts.mark !== undefined) {
+      const i = weeks.indexOf(opts.mark);
+      if (i >= 0) s += `<line class="axis" x1="${x(i)}" x2="${x(i)}" y1="${m.t - 6}" y2="${y(n) + 6}" stroke-dasharray="3 3"/>`;
+    }
+    const path = (r) => r.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const ordered = [...series].sort((a, b) => (a.id === opts.highlight) - (b.id === opts.highlight));
+    ordered.forEach((d) => {
+      const hl = d.id === opts.highlight;
+      s += `<path class="${hl ? 'line-hl' : 'line-mute'}" d="${path(d.ranks)}"/>`;
+    });
+    ordered.forEach((d) => {
+      const hl = d.id === opts.highlight;
+      d.ranks.forEach((r, i) => {
+        const t = `<b>${esc(d.label)}</b><div class="tt-row"><span>Week ${weeks[i]}</span><span>#${r}</span></div><div class="tt-row tt-muted"><span>Power score</span><span>${f1(d.scores[i])}</span></div>`;
+        s += `<g ${tip(t)} class="pt${hl ? ' is-hl' : ''}"${hl ? ' tabindex="0"' : ''}><circle class="hit" cx="${x(i)}" cy="${y(r)}" r="${Math.min(10, rowH / 2)}"/>`;
+        s += `<circle class="${hl ? 'dot-hl' : 'dot-mute'}" cx="${x(i)}" cy="${y(r)}" r="${hl ? 4 : 2.5}"/></g>`;
+      });
+      const last = d.ranks[d.ranks.length - 1];
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${x(weeks.length - 1) + 8}" y="${y(last)}" dominant-baseline="central">${esc(d.label)}</text>`;
+    });
+    return s + `</svg>`;
+  }
+
   /* Tiny sparkline for cards. */
   function spark(values, opts = {}) {
     const W = opts.width || 96;
@@ -967,8 +1306,256 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="spark-line" d="${d}"/><circle class="dot-hl" cx="${x(n)}" cy="${y(values[n])}" r="3"/></svg>`;
   }
 
-  root.MFFLCharts = { hbars, lines, heatmap, scatter, ranges, slope, spark, esc, f1, f2, sign };
+  root.MFFLCharts = { hbars, lines, heatmap, scatter, ranges, slope, bump, spark, esc, f1, f2, sign };
 })(window);
+
+</script>
+<script>
+/* MFFL power-ranking blurbs, written for the group chat.
+   Every number comes from the stats engine; the words around them are
+   templates. Voice: a neutral NFL reporter with a mean streak. No past
+   seasons, no waiver or trade talk, no favorites. */
+(function (root) {
+  'use strict';
+
+  const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+  const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
+  const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // Stable choice of wording per team and week, so text doesn't change on reload.
+  const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const pickV = (arr, seed) => arr[hash(seed) % arr.length];
+  // Two facts in one sentence (keeps every blurb at 3-4 sentences).
+  const join2 = (x, y) => {
+    const lower = /^(They|That’s|Their|Every|Only)\b/.test(y) ? y.charAt(0).toLowerCase() + y.slice(1) : y;
+    return x.replace(/\.$/, '') + ', and ' + lower;
+  };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] === undefined ? `{${k}}` : v[k]));
+
+  /* The week's connecting theme. */
+  function theme(S, w) {
+    const W = S.weekly[w];
+    const medAll = S.weeks.map((x) => S.weekly[x].median).sort((a, b) => a - b)[Math.floor(S.weeks.length / 2)];
+    const rows = S.powerHistory[w];
+    const bigMove = rows.reduce((a, b) => (Math.abs(b.move) > Math.abs(a.move) ? b : a));
+    if (W.upsets >= 4)
+      return { key: 'chaos', title: 'Projection carnage', line: `Yahoo’s projected favorites went ${W.games - W.upsets}-${W.upsets} in Week ${w}.`, sign: 'Projections are a suggestion. Set your lineups anyway.' };
+    if (W.upsets === 0)
+      return { key: 'chalk', title: 'Chalk week', line: `Every projected favorite won in Week ${w}. All ${W.games} of them.`, sign: 'The favorites held. Enjoy it while it lasts.' };
+    if (W.median >= medAll + 10)
+      return { key: 'shootout', title: 'Shootout', line: `Week ${w} was a shootout: the league median hit ${f2(W.median)}, ${f1(W.median - medAll)} above a normal week.`, sign: 'Bring points or bring excuses.' };
+    if (W.median <= medAll - 10)
+      return { key: 'rockfight', title: 'Rock fight', line: `Week ${w} was a rock fight: the league median was ${f2(W.median)}, ${f1(medAll - W.median)} below a normal week.`, sign: 'Ugly week. The next one can only be prettier.' };
+    if (Math.abs(bigMove.move) >= 3)
+      return { key: 'shakeup', title: 'Shake-up', line: `Week ${w} reshuffled the middle: ${S.byId[bigMove.id].name} moved ${Math.abs(bigMove.move)} spots ${bigMove.move > 0 ? 'up' : 'down'}.`, sign: 'Same board next week? Not a chance.' };
+    return { key: 'grind', title: 'The grind', line: `Week ${w} was a grind: ${plural(W.upsets, 'upset')} and a ${f2(W.median)} median.`, sign: 'That’s the board. Argue in the chat.' };
+  }
+
+  /* Everything notable about one team after week w, scored by how much it stands out. */
+  function facts(S, w, row, th) {
+    const t = S.byId[row.id];
+    const g = t.games.find((x) => x.week === w);
+    const O = S.byId[g.opp];
+    const W = S.weekly[w];
+    const F = [];
+    const add = (score, tone, text, tag) => F.push({ score, tone, text, tag });
+    const vs = { pts: f2(g.pts), opp: O.name, oppPts: f2(g.oppPts), m: f2(Math.abs(g.margin)), proj: f2(g.proj), d: f2(Math.abs(g.vsProj)) };
+
+    if (g.weekHigh) add(9, '+', fill(`{pts} was the top score in the league.`, vs), 'high');
+    if (g.weekLow) add(9, '-', fill(`{pts} was the lowest score in the league.`, vs), 'low');
+    if (!g.win && g.allPlayW >= 8)
+      add(8, '+', `${vs.pts} would have beaten ${g.allPlayW} of 11 teams; they drew ${g.allPlayL === 1 ? 'the only one it wouldn’t' : `one of the ${g.allPlayL} it wouldn’t`}.`, 'robbed');
+    if (g.win && g.allPlayW <= 3) add(8, '-', `Only ${g.allPlayW} of 11 teams scored less, and ${O.name} was one of them.`, 'stole');
+    if (g.vsProj >= 25) add(7, '+', fill(`They beat Yahoo’s {proj} projection by {d}.`, vs), 'projup');
+    if (g.vsProj <= -25) add(7, '-', fill(`They missed Yahoo’s {proj} projection by {d}.`, vs), 'projdown');
+    const gs = t.games.filter((x) => x.week <= w);
+    let len = 0;
+    for (let i = gs.length - 1; i >= 0 && gs[i].win === g.win; i--) len++;
+    if (len >= 3) add(6, g.win ? '+' : '-', g.win ? `That’s ${len} straight wins.` : `That’s ${len} straight losses.`, g.win ? 'streakW' : 'streakL');
+    if (row.move >= 3) add(6, '+', `They climb ${plural(row.move, 'spot')} this week.`, 'up');
+    if (row.move <= -3) add(6, '-', `They drop ${plural(-row.move, 'spot')} this week.`, 'down');
+    if (row.label === 'underrated') add(6, '+', `The model has them ${plural(row.gap, 'spot')} better than their ${ord(row.standRank)}-place record.`, 'under');
+    if (row.label === 'overrated') add(6, '-', `The model has them ${plural(-row.gap, 'spot')} worse than their ${ord(row.standRank)}-place record.`, 'over');
+    const expW = row.ap * gs.length;
+    const luck = row.w - expW;
+    if (luck >= 1.5) add(5, '-', `They have ${f1(luck)} more wins than their scoring has earned.`, 'lucky');
+    if (luck <= -1.5) add(5, '+', `Their scoring says ${f1(expW)} wins; they have ${row.w}.`, 'unlucky');
+    if (w === S.rosterWeek && S.health[t.id]) {
+      const iss = S.health[t.id].issues;
+      const hard = iss.filter((i) => i.status !== 'Q' && i.status !== 'D');
+      const fixable = hard.filter((i) => i.fix);
+      const q = iss.filter((i) => i.status === 'Q');
+      if (fixable.length) add(8, '-', `${fixable[0].name} (${fixable[0].status}) is in the lineup with ${fixable[0].fix.name} healthy on the bench.`, 'blunder');
+      else if (hard.length) add(7, '-', `${hard[0].name} (${hard[0].status}) is starting with no healthy sub on the bench.`, 'hole');
+      if (q.length >= 2) add(6, '-', `They head into Week ${w + 1} with ${q.length} questionable starters: ${q.map((i) => i.name).join(', ')}.`, 'qs');
+      else if (q.length === 1 && !iss.some((i) => i !== q[0])) add(3, '-', `${q[0].name} is questionable for Week ${w + 1}.`, 'q1');
+      if (!iss.length) add(3, '+', `Every starter is healthy for Week ${w + 1}.`, 'healthy');
+    }
+    if (w === S.lastWeek) {
+      const st = S.byId[t.id];
+      if (st.playoff === 'clinched') add(6, '+', 'Their playoff spot is locked.', 'clinched');
+      else if (st.playoff === 'eliminated') add(6, '-', 'They are officially out of the playoff race.', 'out');
+    }
+    // Season context, always true: a fallback so quiet weeks still get full-length blurbs.
+    const apRank = 1 + S.powerHistory[w].filter((r) => r.ap > row.ap).length;
+    add(2, apRank <= 4 ? '+' : apRank >= 9 ? '-' : '+', `On the season their scoring ranks ${ord(apRank)} in all-play, winning ${Math.round(row.ap * 100)}% of every possible matchup.`, 'season');
+    // Something to say about a quiet week, always true.
+    add(1, g.pts >= W.median ? '+' : '-', `${vs.pts} ${g.pts >= W.median ? 'beat' : 'trailed'} the ${f2(W.median)} league median${g.allPlayW >= 6 ? `, good for ${g.allPlayW}-${g.allPlayL} in all-play` : ''}.`, 'median');
+    F.sort((a, b) => b.score - a.score);
+    return { t, g, O, F };
+  }
+
+  const QUIPS = {
+    high: ['That is what a lineup is supposed to look like.', 'The rest of the league got the memo late.', 'Somebody frame that box score.'],
+    low: ['That was not a lineup, that was a cry for help.', 'The league thanks them for the donation.', 'Burn the tape and move on.'],
+    robbed: ['Fantasy football is not fair, and this team has the receipts.', 'Right score, wrong opponent, wrong week.', 'The schedule gods picked a target.'],
+    stole: ['Wins count the same either way, and they know it.', 'Ugly, but the standings don’t do style points.', 'A heist, plain and simple.'],
+    projup: ['Yahoo did not see this coming.', 'The projection department owes them an apology.'],
+    projdown: ['Yahoo believed in them more than their lineup did.', 'The projection was a compliment they didn’t earn.'],
+    streakW: ['Nobody wants this matchup right now.', 'Hot teams are dangerous, and this one is hot.'],
+    streakL: ['The slide is becoming a lifestyle.', 'At some point a streak becomes an identity.'],
+    up: ['The climb is real.', 'Momentum looks good on them.'],
+    down: ['The fall was fast and earned.', 'Gravity checked in.'],
+    under: ['Better than the record. Nobody should want them in January.', 'The standings haven’t caught up yet.'],
+    over: ['The record is real. The team behind it is under review.', 'Enjoy the standings while they last.'],
+    lucky: ['Fortune favors the bold, and also this team specifically.', 'Luck is a skill until it isn’t.'],
+    unlucky: ['The schedule owes them an apology.', 'Bad luck has a favorite, and it’s them.'],
+    blunder: ['That one is on the manager, not the injury report.'],
+    hole: ['That slot is a zero waiting to happen.'],
+    qs: ['The injury report is doing a lot of heavy lifting.', 'Sunday morning is going to be stressful.'],
+    clinched: ['Already booking playoff reservations.', 'The regular season is now a dress rehearsal.'],
+    out: ['Spoiler season starts now.', 'Nothing left to play for but pride.'],
+    win: ['Business handled.', 'Clean, simple, effective.', 'No notes.'],
+    loss: ['Back to the film room.', 'Not the week to brag about.', 'Forgettable, and they should forget it fast.'],
+  };
+  const THEME_QUIPS = {
+    chaos: { upsetWin: 'Exactly the kind of chaos this week was built on.', upsetLoss: 'Another favorite fed to the carnage.' },
+    shootout: { hot: 'Points were cheap this week, and they bought in bulk.', cold: 'A shootout, and they showed up with a water pistol.' },
+    rockfight: { hot: 'In a week of rock fights, they brought a real lineup.', cold: 'Points were scarce, and they found even fewer.' },
+  };
+
+  function resultLine(S, f, seed) {
+    const { t, g, O } = f;
+    const v = { N: t.name, O: O.name, a: f2(g.pts), b: f2(g.oppPts), m: f2(Math.abs(g.margin)) };
+    const m = Math.abs(g.margin);
+    let opts;
+    if (g.win) {
+      if (g.upset) opts = ['{N} beat {O} {a}-{b} as Yahoo’s projected underdog.', '{N} upset {O} {a}-{b}, projections be damned.'];
+      else if (m >= 40) opts = ['{N} flattened {O} {a}-{b}, a {m}-point beating.', '{N} ran {O} out of the building, {a}-{b}.'];
+      else if (m < 5) opts = ['{N} escaped {O} {a}-{b}, a {m}-point sweat.', '{N} survived {O} by {m}, {a}-{b}.'];
+      else opts = ['{N} beat {O} {a}-{b}.', '{N} took care of {O}, {a}-{b}.', '{N} handled {O} {a}-{b}.'];
+    } else {
+      if (g.upsetLoss) opts = ['{N} lost to {O} {a}-{b} despite Yahoo favoring them.', '{N} fell to {O} {a}-{b} as the projected favorite.'];
+      else if (m >= 40) opts = ['{N} got buried by {O}, {a}-{b}.', '{N} got run over by {O}, {a}-{b}.'];
+      else if (m < 5) opts = ['{N} lost a {m}-point heartbreaker to {O}, {a}-{b}.', '{N} came up {m} short against {O}, {a}-{b}.'];
+      else opts = ['{N} lost to {O} {a}-{b}.', '{N} fell to {O}, {a}-{b}.'];
+    }
+    return fill(pickV(opts, seed + 'r'), v);
+  }
+
+  // A quip ties the blurb to the week's theme where it fits, and is never
+  // repeated within one week's post.
+  function quip(f, th, seed, used) {
+    const g = f.g;
+    const tq = THEME_QUIPS[th.key];
+    const take = (q) => { used.add(q); return q; };
+    if (tq) {
+      let q = null;
+      if (th.key === 'chaos') q = g.upset ? tq.upsetWin : g.upsetLoss ? tq.upsetLoss : null;
+      else q = g.allPlayW >= 10 ? tq.hot : g.allPlayW <= 1 ? tq.cold : null;
+      if (q && !used.has(q)) return take(q);
+    }
+    const lists = f.F.filter((x) => x.score >= 5 && QUIPS[x.tag]).map((x) => QUIPS[x.tag]).concat([QUIPS[g.win ? 'win' : 'loss']]);
+    for (const list of lists) {
+      const start = hash(seed + 'q') % list.length;
+      for (let i = 0; i < list.length; i++) {
+        const q = list[(start + i) % list.length];
+        if (!used.has(q)) return take(q);
+      }
+    }
+    return take(pickV(QUIPS[g.win ? 'win' : 'loss'], seed));
+  }
+
+  function nextLine(S, w, row, f, ranks) {
+    const nx = row.next[0];
+    if (!nx) return { text: 'The regular season is over; the playoffs decide the rest.', key: 'survive and advance' };
+    const O = S.byId[nx.opp];
+    const or = ranks[nx.opp];
+    const diff = or - row.rank; // + = opponent ranked worse
+    const flavor = diff <= -3 ? 'a real test' : diff >= 3 ? 'a game they should win' : 'a coin flip on paper';
+    let stakes = '';
+    let key;
+    if (w === S.lastWeek) {
+      const st = S.byId[row.id];
+      if (st.playoff === 'alive' && st.clinchWins === 1) { stakes = '; a win clinches a playoff spot'; key = 'win and you’re in'; }
+      else if (st.playoff === 'alive' && !st.destiny && st.odds > 0) key = 'win and get help';
+      else if (st.playoff === 'alive' && st.odds === 0) key = 'win out and pray';
+      else if (st.playoff === 'eliminated') key = 'play spoiler';
+    }
+    if (!key) {
+      const qs = w === S.rosterWeek && S.health[row.id] ? S.health[row.id].issues.length : 0;
+      const g = f.g;
+      if (qs >= 2) key = 'get the questionables on the field';
+      else if (!g.win && f.F.some((x) => x.tag === 'streakL')) key = 'stop the bleeding';
+      else if (diff <= -3) key = `survive ${O.short}`;
+      else if (diff >= 3) key = `don’t trip over ${O.short}`;
+      else key = `beat ${O.short}`;
+    }
+    return { text: `Next up: ${O.name} (#${or})${stakes ? '' : `, ${flavor}`}${stakes}.`, key };
+  }
+
+  /* The full week: intro, 12 blurbs, sign-off, and the copy-ready text. */
+  function week(S, w) {
+    const rows = S.powerHistory[w];
+    const th = theme(S, w);
+    const ranks = Object.fromEntries(rows.map((r) => [r.id, r.rank]));
+    const top = S.byId[rows[0].id];
+    let topRun = 0;
+    for (let x = w; x >= S.weeks[0] && S.powerHistory[x][0].id === rows[0].id; x--) topRun++;
+    const intro = [
+      `MFFL Power Rankings · Week ${w + 1} (through Week ${w})`,
+      `${th.line} ${top.name} ${topRun > 1 ? `holds #1 for a ${ord(topRun)} straight week` : 'takes the #1 spot'}.${w === S.rosterWeek && S.byes.length ? ` Byes: ${S.byes.join(', ')}.` : ''}`,
+    ];
+    const foot = S.byId.njigba && S.byId.njigba.footnoteWeeks && S.byId.njigba.footnoteWeeks.includes(w) ? S.byId.njigba : null;
+    const used = new Set();
+    const teams = rows.map((row) => {
+      const seed = row.id + ':' + w;
+      const f = facts(S, w, row, th);
+      const nx = nextLine(S, w, row, f, ranks);
+      // Lead with the fact that stands out most; add a second one when the
+      // blurb would otherwise run short, so every team gets about the same room.
+      const result = resultLine(S, f, seed);
+      const pool = f.F.filter((x) => !(x.tag === 'projup' && f.g.upset) && !(x.tag === 'projdown' && f.g.upsetLoss));
+      const lead = pool[0];
+      const q = quip(f, th, seed, used);
+      const sentences = [result, lead.text, q, nx.text];
+      const len = sentences.join(' ').length;
+      const second = pool.slice(1).find((x) => x.score >= 3 && x.tag !== 'median') || (len < 150 ? pool[1] : null);
+      if (len < 175 && second) sentences[1] = join2(lead.text, second.text);
+      const gap = row.gap;
+      const arrows = gap > 0 ? '🔼'.repeat(gap) : gap < 0 ? '🔽'.repeat(-gap) : '➖';
+      const t = f.t;
+      const dagger = t.footnoteWeeks && t.footnoteWeeks.includes(w) ? '†' : '';
+      return {
+        id: row.id,
+        header: `#${row.rank} ${t.name}${dagger}`,
+        line2: `${row.w}-${row.l} | Standings: ${ord(row.standRank)} ${arrows}`,
+        body: sentences.map(cap).join(' '),
+        key: `🔑 Week ${w + 1} key: ${nx.key}`,
+        facts: f.F.map((x) => x.tag),
+      };
+    });
+    const signoff = th.sign;
+    const block = (b) => `${b.header}\n${b.line2}\n${b.body}\n${b.key}`;
+    const text = [intro.join('\n'), ...teams.map(block), signoff + (foot ? `\n† ${foot.name}: ${foot.footnote}` : '')].join('\n\n');
+    return { week: w, theme: th, intro, teams, signoff, text, block };
+  }
+
+  const api = { week, theme };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.MFFLBlurbs = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script>
@@ -990,6 +1577,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     commish: store.get('commish', { median: false, field: 8 }),
     focus: null,
     sort: { key: 'rank', dir: 1 },
+    picks: store.get('picks', {}),
   };
 
   let S;
@@ -1006,8 +1594,8 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
   const T = (id) => S.byId[id];
   const rec = (t) => `${t.w}-${t.l}`;
   const badge = (t, cls = '') => `<span class="badge ${cls}${state.me === t.id ? ' is-me' : ''}" aria-hidden="true">${t.emoji}</span>`;
-  const teamLink = (t) => `<a href="#/team/${t.id}">${esc(t.name)}</a>`;
   const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+  const dagger = (t, w) => (t.footnoteWeeks && t.footnoteWeeks.includes(w) ? '<sup title="See note">†</sup>' : '');
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const focusId = () => state.focus || state.me || S.standings[0].id;
 
@@ -1062,7 +1650,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       { t: lucky, k: 'Luckiest team', h: `${lucky.name} has ${f1(lucky.luck)} more wins than their scoring earns.`, fig: sign(lucky.luck), small: 'wins vs expected' },
       { t: unlucky, k: 'Most robbed', h: `${unlucky.name} would be ${f1(unlucky.expW)}-${f1(unlucky.gp - unlucky.expW)} on points alone. They are ${rec(unlucky)}.`, fig: sign(unlucky.luck), small: 'wins vs expected' },
       { t: top, k: `Week ${S.lastWeek} top score`, h: `${top.name} put up the biggest number of the week.`, fig: f2(lw.high.pts), small: 'points' },
-      { t: T(R.blowout.team), k: 'Biggest blowout', h: `${T(R.blowout.team).name} beat ${T(R.blowout.opp).name} by ${f2(R.blowout.margin)} in Week ${R.blowout.week}.`, fig: '+' + f1(R.blowout.margin), small: 'margin' },
+      { t: T(R.blowout.team), k: 'Biggest blowout', h: `${T(R.blowout.team).name} beat ${T(R.blowout.opp).name} by ${f2(R.blowout.margin)} in Week ${R.blowout.week}.`, fig: '+' + f2(R.blowout.margin), small: 'margin' },
       { t: T(R.closest.team), k: 'Closest call', h: `${T(R.closest.team).name} edged ${T(R.closest.opp).name} in Week ${R.closest.week}.`, fig: f2(R.closest.margin), small: 'points' },
       { t: T(R.highLoss.team), k: 'Robbery of the year', h: `${T(R.highLoss.team).name} scored ${f2(R.highLoss.pts)} in Week ${R.highLoss.week} and still lost.`, fig: f2(R.highLoss.pts), small: 'in a loss' },
     ];
@@ -1088,12 +1676,12 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
 
   function playoffRace(limit) {
     const field = S.playoffTeams;
-    const rows = state.commish.median ? medianRows() : S.standings.map((t) => ({ t, w: t.w, l: t.l, chip: t.playoff }));
+    const rows = state.commish.median ? medianRows() : S.standings.map((t) => ({ t, w: t.w, l: t.l, chip: t.playoff, odds: t.odds }));
     let h = '<div class="list">';
     rows.slice(0, limit || rows.length).forEach((r, i) => {
       const t = r.t;
       if (i === field) h += `<div class="cutline">Playoff line · top ${field} in</div>`;
-      const chip = r.chip === 'clinched' ? '<span class="chip ink">Clinched</span>' : r.chip === 'eliminated' ? '<span class="chip">Out</span>' : '';
+      const chip = r.chip === 'clinched' ? '<span class="chip ink">Clinched</span>' : r.chip === 'eliminated' ? '<span class="chip">Out</span>' : r.odds !== null && r.odds !== undefined ? `<span class="chip">${r.odds > 0.995 ? '>99' : r.odds < 0.005 ? '<1' : Math.round(r.odds * 100)}%</span>` : '';
       h += `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
         <span class="rank">${i + 1}</span>${badge(t)}
         <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${f2(t.pf)} PF · ${t.streak}</span></span>
@@ -1134,10 +1722,10 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     const built = [
       ['📊', 'Stats Lab', 'Nine charts Yahoo never made: weekly trends, heatmap, consistency, PF vs PA, luck.', '#/stats'],
       ['🍀', 'Luck, exposed', 'All-play record and expected wins show who is good and who is lucky.', '#/standings'],
-      ['⚡', 'Power rankings', 'A formula, not vibes: season strength, last 3 weeks and record. Arrows every week.', '#/power'],
+      ['⚡', 'Power rankings', 'A model you can read: resume, form, lineup health and schedule. Every week back to Week 1, with blurbs ready for the group chat.', '#/power'],
+      ['🎯', 'Playoff machine', 'Real Week 13-14 pairings, exact clinch math and odds. Pick the winners and watch the race change.', '#/playoffs'],
       ['🏆', 'History and rings', 'Every champion since 2011 and the rings leaderboard, on one screen.', '#/history'],
       ['🎛️', 'Commissioner mode', 'Flip a rule (median game, playoff size) and watch the standings change.', '#/settings'],
-      ['📱', 'Built for the iPhone', 'One-handed, light or dark mode, and everything highlights your team.', null],
     ];
     const roadmap = [
       {
@@ -1197,7 +1785,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
 
       <div class="grid grid-2" style="margin-top:14px">
         <section class="card">
-          <div class="card-h"><div><h3>The playoff race</h3><p class="sub">${S.left} weeks left · top ${S.playoffTeams} make it</p></div><a class="link" href="#/standings">Standings</a></div>
+          <div class="card-h"><div><h3>The playoff race</h3><p class="sub">${S.left} weeks left · top ${S.playoffTeams} make it · % = playoff odds</p></div><a class="link" href="#/playoffs">Playoff machine</a></div>
           ${whatIfBanner()}
           ${playoffRace()}
         </section>
@@ -1320,7 +1908,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       </section>
       <div class="grid grid-2" style="margin-top:14px">
         <section class="card">
-          <div class="card-h"><div><h3>Playoff picture</h3><p class="sub">Clinched means in no matter how the last ${S.left} weeks go</p></div></div>
+          <div class="card-h"><div><h3>Playoff picture</h3><p class="sub">Clinched means in no matter how the last ${S.left} weeks go · % = playoff odds</p></div><a class="link" href="#/playoffs">Playoff machine</a></div>
           ${playoffRace()}
         </section>
         ${chartCard({
@@ -1351,7 +1939,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         if (margin >= 50) tags.push('<span class="chip">Blowout</span>');
         if (W.high.id === m.a || W.high.id === m.b) tags.push('<span class="chip ink">Week high</span>');
         const side = (t, pts, proj, win) => `<a class="mside ${win ? 'win' : 'lose'}" href="#/team/${t.id}">${badge(t)}
-          <span class="grow"><span class="name">${esc(t.name)}</span><span class="proj num">Proj ${f2(proj)} · ${sign(pts - proj)} vs proj</span></span>
+          <span class="grow"><span class="name">${esc(t.name)}${dagger(t, wk)}</span><span class="proj num">Proj ${f2(proj)} · ${sign(pts - proj)} vs proj</span></span>
           <span class="score">${f2(pts)}</span></a>`;
         return `<article class="mcard">${side(A, m.aPts, m.aProj, aWin)}${side(B, m.bPts, m.bProj, !aWin)}
           <div class="mfoot"><span>${esc(winner.short)} by ${f2(margin)}</span>${tags.join('')}</div></article>`;
@@ -1373,6 +1961,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         <div class="tile"><div class="label">Upsets</div><div class="value num">${games.filter((m) => (m.aPts > m.bPts) === (m.aProj < m.bProj)).length}</div><div class="note">Lower projection won</div></div>
       </div>
       <div class="grid grid-2">${cards}</div></div>
+      ${S.teams.filter((t) => t.footnoteWeeks && t.footnoteWeeks.includes(wk)).map((t) => `<p class="sub" style="margin-top:14px">† ${esc(t.name)}: ${esc(t.footnote)}</p>`).join('')}
       <p class="sub" style="margin-top:14px">Box scores player by player arrive with player stats in the next phase.</p>`;
   }
 
@@ -1402,7 +1991,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       .map((g) => {
         const o = T(g.opp);
         const tags = [g.weekHigh ? '<span class="chip ink">High</span>' : '', g.weekLow ? '<span class="chip">Low</span>' : '', g.upset ? '<span class="chip acc">Upset</span>' : ''].join(' ');
-        return `<tr><td>${g.week}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
+        return `<tr><td>${g.week}${dagger(t, g.week)}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}${dagger(o, g.week)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
           <td><span class="wl ${g.win ? 'w' : 'l'}">${g.win ? 'W' : 'L'}</span></td><td>${sign(g.margin, f2)}</td><td>${sign(g.vsProj, f1)}</td><td>${g.allPlayW}-${g.allPlayL}</td><td>${tags}</td></tr>`;
       })
       .join('');
@@ -1439,6 +2028,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         <section class="card">
           <div class="card-h"><div><h3>Game log</h3><p class="sub">AP = all-play that week</p></div></div>
           <div class="table-wrap"><table class="t"><thead><tr><th>Wk</th><th>Opp</th><th>Pts</th><th>Opp</th><th></th><th>Margin</th><th>Vs proj</th><th>AP</th><th></th></tr></thead><tbody>${log}</tbody></table></div>
+          ${[t, ...t.games.map((g) => T(g.opp))].filter((x, i, a) => x.footnote && a.indexOf(x) === i && t.games.some((g) => (x === t || g.opp === x.id) && x.footnoteWeeks.includes(g.week))).map((x) => `<p class="sub" style="margin-top:10px">† ${esc(x.name)}: ${esc(x.footnote)}</p>`).join('')}
         </section>
         <section class="card">
           <div class="card-h"><div><h3>Roster</h3><p class="sub">As of Week ${D.asOfWeek}</p></div></div>
@@ -1477,14 +2067,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
           draw: (w) => C.hbars(sorted((t) => t.luck).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div><div class="tt-row"><span>Expected</span><span>${f1(t.expW)} wins</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Luck index' }),
           table: table(['Team', 'Wins', 'Expected', 'Luck'], sorted((t) => t.luck).map((t) => [esc(t.name), t.w, f1(t.expW), sign(t.luck)])),
         })}
-        ${chartCard({
-          key: 'sl-scatter', title: 'Points for vs points against', sub: 'Lines mark the league average. Top-right: scoring a lot and still getting hit.',
-          draw: (w) => C.scatter(S.teams.map((t) => ({ id: t.id, label: t.short, x: t.pf, y: t.pa, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>PF</span><span>${f2(t.pf)}</span></div><div class="tt-row"><span>PA</span><span>${f2(t.pa)}</span></div><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div>` })), {
-            width: w, height: 320, highlight: fid, meanX: S.leagueAvg * S.lastWeek, meanY: S.leagueAvg * S.lastWeek, xTitle: 'Points for', yTitle: 'Points against',
-            quadrants: [{ x: 'r', y: 't', text: 'Good + unlucky' }, { x: 'r', y: 'b', text: 'Good + lucky' }, { x: 'l', y: 't', text: 'Rough year' }, { x: 'l', y: 'b', text: 'Soft schedule' }], label: 'Points for versus points against',
-          }),
-          table: table(['Team', 'PF', 'PA', 'Diff'], sorted((t) => t.pf).map((t) => [esc(t.name), f2(t.pf), f2(t.pa), sign(t.pf - t.pa, f2)])),
-        })}
+        ${pfpaCard('sl-scatter', fid)}
         ${chartCard({
           key: 'sl-ranges', title: 'Consistency', sub: 'Each team’s lowest to highest week; the dot is the average',
           draw: (w) => C.ranges(sorted((t) => t.avg).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, min: t.low.pts, max: t.high.pts, avg: t.avg, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>High</span><span>${f2(t.high.pts)}</span></div><div class="tt-row"><span>Average</span><span>${f2(t.avg)}</span></div><div class="tt-row"><span>Low</span><span>${f2(t.low.pts)}</span></div><div class="tt-row tt-muted"><span>Swing (SD)</span><span>${f1(t.sd)}</span></div>` })), { width: w, highlight: fid, label: 'Consistency ranges' }),
@@ -1524,35 +2107,179 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
   }
 
   /* ---- Power rankings ---- */
-  function pagePower() {
+  const moveTag = (r) =>
+    r.prev === null ? '<span class="move flat">New</span>'
+      : r.move > 0 ? `<span class="move up" aria-label="Up ${r.move}">▲ ${r.move}</span>`
+      : r.move < 0 ? `<span class="move down" aria-label="Down ${-r.move}">▼ ${-r.move}</span>`
+      : '<span class="move flat" aria-label="No change">–</span>';
+  const gapChip = (r) => (r.label === 'underrated' ? `<span class="chip acc">Underrated ${r.gap}</span>` : r.label === 'overrated' ? `<span class="chip">Overrated ${-r.gap}</span>` : '');
+  const COMP_NAMES = { resume: 'Resume', form: 'Form', roster: 'Lineup health', outlook: 'Outlook' };
+  let lastPost = null;
+
+  function pagePower(arg) {
+    const wk = Math.min(S.lastWeek, Math.max(S.weeks[0], +arg || S.lastWeek));
+    const rows = S.powerHistory[wk];
+    const post = window.MFFLBlurbs.week(S, wk);
+    lastPost = post;
+    const bt = Object.fromEntries(post.teams.map((b) => [b.id, b]));
+    const cfg = S.config;
     const fid = focusId();
     const ft = T(fid);
-    const P = S.power;
-    const list = P.map((p) => {
-      const t = T(p.id);
-      const mv = p.move > 0 ? `<span class="move up">▲ ${p.move}</span>` : p.move < 0 ? `<span class="move down">▼ ${-p.move}</span>` : '<span class="move flat">–</span>';
-      return `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
-        <span class="rank">${p.rank}</span>${badge(t)}
-        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · all-play ${t.apW}-${t.apL} · last 3: ${f1(t.last3)}/wk</span></span>
-        <span class="right"><span class="big num">${f1(p.score)}</span><br>${mv}</span></a>`;
+    const pct = (x) => Math.round(x * 100);
+    const comps = (r) => Object.keys(cfg.weights).map((k) => {
+      const v = r.comps[k];
+      return `<div class="comp"><span>${COMP_NAMES[k]}</span><span class="meter" aria-hidden="true">${v === null ? '' : `<i style="width:${pct(v)}%"></i>`}</span><span class="num">${v === null ? 'n/a' : pct(v)}</span></div>`;
     }).join('');
-    const hist = S.weeks.map((w) => S.powerHistory[w]);
-    const rankOf = (id, i) => hist[i].find((r) => r.id === id).rank;
+    const list = rows.map((r) => {
+      const t = T(r.id);
+      const b = bt[r.id];
+      return `<details class="pr${state.me === t.id ? ' is-me-row' : ''}">
+        <summary><span class="rank">${r.rank}</span>${badge(t)}
+          <span class="grow"><span class="name">${esc(t.name)}${dagger(t, wk)}</span><span class="meta">${r.w}-${r.l} · ${ord(r.standRank)} place</span>${r.label ? `<span class="gap">${gapChip(r)}</span>` : ''}</span>
+          <span class="right"><span class="big num">${f1(r.score)}</span><br>${moveTag(r)}</span></summary>
+        <div class="pr-body">
+          <div class="comps">${comps(r)}</div>
+          <p class="blurb">${esc(b.body)}</p>
+          <p class="blurb-key">${esc(b.key)}</p>
+          <div class="pr-actions"><button class="btn ghost sm" data-copy-team="${r.id}">Copy blurb</button><a class="btn ghost sm" href="#/team/${t.id}">Team page</a></div>
+        </div></details>`;
+    }).join('');
+    const prevRows = S.powerHistory[wk - 1];
+    const risers = prevRows ? rows.filter((r) => r.move > 0).sort((a, b) => b.move - a.move).slice(0, 3) : [];
+    const fallers = prevRows ? rows.filter((r) => r.move < 0).sort((a, b) => a.move - b.move).slice(0, 3) : [];
+    const under = rows.filter((r) => r.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 3);
+    const over = rows.filter((r) => r.gap < 0).sort((a, b) => a.gap - b.gap).slice(0, 3);
+    const mini = (arr, f, empty) => (arr.length ? `<div class="list">${arr.map((r) => `<a class="row-link" href="#/team/${r.id}">${badge(T(r.id))}<span class="grow"><span class="name">${esc(T(r.id).name)}</span><span class="meta">${f(r)}</span></span></a>`).join('')}</div>` : `<p class="empty">${empty}</p>`);
+    const bar = S.weeks.map((w) => `<a href="#/power/${w}" ${w === wk ? 'aria-current="true"' : ''}>Wk ${w}</a>`).join('');
+    const W = cfg.weights;
+    const wsum = Object.values(W).reduce((a, b) => a + b, 0);
+    const foot = S.teams.find((t) => t.footnoteWeeks && t.footnoteWeeks.includes(wk));
+    const series = S.teams.map((t) => ({ id: t.id, label: t.short, ranks: S.weeks.map((w) => S.powerHistory[w].find((r) => r.id === t.id).rank), scores: S.weeks.map((w) => S.powerHistory[w].find((r) => r.id === t.id).score) }));
+    const opts = S.standings.map((t) => `<option value="${t.id}" ${t.id === fid ? 'selected' : ''}>${t.emoji} ${esc(t.name)}</option>`).join('');
+    const ms = S.medianStandings();
     return `
       <h1 class="section-title">Power rankings</h1>
-      <p class="section-sub">Week ${S.lastWeek}. Score = 50% season all-play, 30% last-3-weeks all-play, 20% record. Arrows vs last week.</p>
+      <p class="section-sub">Week ${wk + 1} rankings, built on results through Week ${wk}. Tap a team for the breakdown and its blurb.</p>
+      <nav class="weekbar" aria-label="Rankings through week">${bar}</nav>
+      <div class="weekstep"><a class="icon-btn" href="#/power/${wk - 1}" aria-label="Previous week" ${wk <= S.weeks[0] ? 'aria-disabled="true" tabindex="-1"' : ''}>‹</a>
+        <span style="text-align:center"><b>Through Week ${wk}</b><br><span class="swipe-hint">Swipe to change week</span></span>
+        <a class="icon-btn" href="#/power/${wk + 1}" aria-label="Next week" ${wk >= S.lastWeek ? 'aria-disabled="true" tabindex="-1"' : ''}>›</a></div>
+      <div data-swipe-weeks="${wk}" data-swipe-base="power" data-swipe-min="${S.weeks[0]}">
+      <section class="card theme-card">
+        <div class="eyebrow acc-e">${esc(post.theme.title)}</div>
+        <p class="theme-line">${esc(post.intro[1])}</p>
+        <div class="pr-actions"><button class="btn acc" data-copy-post>Copy for group chat</button><button class="btn ghost" data-preview-post>Preview post</button></div>
+      </section>
+      <div class="grid grid-2" style="margin-top:14px">
+        <section class="card"><div class="list pr-list">${list}</div>
+          ${foot ? `<p class="sub" style="margin-top:10px">† ${esc(foot.name)}: ${esc(foot.footnote)}</p>` : ''}</section>
+        <div class="grid" style="align-content:start">
+          <div class="grid grid-2 tight">
+            <section class="card"><div class="card-h"><div><h3>Risers</h3><p class="sub">vs the week before</p></div></div>${mini(risers, (r) => `▲ ${r.move} to #${r.rank}`, wk === S.weeks[0] ? 'Movement starts in Week 2.' : 'Nobody moved up.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Fallers</h3><p class="sub">vs the week before</p></div></div>${mini(fallers, (r) => `▼ ${-r.move} to #${r.rank}`, wk === S.weeks[0] ? 'Movement starts in Week 2.' : 'Nobody moved down.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Underrated</h3><p class="sub">Power rank above standings</p></div></div>${mini(under, (r) => `#${r.rank} power · ${ord(r.standRank)} in standings`, 'Nobody is ranked above their record.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Overrated</h3><p class="sub">Standings above power rank</p></div></div>${mini(over, (r) => `#${r.rank} power · ${ord(r.standRank)} in standings`, 'Nobody is ranked below their record.')}</section>
+          </div>
+          ${chartCard({
+            key: 'pw-bump', title: 'Rank, week by week', sub: `Every team’s power rank after each week. The dashed line marks Week ${wk}.`,
+            legend: `<div class="filters" style="margin:0 0 8px"><label class="select"><span class="sr">Highlight team</span><select data-focus>${opts}</select></label></div>` + legendHl(ft),
+            draw: (w) => C.bump(series, { width: w, weeks: S.weeks, highlight: fid, mark: wk, label: 'Power rank by week' }),
+            table: table(['Team', ...S.weeks.map((w) => 'W' + w)], S.power.map((p) => [esc(T(p.id).short), ...series.find((x) => x.id === p.id).ranks])),
+          })}
+        </div>
+      </div>
+      </div>
+
+      <section class="card" id="how" style="margin-top:14px">
+        <div class="card-h"><div><h3>How this works</h3><p class="sub">The page reads these numbers straight from the model, so this is exactly what it does.</p></div></div>
+        <dl class="how">
+          <div><dt><span>Resume</span><b class="num">${Math.round((W.resume / wsum) * 100)}%</b></dt><dd>Season all-play win % (${Math.round(cfg.resume.allPlay * 100)}%) and real win % (${Math.round(cfg.resume.record * 100)}%)</dd></div>
+          <div><dt><span>Form</span><b class="num">${Math.round((W.form / wsum) * 100)}%</b></dt><dd>All-play win % over the last ${cfg.formWeeks} weeks</dd></div>
+          <div><dt><span>Lineup health</span><b class="num">${Math.round((W.roster / wsum) * 100)}%</b></dt><dd>Starters who are Out, on IR or on bye count fully against a team, questionable starters ${Math.round(cfg.roster.penalty.Q * 100)}%. Kickers and defenses count half. A problem with a healthy, eligible sub on the bench counts ${Math.round(cfg.roster.fixableShare * 100)}%. Only the latest week has a roster snapshot (Week ${S.rosterWeek + 1}).</dd></div>
+          <div><dt><span>Outlook</span><b class="num">${Math.round((W.outlook / wsum) * 100)}%</b></dt><dd>How soft the next ${cfg.outlookGames} opponents are (1 minus their all-play win %), from the real schedule</dd></div>
+        </dl>
+        <p class="sub" style="margin-top:10px">Score = weighted average × 100. When a part has no data for a week, it drops out and the rest are rescaled. <b>Underrated / overrated</b>: power rank ${cfg.gapLabel}+ spots from the standings. Standings use wins, then points for, like Yahoo. Player-by-player points aren’t loaded yet, so the model can’t see bench points or individual flops.</p>
+      </section>
+
+      <div class="pitch-h"><div class="eyebrow acc-e">Season storylines</div><h2>Who’s good, who’s lucky, who’s cooked</h2></div>
       <div class="grid grid-2">
-        <section class="card"><div class="list">${list}</div></section>
         ${chartCard({
-          key: 'pw-lines', title: 'Rank over the season', sub: 'Higher is better. Pick a team in the Stats Lab or on its page.',
-          legend: legendHl(ft),
-          draw: (w) => C.lines(S.teams.map((t) => ({ id: t.id, values: S.weeks.map((_, i) => 13 - rankOf(t.id, i)) })), {
-            width: w, height: 260, weeks: S.weeks, highlight: fid, invert: true, label: 'Power rank by week',
-            bandTip: (i) => `<b>Week ${S.weeks[i]}</b>` + hist[i].slice(0, 5).map((r) => `<div class="tt-row"><span>${r.rank}. ${esc(T(r.id).short)}</span><span>${f1(r.score)}</span></div>`).join('') + (rankOf(fid, i) > 5 ? `<div class="tt-row tt-muted"><span>${rankOf(fid, i)}. ${esc(ft.short)}</span></div>` : ''),
-          }),
-          table: table(['Team', ...S.weeks.map((w) => 'W' + w)], P.map((p) => [esc(T(p.id).short), ...S.weeks.map((_, i) => rankOf(p.id, i))])),
+          key: 'pw-luck', title: 'Luck index', sub: 'Real wins minus wins expected from all-play. Right = lucky.',
+          draw: (w) => C.hbars([...S.teams].sort((a, b) => b.luck - a.luck).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div><div class="tt-row"><span>Expected</span><span>${f1(t.expW)} wins</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Luck index' }),
+          table: table(['Team', 'Wins', 'Expected', 'Luck'], [...S.teams].sort((a, b) => b.luck - a.luck).map((t) => [esc(t.name), t.w, f1(t.expW), sign(t.luck)])),
         })}
+        ${pfpaCard('pw-pfpa', fid)}
+        <section class="card">
+          <div class="card-h"><div><h3>Wins vs median</h3><p class="sub">What if every week also counted a win for beating the league median?</p></div></div>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Team</th><th>Real</th><th>With median</th><th>Move</th></tr></thead><tbody>
+          ${ms.map((r) => `<tr class="${state.me === r.id ? 'is-me' : ''}"><td class="team"><span class="rank">${r.rank}</span><a href="#/team/${r.id}">${badge(T(r.id))}<span>${esc(T(r.id).short)}</span></a></td><td>${rec(T(r.id))}</td><td><b>${r.w}-${r.l}</b></td><td>${r.move > 0 ? `<span class="move up">▲ ${r.move}</span>` : r.move < 0 ? `<span class="move down">▼ ${-r.move}</span>` : '<span class="move flat">–</span>'}</td></tr>`).join('')}
+          </tbody></table></div>
+        </section>
       </div>`;
+  }
+
+  /* PF vs PA with named quadrants; shared by Power and the Stats Lab. */
+  function pfpaCard(key, fid) {
+    const avg = S.leagueAvg * S.lastWeek;
+    const quad = (t) => (t.pf >= avg ? (t.pa >= avg ? 'Robbed' : 'Legit') : t.pa >= avg ? 'Cooked' : 'Frauds');
+    return chartCard({
+      key, title: 'Points for vs points against', sub: `Crosshair at the league average (${f2(avg)}). Legit: score a lot, give up little. Robbed: score a lot, give up a lot. Cooked: score little, give up a lot. Frauds: score little, give up little.`,
+      draw: (w) => C.scatter(S.teams.map((t) => ({ id: t.id, label: t.short, sub: rec(t), x: t.pf, y: t.pa, tipHtml: `<b>${esc(t.name)}</b> · ${quad(t)}<div class="tt-row"><span>Points for</span><span>${f2(t.pf)}</span></div><div class="tt-row"><span>Points against</span><span>${f2(t.pa)}</span></div><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div>` })), {
+        width: w, height: w < 420 ? 360 : 340, highlight: fid, meanX: avg, meanY: avg, xTitle: 'Points for', yTitle: 'Points against',
+        quadrants: [{ x: 'r', y: 't', text: 'Robbed' }, { x: 'r', y: 'b', text: 'Legit' }, { x: 'l', y: 't', text: 'Cooked' }, { x: 'l', y: 'b', text: 'Frauds' }], label: 'Points for versus points against',
+      }),
+      table: table(['Team', 'PF', 'PA', 'Quadrant', 'Record'], [...S.teams].sort((a, b) => b.pf - a.pf).map((t) => [esc(t.name), f2(t.pf), f2(t.pa), quad(t), rec(t)])),
+    });
+  }
+
+  /* ---- Playoffs ---- */
+  function pagePlayoffs() {
+    const field = S.playoffTeams;
+    const picks = state.picks || {};
+    const npicks = Object.keys(picks).length;
+    const P = S.playoffs(picks, field);
+    if (!P.exact) return `<h1 class="section-title">Playoffs</h1><div class="empty">The remaining schedule isn’t loaded, so only the conservative clinch math is available on the Standings page.</div>`;
+    const rows = [...S.standings].sort((a, b) => P.teams[b.id].odds - P.teams[a.id].odds || a.rank - b.rank);
+    const oddsTxt = (x, st) => (st === 'clinched' ? 'In' : st === 'eliminated' ? 'Out' : x > 0.995 ? '>99%' : x < 0.005 ? '<1%' : Math.round(x * 100) + '%');
+    const need = (t, r) => {
+      if (r.status === 'clinched') return 'Clinched';
+      if (r.status === 'eliminated') return 'Eliminated';
+      if (npicks) return 'Alive';
+      if (r.clinchWins === 1) return 'One more win clinches';
+      if (r.clinchWins === 2) return 'Win out to clinch';
+      if (r.odds > 0) return 'Needs help';
+      return 'Needs help and tiebreak luck';
+    };
+    const list = rows.map((t, i) => {
+      const r = P.teams[t.id];
+      return `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
+        <span class="rank">${t.rank}</span>${badge(t)}
+        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · ${need(t, r)}</span>
+          <span class="odds" aria-hidden="true"><i style="width:${Math.round(r.odds * 100)}%"></i></span></span>
+        <span class="right big num">${oddsTxt(r.odds, r.status)}</span></a>`;
+    }).join('');
+    const weeks = [...new Set(P.games.map((g) => g.week))];
+    const games = weeks.map((w) => `<div class="eyebrow" style="margin:14px 0 6px">Week ${w}</div>` + P.games.filter((g) => g.week === w).map((g) => {
+      const A = T(g.a), B = T(g.b);
+      const pct = { [g.a]: Math.round(g.pA * 100), [g.b]: 100 - Math.round(g.pA * 100) };
+      const btn = (t) => `<button data-pick-game="${g.key}" data-winner="${t.id}" aria-pressed="${g.pick === t.id}" aria-label="${esc(t.name)} wins, ${pct[t.id]}% chance"><span class="pk-name">${t.emoji} ${esc(t.short)}</span><span class="pk-pct num">${g.pick ? (g.pick === t.id ? 'Picked' : '') : pct[t.id] + '%'}</span></button>`;
+      return `<div class="pickrow" role="group" aria-label="${esc(A.name)} vs ${esc(B.name)}">${btn(A)}<span class="pk-v" aria-hidden="true">vs</span>${btn(B)}</div>`;
+    }).join('')).join('');
+    return `
+      <h1 class="section-title">Playoff machine</h1>
+      <p class="section-sub">${S.left} weeks left · top ${field} of 12 make it · real Week ${weeks.join('-')} pairings</p>
+      ${whatIfBanner()}
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-h"><div><h3>${npicks ? 'With your picks' : 'Playoff odds'}</h3><p class="sub">${npicks ? `${plural(npicks, 'game')} picked; the rest play out by the odds` : 'Every remaining outcome, weighted by each team’s scoring'}</p></div></div>
+          <div class="list">${list}</div>
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Pick the winners</h3><p class="sub">Percentages are win chances from season scoring. Tap a team to lock in the win; tap again to undo.</p></div>${npicks ? '<button class="link" data-picks-reset>Reset</button>' : ''}</div>
+          ${games}
+        </section>
+      </div>
+      <p class="sub" style="margin-top:14px"><b>Clinched</b> and <b>Eliminated</b> hold in every possible outcome, even if every tie in wins breaks the wrong way, so a points swing can’t undo them. <b>Odds</b> run all ${2 ** P.games.filter((g) => !g.pick).length} ways the open games can go, each weighted by the two teams’ season averages and swings; ties go to projected points for, which is how Yahoo breaks standings ties.</p>`;
   }
 
   /* ---- History ---- */
@@ -1560,7 +2287,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     const H = [...S.history].sort((a, b) => b.year - a.year);
     const rings = S.teams.filter((t) => t.rings).sort((a, b) => b.rings - a.rings || a.name.localeCompare(b.name));
     const R = S.records;
-    const rr = (k, label, g, val) => `<div class="tl-row"><div class="grow" style="flex:1;min-width:0"><div class="eyebrow">${label}</div><div style="font-weight:750">${T(g.team).emoji} ${esc(T(g.team).name)}</div><div class="sub">Week ${g.week} vs ${esc(T(g.opp).short)}</div></div><div class="big num" style="font-weight:850;font-size:20px">${val}</div></div>`;
+    const rr = (label, g, val) => `<div class="tl-row"><div class="grow" style="flex:1;min-width:0"><div class="eyebrow">${label}</div><div style="font-weight:750">${T(g.team).emoji} ${esc(T(g.team).name)}</div><div class="sub">Week ${g.week} vs ${esc(T(g.opp).short)}</div></div><div class="big num" style="font-weight:850;font-size:20px">${val}</div></div>`;
     return `
       <h1 class="section-title">History</h1>
       <p class="section-sub">Sixteen seasons of MFFL, 2011 to now</p>
@@ -1585,13 +2312,13 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
           <section class="card">
             <div class="card-h"><div><h3>2026 record book</h3><p class="sub">Through Week ${S.lastWeek}</p></div></div>
             <div class="timeline">
-              ${rr('high', 'Highest score', R.high, f2(R.high.pts))}
-              ${rr('low', 'Lowest score', R.low, f2(R.low.pts))}
-              ${rr('blow', 'Biggest blowout', R.blowout, '+' + f2(R.blowout.margin))}
-              ${rr('close', 'Closest win', R.closest, '+' + f2(R.closest.margin))}
-              ${rr('hl', 'Highest score in a loss', R.highLoss, f2(R.highLoss.pts))}
-              ${rr('lw', 'Lowest score in a win', R.lowWin, f2(R.lowWin.pts))}
-              ${rr('bp', 'Furthest above projection', R.bestVsProj, sign(R.bestVsProj.vsProj, f2))}
+              ${rr('Highest score', R.high, f2(R.high.pts))}
+              ${rr('Lowest score', R.low, f2(R.low.pts))}
+              ${rr('Biggest blowout', R.blowout, '+' + f2(R.blowout.margin))}
+              ${rr('Closest win', R.closest, '+' + f2(R.closest.margin))}
+              ${rr('Highest score in a loss', R.highLoss, f2(R.highLoss.pts))}
+              ${rr('Lowest score in a win', R.lowWin, f2(R.lowWin.pts))}
+              ${rr('Furthest above projection', R.bestVsProj, sign(R.bestVsProj.vsProj, f2))}
             </div>
           </section>
         </div>
@@ -1629,7 +2356,8 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
             ['Regular season', `Weeks 1-${s.regularSeasonWeeks}`],
             ['Playoffs', `${s.playoffs.teams} teams, Weeks ${s.playoffs.weeks[0]}-${s.playoffs.weeks[s.playoffs.weeks.length - 1]}`],
             ['Reseeding', s.playoffs.reseeding ? 'Yes' : 'No'],
-            ['Tiebreaker', esc(s.playoffs.tiebreaker)],
+            ['Standings tiebreaker', esc(s.standingsTiebreaker || 'Points for')],
+            ['Tied playoff game', esc(s.playoffs.tiebreaker)],
             ['Draft', `${esc(s.draft.type)}, ${new Date(s.draft.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`],
             ['Trade deadline', new Date(s.trades.deadline + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })],
             ['Trade review', esc(s.trades.review)],
@@ -1699,12 +2427,14 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
     teams: { title: 'Teams', render: pageTeams, nav: 'more' },
     team: { title: 'Team', render: pageTeam, nav: 'more' },
     power: { title: 'Power rankings', render: pagePower, nav: 'more' },
+    playoffs: { title: 'Playoff machine', render: pagePlayoffs, nav: 'standings' },
     history: { title: 'History', render: pageHistory, nav: 'more' },
     settings: { title: 'League settings', render: pageSettings, nav: 'more' },
   };
   const moreLinks = [
     ['teams', '👥', 'Teams', 'All 12 rosters and team pages'],
-    ['power', '⚡', 'Power rankings', 'Who is actually the best right now'],
+    ['power', '⚡', 'Power rankings', 'The model, every week, plus group-chat blurbs'],
+    ['playoffs', '🎯', 'Playoff machine', 'Clinch math, odds and pick the last two weeks'],
     ['history', '🏆', 'History', 'Champions and rings since 2011'],
     ['settings', '⚙️', 'League settings', 'Scoring, rules, commissioner mode'],
   ];
@@ -1715,7 +2445,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       <header class="topbar"><div class="topbar-in">
         <a class="brand" href="#/" aria-label="MFFL home">MFFL<span class="xvi">XVI</span></a>
         <nav class="topnav" aria-label="Main">
-          ${[['', 'Home'], ['standings', 'Standings'], ['matchups', 'Matchups'], ['stats', 'Stats Lab'], ['power', 'Power'], ['teams', 'Teams'], ['history', 'History'], ['settings', 'Settings']].map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}
+          ${[['', 'Home'], ['standings', 'Standings'], ['matchups', 'Matchups'], ['stats', 'Stats Lab'], ['power', 'Power'], ['playoffs', 'Playoffs'], ['teams', 'Teams'], ['history', 'History'], ['settings', 'Settings']].map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}
         </nav>
         <div class="top-actions"><button class="me-btn" data-open-picker aria-label="Pick your team"></button></div>
       </div></header>
@@ -1730,7 +2460,8 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       </div></nav>
       <div class="tooltip" role="tooltip" id="tt"></div>
       <div class="scrim" hidden></div>
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>`;
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+      <div class="toast" role="status" aria-live="polite"></div>`;
     $('[data-lastweek]').textContent = S.lastWeek;
     renderMeBtn();
   }
@@ -1776,6 +2507,39 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       <div class="more-list">${moreLinks.map(([r, ico, l, d]) => `<a href="#/${r}" data-close><span class="ico">${ico}</span><span>${l}<small>${d}</small></span></a>`).join('')}</div>`);
   }
 
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $('.toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 1800);
+  }
+  function showText(title, text, note) {
+    openSheet(`<h2 id="sheet-title">${esc(title)}</h2>${note ? `<p class="sub">${esc(note)}</p>` : ''}
+      <textarea class="post-text" readonly rows="14" aria-label="${esc(title)}">${esc(text)}</textarea>
+      <div class="pr-actions" style="margin-top:12px"><button class="btn acc" data-copy-text>Copy</button><button class="btn ghost" data-close>Done</button></div>`);
+  }
+  async function copyText(text, label) {
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(text);
+      toast(label || 'Copied. Paste it in the group chat.');
+    } catch (err) {
+      showText('Copy for group chat', text, 'Your browser blocked the copy button. Press and hold the text, then Select All and Copy.');
+      const ta = $('.post-text');
+      if (ta) { ta.focus(); ta.select(); }
+    }
+  }
+  function setPick(key, winner) {
+    const p = { ...state.picks };
+    if (!winner || p[key] === winner) delete p[key];
+    else p[key] = winner;
+    state.picks = p;
+    store.set('picks', p);
+    route(true);
+  }
+
   function setTheme(m) {
     state.theme = m;
     store.set('theme', m);
@@ -1795,7 +2559,7 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
   function parse() {
     const h = location.hash.replace(/^#\/?/, '');
     const [name, arg] = h.split('/');
-    return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined, known: !!routes[name] || !h };
+    return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined };
   }
   let lastRoute = '';
   let navFresh = false;
@@ -1931,6 +2695,14 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
       const fb = t.closest('[data-field]');
       if (fb) { state.commish = { ...state.commish, field: +fb.dataset.field }; saveCommish(); return; }
       if (t.closest('[data-commish-reset]')) { state.commish = { median: false, field: 8 }; saveCommish(); return; }
+      if (t.closest('[data-copy-post]') && lastPost) { copyText(lastPost.text); return; }
+      if (t.closest('[data-preview-post]') && lastPost) { showText(`Week ${lastPost.week + 1} power rankings post`, lastPost.text, 'Exactly what the copy button sends.'); return; }
+      const ct = t.closest('[data-copy-team]');
+      if (ct && lastPost) { const row = lastPost.teams.find((x) => x.id === ct.dataset.copyTeam); if (row) copyText(lastPost.block(row), 'Copied ' + T(row.id).name + '.'); return; }
+      if (t.closest('[data-copy-text]')) { const ta = $('.post-text'); if (ta) copyText(ta.value); return; }
+      const pg = t.closest('[data-pick-game]');
+      if (pg) { setPick(pg.dataset.pickGame, pg.dataset.winner); return; }
+      if (t.closest('[data-picks-reset]')) { state.picks = {}; store.set('picks', {}); route(true); return; }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeSheet(); hideTip(); }
@@ -1978,9 +2750,12 @@ window.MFFL_DATA = {"league":"MFFL XVI","season":2026,"asOfWeek":13,"source":"Ya
         const dx = p.clientX - sx;
         const ddy = p.clientY - sy;
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(ddy) * 1.8) {
-          const wk = +$('[data-swipe-weeks]').dataset.swipeWeeks;
+          const box = $('[data-swipe-weeks]');
+          const wk = +box.dataset.swipeWeeks;
+          const base = box.dataset.swipeBase || 'matchups';
+          const min = +(box.dataset.swipeMin || 1);
           const next = dx < 0 ? wk + 1 : wk - 1;
-          if (next >= 1 && next <= S.lastWeek) { location.hash = '#/matchups/' + next; }
+          if (next >= min && next <= S.lastWeek) { location.hash = '#/' + base + '/' + next; }
         }
       }
       mode = null; dragging = false;

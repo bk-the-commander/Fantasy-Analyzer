@@ -16,6 +16,7 @@
     commish: store.get('commish', { median: false, field: 8 }),
     focus: null,
     sort: { key: 'rank', dir: 1 },
+    picks: store.get('picks', {}),
   };
 
   let S;
@@ -32,8 +33,8 @@
   const T = (id) => S.byId[id];
   const rec = (t) => `${t.w}-${t.l}`;
   const badge = (t, cls = '') => `<span class="badge ${cls}${state.me === t.id ? ' is-me' : ''}" aria-hidden="true">${t.emoji}</span>`;
-  const teamLink = (t) => `<a href="#/team/${t.id}">${esc(t.name)}</a>`;
   const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+  const dagger = (t, w) => (t.footnoteWeeks && t.footnoteWeeks.includes(w) ? '<sup title="See note">†</sup>' : '');
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const focusId = () => state.focus || state.me || S.standings[0].id;
 
@@ -88,7 +89,7 @@
       { t: lucky, k: 'Luckiest team', h: `${lucky.name} has ${f1(lucky.luck)} more wins than their scoring earns.`, fig: sign(lucky.luck), small: 'wins vs expected' },
       { t: unlucky, k: 'Most robbed', h: `${unlucky.name} would be ${f1(unlucky.expW)}-${f1(unlucky.gp - unlucky.expW)} on points alone. They are ${rec(unlucky)}.`, fig: sign(unlucky.luck), small: 'wins vs expected' },
       { t: top, k: `Week ${S.lastWeek} top score`, h: `${top.name} put up the biggest number of the week.`, fig: f2(lw.high.pts), small: 'points' },
-      { t: T(R.blowout.team), k: 'Biggest blowout', h: `${T(R.blowout.team).name} beat ${T(R.blowout.opp).name} by ${f2(R.blowout.margin)} in Week ${R.blowout.week}.`, fig: '+' + f1(R.blowout.margin), small: 'margin' },
+      { t: T(R.blowout.team), k: 'Biggest blowout', h: `${T(R.blowout.team).name} beat ${T(R.blowout.opp).name} by ${f2(R.blowout.margin)} in Week ${R.blowout.week}.`, fig: '+' + f2(R.blowout.margin), small: 'margin' },
       { t: T(R.closest.team), k: 'Closest call', h: `${T(R.closest.team).name} edged ${T(R.closest.opp).name} in Week ${R.closest.week}.`, fig: f2(R.closest.margin), small: 'points' },
       { t: T(R.highLoss.team), k: 'Robbery of the year', h: `${T(R.highLoss.team).name} scored ${f2(R.highLoss.pts)} in Week ${R.highLoss.week} and still lost.`, fig: f2(R.highLoss.pts), small: 'in a loss' },
     ];
@@ -114,12 +115,12 @@
 
   function playoffRace(limit) {
     const field = S.playoffTeams;
-    const rows = state.commish.median ? medianRows() : S.standings.map((t) => ({ t, w: t.w, l: t.l, chip: t.playoff }));
+    const rows = state.commish.median ? medianRows() : S.standings.map((t) => ({ t, w: t.w, l: t.l, chip: t.playoff, odds: t.odds }));
     let h = '<div class="list">';
     rows.slice(0, limit || rows.length).forEach((r, i) => {
       const t = r.t;
       if (i === field) h += `<div class="cutline">Playoff line · top ${field} in</div>`;
-      const chip = r.chip === 'clinched' ? '<span class="chip ink">Clinched</span>' : r.chip === 'eliminated' ? '<span class="chip">Out</span>' : '';
+      const chip = r.chip === 'clinched' ? '<span class="chip ink">Clinched</span>' : r.chip === 'eliminated' ? '<span class="chip">Out</span>' : r.odds !== null && r.odds !== undefined ? `<span class="chip">${r.odds > 0.995 ? '>99' : r.odds < 0.005 ? '<1' : Math.round(r.odds * 100)}%</span>` : '';
       h += `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
         <span class="rank">${i + 1}</span>${badge(t)}
         <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${f2(t.pf)} PF · ${t.streak}</span></span>
@@ -160,10 +161,10 @@
     const built = [
       ['📊', 'Stats Lab', 'Nine charts Yahoo never made: weekly trends, heatmap, consistency, PF vs PA, luck.', '#/stats'],
       ['🍀', 'Luck, exposed', 'All-play record and expected wins show who is good and who is lucky.', '#/standings'],
-      ['⚡', 'Power rankings', 'A formula, not vibes: season strength, last 3 weeks and record. Arrows every week.', '#/power'],
+      ['⚡', 'Power rankings', 'A model you can read: resume, form, lineup health and schedule. Every week back to Week 1, with blurbs ready for the group chat.', '#/power'],
+      ['🎯', 'Playoff machine', 'Real Week 13-14 pairings, exact clinch math and odds. Pick the winners and watch the race change.', '#/playoffs'],
       ['🏆', 'History and rings', 'Every champion since 2011 and the rings leaderboard, on one screen.', '#/history'],
       ['🎛️', 'Commissioner mode', 'Flip a rule (median game, playoff size) and watch the standings change.', '#/settings'],
-      ['📱', 'Built for the iPhone', 'One-handed, light or dark mode, and everything highlights your team.', null],
     ];
     const roadmap = [
       {
@@ -223,7 +224,7 @@
 
       <div class="grid grid-2" style="margin-top:14px">
         <section class="card">
-          <div class="card-h"><div><h3>The playoff race</h3><p class="sub">${S.left} weeks left · top ${S.playoffTeams} make it</p></div><a class="link" href="#/standings">Standings</a></div>
+          <div class="card-h"><div><h3>The playoff race</h3><p class="sub">${S.left} weeks left · top ${S.playoffTeams} make it · % = playoff odds</p></div><a class="link" href="#/playoffs">Playoff machine</a></div>
           ${whatIfBanner()}
           ${playoffRace()}
         </section>
@@ -346,7 +347,7 @@
       </section>
       <div class="grid grid-2" style="margin-top:14px">
         <section class="card">
-          <div class="card-h"><div><h3>Playoff picture</h3><p class="sub">Clinched means in no matter how the last ${S.left} weeks go</p></div></div>
+          <div class="card-h"><div><h3>Playoff picture</h3><p class="sub">Clinched means in no matter how the last ${S.left} weeks go · % = playoff odds</p></div><a class="link" href="#/playoffs">Playoff machine</a></div>
           ${playoffRace()}
         </section>
         ${chartCard({
@@ -377,7 +378,7 @@
         if (margin >= 50) tags.push('<span class="chip">Blowout</span>');
         if (W.high.id === m.a || W.high.id === m.b) tags.push('<span class="chip ink">Week high</span>');
         const side = (t, pts, proj, win) => `<a class="mside ${win ? 'win' : 'lose'}" href="#/team/${t.id}">${badge(t)}
-          <span class="grow"><span class="name">${esc(t.name)}</span><span class="proj num">Proj ${f2(proj)} · ${sign(pts - proj)} vs proj</span></span>
+          <span class="grow"><span class="name">${esc(t.name)}${dagger(t, wk)}</span><span class="proj num">Proj ${f2(proj)} · ${sign(pts - proj)} vs proj</span></span>
           <span class="score">${f2(pts)}</span></a>`;
         return `<article class="mcard">${side(A, m.aPts, m.aProj, aWin)}${side(B, m.bPts, m.bProj, !aWin)}
           <div class="mfoot"><span>${esc(winner.short)} by ${f2(margin)}</span>${tags.join('')}</div></article>`;
@@ -399,6 +400,7 @@
         <div class="tile"><div class="label">Upsets</div><div class="value num">${games.filter((m) => (m.aPts > m.bPts) === (m.aProj < m.bProj)).length}</div><div class="note">Lower projection won</div></div>
       </div>
       <div class="grid grid-2">${cards}</div></div>
+      ${S.teams.filter((t) => t.footnoteWeeks && t.footnoteWeeks.includes(wk)).map((t) => `<p class="sub" style="margin-top:14px">† ${esc(t.name)}: ${esc(t.footnote)}</p>`).join('')}
       <p class="sub" style="margin-top:14px">Box scores player by player arrive with player stats in the next phase.</p>`;
   }
 
@@ -428,7 +430,7 @@
       .map((g) => {
         const o = T(g.opp);
         const tags = [g.weekHigh ? '<span class="chip ink">High</span>' : '', g.weekLow ? '<span class="chip">Low</span>' : '', g.upset ? '<span class="chip acc">Upset</span>' : ''].join(' ');
-        return `<tr><td>${g.week}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
+        return `<tr><td>${g.week}${dagger(t, g.week)}</td><td class="team"><a href="#/team/${o.id}">${o.emoji} ${esc(o.short)}${dagger(o, g.week)}</a></td><td><b>${f2(g.pts)}</b></td><td>${f2(g.oppPts)}</td>
           <td><span class="wl ${g.win ? 'w' : 'l'}">${g.win ? 'W' : 'L'}</span></td><td>${sign(g.margin, f2)}</td><td>${sign(g.vsProj, f1)}</td><td>${g.allPlayW}-${g.allPlayL}</td><td>${tags}</td></tr>`;
       })
       .join('');
@@ -465,6 +467,7 @@
         <section class="card">
           <div class="card-h"><div><h3>Game log</h3><p class="sub">AP = all-play that week</p></div></div>
           <div class="table-wrap"><table class="t"><thead><tr><th>Wk</th><th>Opp</th><th>Pts</th><th>Opp</th><th></th><th>Margin</th><th>Vs proj</th><th>AP</th><th></th></tr></thead><tbody>${log}</tbody></table></div>
+          ${[t, ...t.games.map((g) => T(g.opp))].filter((x, i, a) => x.footnote && a.indexOf(x) === i && t.games.some((g) => (x === t || g.opp === x.id) && x.footnoteWeeks.includes(g.week))).map((x) => `<p class="sub" style="margin-top:10px">† ${esc(x.name)}: ${esc(x.footnote)}</p>`).join('')}
         </section>
         <section class="card">
           <div class="card-h"><div><h3>Roster</h3><p class="sub">As of Week ${D.asOfWeek}</p></div></div>
@@ -503,14 +506,7 @@
           draw: (w) => C.hbars(sorted((t) => t.luck).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div><div class="tt-row"><span>Expected</span><span>${f1(t.expW)} wins</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Luck index' }),
           table: table(['Team', 'Wins', 'Expected', 'Luck'], sorted((t) => t.luck).map((t) => [esc(t.name), t.w, f1(t.expW), sign(t.luck)])),
         })}
-        ${chartCard({
-          key: 'sl-scatter', title: 'Points for vs points against', sub: 'Lines mark the league average. Top-right: scoring a lot and still getting hit.',
-          draw: (w) => C.scatter(S.teams.map((t) => ({ id: t.id, label: t.short, x: t.pf, y: t.pa, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>PF</span><span>${f2(t.pf)}</span></div><div class="tt-row"><span>PA</span><span>${f2(t.pa)}</span></div><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div>` })), {
-            width: w, height: 320, highlight: fid, meanX: S.leagueAvg * S.lastWeek, meanY: S.leagueAvg * S.lastWeek, xTitle: 'Points for', yTitle: 'Points against',
-            quadrants: [{ x: 'r', y: 't', text: 'Good + unlucky' }, { x: 'r', y: 'b', text: 'Good + lucky' }, { x: 'l', y: 't', text: 'Rough year' }, { x: 'l', y: 'b', text: 'Soft schedule' }], label: 'Points for versus points against',
-          }),
-          table: table(['Team', 'PF', 'PA', 'Diff'], sorted((t) => t.pf).map((t) => [esc(t.name), f2(t.pf), f2(t.pa), sign(t.pf - t.pa, f2)])),
-        })}
+        ${pfpaCard('sl-scatter', fid)}
         ${chartCard({
           key: 'sl-ranges', title: 'Consistency', sub: 'Each team’s lowest to highest week; the dot is the average',
           draw: (w) => C.ranges(sorted((t) => t.avg).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, min: t.low.pts, max: t.high.pts, avg: t.avg, tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>High</span><span>${f2(t.high.pts)}</span></div><div class="tt-row"><span>Average</span><span>${f2(t.avg)}</span></div><div class="tt-row"><span>Low</span><span>${f2(t.low.pts)}</span></div><div class="tt-row tt-muted"><span>Swing (SD)</span><span>${f1(t.sd)}</span></div>` })), { width: w, highlight: fid, label: 'Consistency ranges' }),
@@ -550,35 +546,179 @@
   }
 
   /* ---- Power rankings ---- */
-  function pagePower() {
+  const moveTag = (r) =>
+    r.prev === null ? '<span class="move flat">New</span>'
+      : r.move > 0 ? `<span class="move up" aria-label="Up ${r.move}">▲ ${r.move}</span>`
+      : r.move < 0 ? `<span class="move down" aria-label="Down ${-r.move}">▼ ${-r.move}</span>`
+      : '<span class="move flat" aria-label="No change">–</span>';
+  const gapChip = (r) => (r.label === 'underrated' ? `<span class="chip acc">Underrated ${r.gap}</span>` : r.label === 'overrated' ? `<span class="chip">Overrated ${-r.gap}</span>` : '');
+  const COMP_NAMES = { resume: 'Resume', form: 'Form', roster: 'Lineup health', outlook: 'Outlook' };
+  let lastPost = null;
+
+  function pagePower(arg) {
+    const wk = Math.min(S.lastWeek, Math.max(S.weeks[0], +arg || S.lastWeek));
+    const rows = S.powerHistory[wk];
+    const post = window.MFFLBlurbs.week(S, wk);
+    lastPost = post;
+    const bt = Object.fromEntries(post.teams.map((b) => [b.id, b]));
+    const cfg = S.config;
     const fid = focusId();
     const ft = T(fid);
-    const P = S.power;
-    const list = P.map((p) => {
-      const t = T(p.id);
-      const mv = p.move > 0 ? `<span class="move up">▲ ${p.move}</span>` : p.move < 0 ? `<span class="move down">▼ ${-p.move}</span>` : '<span class="move flat">–</span>';
-      return `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
-        <span class="rank">${p.rank}</span>${badge(t)}
-        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · all-play ${t.apW}-${t.apL} · last 3: ${f1(t.last3)}/wk</span></span>
-        <span class="right"><span class="big num">${f1(p.score)}</span><br>${mv}</span></a>`;
+    const pct = (x) => Math.round(x * 100);
+    const comps = (r) => Object.keys(cfg.weights).map((k) => {
+      const v = r.comps[k];
+      return `<div class="comp"><span>${COMP_NAMES[k]}</span><span class="meter" aria-hidden="true">${v === null ? '' : `<i style="width:${pct(v)}%"></i>`}</span><span class="num">${v === null ? 'n/a' : pct(v)}</span></div>`;
     }).join('');
-    const hist = S.weeks.map((w) => S.powerHistory[w]);
-    const rankOf = (id, i) => hist[i].find((r) => r.id === id).rank;
+    const list = rows.map((r) => {
+      const t = T(r.id);
+      const b = bt[r.id];
+      return `<details class="pr${state.me === t.id ? ' is-me-row' : ''}">
+        <summary><span class="rank">${r.rank}</span>${badge(t)}
+          <span class="grow"><span class="name">${esc(t.name)}${dagger(t, wk)}</span><span class="meta">${r.w}-${r.l} · ${ord(r.standRank)} place</span>${r.label ? `<span class="gap">${gapChip(r)}</span>` : ''}</span>
+          <span class="right"><span class="big num">${f1(r.score)}</span><br>${moveTag(r)}</span></summary>
+        <div class="pr-body">
+          <div class="comps">${comps(r)}</div>
+          <p class="blurb">${esc(b.body)}</p>
+          <p class="blurb-key">${esc(b.key)}</p>
+          <div class="pr-actions"><button class="btn ghost sm" data-copy-team="${r.id}">Copy blurb</button><a class="btn ghost sm" href="#/team/${t.id}">Team page</a></div>
+        </div></details>`;
+    }).join('');
+    const prevRows = S.powerHistory[wk - 1];
+    const risers = prevRows ? rows.filter((r) => r.move > 0).sort((a, b) => b.move - a.move).slice(0, 3) : [];
+    const fallers = prevRows ? rows.filter((r) => r.move < 0).sort((a, b) => a.move - b.move).slice(0, 3) : [];
+    const under = rows.filter((r) => r.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 3);
+    const over = rows.filter((r) => r.gap < 0).sort((a, b) => a.gap - b.gap).slice(0, 3);
+    const mini = (arr, f, empty) => (arr.length ? `<div class="list">${arr.map((r) => `<a class="row-link" href="#/team/${r.id}">${badge(T(r.id))}<span class="grow"><span class="name">${esc(T(r.id).name)}</span><span class="meta">${f(r)}</span></span></a>`).join('')}</div>` : `<p class="empty">${empty}</p>`);
+    const bar = S.weeks.map((w) => `<a href="#/power/${w}" ${w === wk ? 'aria-current="true"' : ''}>Wk ${w}</a>`).join('');
+    const W = cfg.weights;
+    const wsum = Object.values(W).reduce((a, b) => a + b, 0);
+    const foot = S.teams.find((t) => t.footnoteWeeks && t.footnoteWeeks.includes(wk));
+    const series = S.teams.map((t) => ({ id: t.id, label: t.short, ranks: S.weeks.map((w) => S.powerHistory[w].find((r) => r.id === t.id).rank), scores: S.weeks.map((w) => S.powerHistory[w].find((r) => r.id === t.id).score) }));
+    const opts = S.standings.map((t) => `<option value="${t.id}" ${t.id === fid ? 'selected' : ''}>${t.emoji} ${esc(t.name)}</option>`).join('');
+    const ms = S.medianStandings();
     return `
       <h1 class="section-title">Power rankings</h1>
-      <p class="section-sub">Week ${S.lastWeek}. Score = 50% season all-play, 30% last-3-weeks all-play, 20% record. Arrows vs last week.</p>
+      <p class="section-sub">Week ${wk + 1} rankings, built on results through Week ${wk}. Tap a team for the breakdown and its blurb.</p>
+      <nav class="weekbar" aria-label="Rankings through week">${bar}</nav>
+      <div class="weekstep"><a class="icon-btn" href="#/power/${wk - 1}" aria-label="Previous week" ${wk <= S.weeks[0] ? 'aria-disabled="true" tabindex="-1"' : ''}>‹</a>
+        <span style="text-align:center"><b>Through Week ${wk}</b><br><span class="swipe-hint">Swipe to change week</span></span>
+        <a class="icon-btn" href="#/power/${wk + 1}" aria-label="Next week" ${wk >= S.lastWeek ? 'aria-disabled="true" tabindex="-1"' : ''}>›</a></div>
+      <div data-swipe-weeks="${wk}" data-swipe-base="power" data-swipe-min="${S.weeks[0]}">
+      <section class="card theme-card">
+        <div class="eyebrow acc-e">${esc(post.theme.title)}</div>
+        <p class="theme-line">${esc(post.intro[1])}</p>
+        <div class="pr-actions"><button class="btn acc" data-copy-post>Copy for group chat</button><button class="btn ghost" data-preview-post>Preview post</button></div>
+      </section>
+      <div class="grid grid-2" style="margin-top:14px">
+        <section class="card"><div class="list pr-list">${list}</div>
+          ${foot ? `<p class="sub" style="margin-top:10px">† ${esc(foot.name)}: ${esc(foot.footnote)}</p>` : ''}</section>
+        <div class="grid" style="align-content:start">
+          <div class="grid grid-2 tight">
+            <section class="card"><div class="card-h"><div><h3>Risers</h3><p class="sub">vs the week before</p></div></div>${mini(risers, (r) => `▲ ${r.move} to #${r.rank}`, wk === S.weeks[0] ? 'Movement starts in Week 2.' : 'Nobody moved up.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Fallers</h3><p class="sub">vs the week before</p></div></div>${mini(fallers, (r) => `▼ ${-r.move} to #${r.rank}`, wk === S.weeks[0] ? 'Movement starts in Week 2.' : 'Nobody moved down.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Underrated</h3><p class="sub">Power rank above standings</p></div></div>${mini(under, (r) => `#${r.rank} power · ${ord(r.standRank)} in standings`, 'Nobody is ranked above their record.')}</section>
+            <section class="card"><div class="card-h"><div><h3>Overrated</h3><p class="sub">Standings above power rank</p></div></div>${mini(over, (r) => `#${r.rank} power · ${ord(r.standRank)} in standings`, 'Nobody is ranked below their record.')}</section>
+          </div>
+          ${chartCard({
+            key: 'pw-bump', title: 'Rank, week by week', sub: `Every team’s power rank after each week. The dashed line marks Week ${wk}.`,
+            legend: `<div class="filters" style="margin:0 0 8px"><label class="select"><span class="sr">Highlight team</span><select data-focus>${opts}</select></label></div>` + legendHl(ft),
+            draw: (w) => C.bump(series, { width: w, weeks: S.weeks, highlight: fid, mark: wk, label: 'Power rank by week' }),
+            table: table(['Team', ...S.weeks.map((w) => 'W' + w)], S.power.map((p) => [esc(T(p.id).short), ...series.find((x) => x.id === p.id).ranks])),
+          })}
+        </div>
+      </div>
+      </div>
+
+      <section class="card" id="how" style="margin-top:14px">
+        <div class="card-h"><div><h3>How this works</h3><p class="sub">The page reads these numbers straight from the model, so this is exactly what it does.</p></div></div>
+        <dl class="how">
+          <div><dt><span>Resume</span><b class="num">${Math.round((W.resume / wsum) * 100)}%</b></dt><dd>Season all-play win % (${Math.round(cfg.resume.allPlay * 100)}%) and real win % (${Math.round(cfg.resume.record * 100)}%)</dd></div>
+          <div><dt><span>Form</span><b class="num">${Math.round((W.form / wsum) * 100)}%</b></dt><dd>All-play win % over the last ${cfg.formWeeks} weeks</dd></div>
+          <div><dt><span>Lineup health</span><b class="num">${Math.round((W.roster / wsum) * 100)}%</b></dt><dd>Starters who are Out, on IR or on bye count fully against a team, questionable starters ${Math.round(cfg.roster.penalty.Q * 100)}%. Kickers and defenses count half. A problem with a healthy, eligible sub on the bench counts ${Math.round(cfg.roster.fixableShare * 100)}%. Only the latest week has a roster snapshot (Week ${S.rosterWeek + 1}).</dd></div>
+          <div><dt><span>Outlook</span><b class="num">${Math.round((W.outlook / wsum) * 100)}%</b></dt><dd>How soft the next ${cfg.outlookGames} opponents are (1 minus their all-play win %), from the real schedule</dd></div>
+        </dl>
+        <p class="sub" style="margin-top:10px">Score = weighted average × 100. When a part has no data for a week, it drops out and the rest are rescaled. <b>Underrated / overrated</b>: power rank ${cfg.gapLabel}+ spots from the standings. Standings use wins, then points for, like Yahoo. Player-by-player points aren’t loaded yet, so the model can’t see bench points or individual flops.</p>
+      </section>
+
+      <div class="pitch-h"><div class="eyebrow acc-e">Season storylines</div><h2>Who’s good, who’s lucky, who’s cooked</h2></div>
       <div class="grid grid-2">
-        <section class="card"><div class="list">${list}</div></section>
         ${chartCard({
-          key: 'pw-lines', title: 'Rank over the season', sub: 'Higher is better. Pick a team in the Stats Lab or on its page.',
-          legend: legendHl(ft),
-          draw: (w) => C.lines(S.teams.map((t) => ({ id: t.id, values: S.weeks.map((_, i) => 13 - rankOf(t.id, i)) })), {
-            width: w, height: 260, weeks: S.weeks, highlight: fid, invert: true, label: 'Power rank by week',
-            bandTip: (i) => `<b>Week ${S.weeks[i]}</b>` + hist[i].slice(0, 5).map((r) => `<div class="tt-row"><span>${r.rank}. ${esc(T(r.id).short)}</span><span>${f1(r.score)}</span></div>`).join('') + (rankOf(fid, i) > 5 ? `<div class="tt-row tt-muted"><span>${rankOf(fid, i)}. ${esc(ft.short)}</span></div>` : ''),
-          }),
-          table: table(['Team', ...S.weeks.map((w) => 'W' + w)], P.map((p) => [esc(T(p.id).short), ...S.weeks.map((_, i) => rankOf(p.id, i))])),
+          key: 'pw-luck', title: 'Luck index', sub: 'Real wins minus wins expected from all-play. Right = lucky.',
+          draw: (w) => C.hbars([...S.teams].sort((a, b) => b.luck - a.luck).map((t) => ({ id: t.id, label: t.short, emoji: t.emoji, value: t.luck, text: sign(t.luck), tipHtml: `<b>${esc(t.name)}</b><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div><div class="tt-row"><span>Expected</span><span>${f1(t.expW)} wins</span></div>` })), { width: w, diverging: true, highlight: fid, muted: true, label: 'Luck index' }),
+          table: table(['Team', 'Wins', 'Expected', 'Luck'], [...S.teams].sort((a, b) => b.luck - a.luck).map((t) => [esc(t.name), t.w, f1(t.expW), sign(t.luck)])),
         })}
+        ${pfpaCard('pw-pfpa', fid)}
+        <section class="card">
+          <div class="card-h"><div><h3>Wins vs median</h3><p class="sub">What if every week also counted a win for beating the league median?</p></div></div>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Team</th><th>Real</th><th>With median</th><th>Move</th></tr></thead><tbody>
+          ${ms.map((r) => `<tr class="${state.me === r.id ? 'is-me' : ''}"><td class="team"><span class="rank">${r.rank}</span><a href="#/team/${r.id}">${badge(T(r.id))}<span>${esc(T(r.id).short)}</span></a></td><td>${rec(T(r.id))}</td><td><b>${r.w}-${r.l}</b></td><td>${r.move > 0 ? `<span class="move up">▲ ${r.move}</span>` : r.move < 0 ? `<span class="move down">▼ ${-r.move}</span>` : '<span class="move flat">–</span>'}</td></tr>`).join('')}
+          </tbody></table></div>
+        </section>
       </div>`;
+  }
+
+  /* PF vs PA with named quadrants; shared by Power and the Stats Lab. */
+  function pfpaCard(key, fid) {
+    const avg = S.leagueAvg * S.lastWeek;
+    const quad = (t) => (t.pf >= avg ? (t.pa >= avg ? 'Robbed' : 'Legit') : t.pa >= avg ? 'Cooked' : 'Frauds');
+    return chartCard({
+      key, title: 'Points for vs points against', sub: `Crosshair at the league average (${f2(avg)}). Legit: score a lot, give up little. Robbed: score a lot, give up a lot. Cooked: score little, give up a lot. Frauds: score little, give up little.`,
+      draw: (w) => C.scatter(S.teams.map((t) => ({ id: t.id, label: t.short, sub: rec(t), x: t.pf, y: t.pa, tipHtml: `<b>${esc(t.name)}</b> · ${quad(t)}<div class="tt-row"><span>Points for</span><span>${f2(t.pf)}</span></div><div class="tt-row"><span>Points against</span><span>${f2(t.pa)}</span></div><div class="tt-row"><span>Record</span><span>${rec(t)}</span></div>` })), {
+        width: w, height: w < 420 ? 360 : 340, highlight: fid, meanX: avg, meanY: avg, xTitle: 'Points for', yTitle: 'Points against',
+        quadrants: [{ x: 'r', y: 't', text: 'Robbed' }, { x: 'r', y: 'b', text: 'Legit' }, { x: 'l', y: 't', text: 'Cooked' }, { x: 'l', y: 'b', text: 'Frauds' }], label: 'Points for versus points against',
+      }),
+      table: table(['Team', 'PF', 'PA', 'Quadrant', 'Record'], [...S.teams].sort((a, b) => b.pf - a.pf).map((t) => [esc(t.name), f2(t.pf), f2(t.pa), quad(t), rec(t)])),
+    });
+  }
+
+  /* ---- Playoffs ---- */
+  function pagePlayoffs() {
+    const field = S.playoffTeams;
+    const picks = state.picks || {};
+    const npicks = Object.keys(picks).length;
+    const P = S.playoffs(picks, field);
+    if (!P.exact) return `<h1 class="section-title">Playoffs</h1><div class="empty">The remaining schedule isn’t loaded, so only the conservative clinch math is available on the Standings page.</div>`;
+    const rows = [...S.standings].sort((a, b) => P.teams[b.id].odds - P.teams[a.id].odds || a.rank - b.rank);
+    const oddsTxt = (x, st) => (st === 'clinched' ? 'In' : st === 'eliminated' ? 'Out' : x > 0.995 ? '>99%' : x < 0.005 ? '<1%' : Math.round(x * 100) + '%');
+    const need = (t, r) => {
+      if (r.status === 'clinched') return 'Clinched';
+      if (r.status === 'eliminated') return 'Eliminated';
+      if (npicks) return 'Alive';
+      if (r.clinchWins === 1) return 'One more win clinches';
+      if (r.clinchWins === 2) return 'Win out to clinch';
+      if (r.odds > 0) return 'Needs help';
+      return 'Needs help and tiebreak luck';
+    };
+    const list = rows.map((t, i) => {
+      const r = P.teams[t.id];
+      return `<a class="row-link${state.me === t.id ? ' is-me-row' : ''}" href="#/team/${t.id}">
+        <span class="rank">${t.rank}</span>${badge(t)}
+        <span class="grow"><span class="name">${esc(t.name)}</span><span class="meta">${rec(t)} · ${need(t, r)}</span>
+          <span class="odds" aria-hidden="true"><i style="width:${Math.round(r.odds * 100)}%"></i></span></span>
+        <span class="right big num">${oddsTxt(r.odds, r.status)}</span></a>`;
+    }).join('');
+    const weeks = [...new Set(P.games.map((g) => g.week))];
+    const games = weeks.map((w) => `<div class="eyebrow" style="margin:14px 0 6px">Week ${w}</div>` + P.games.filter((g) => g.week === w).map((g) => {
+      const A = T(g.a), B = T(g.b);
+      const pct = { [g.a]: Math.round(g.pA * 100), [g.b]: 100 - Math.round(g.pA * 100) };
+      const btn = (t) => `<button data-pick-game="${g.key}" data-winner="${t.id}" aria-pressed="${g.pick === t.id}" aria-label="${esc(t.name)} wins, ${pct[t.id]}% chance"><span class="pk-name">${t.emoji} ${esc(t.short)}</span><span class="pk-pct num">${g.pick ? (g.pick === t.id ? 'Picked' : '') : pct[t.id] + '%'}</span></button>`;
+      return `<div class="pickrow" role="group" aria-label="${esc(A.name)} vs ${esc(B.name)}">${btn(A)}<span class="pk-v" aria-hidden="true">vs</span>${btn(B)}</div>`;
+    }).join('')).join('');
+    return `
+      <h1 class="section-title">Playoff machine</h1>
+      <p class="section-sub">${S.left} weeks left · top ${field} of 12 make it · real Week ${weeks.join('-')} pairings</p>
+      ${whatIfBanner()}
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-h"><div><h3>${npicks ? 'With your picks' : 'Playoff odds'}</h3><p class="sub">${npicks ? `${plural(npicks, 'game')} picked; the rest play out by the odds` : 'Every remaining outcome, weighted by each team’s scoring'}</p></div></div>
+          <div class="list">${list}</div>
+        </section>
+        <section class="card">
+          <div class="card-h"><div><h3>Pick the winners</h3><p class="sub">Percentages are win chances from season scoring. Tap a team to lock in the win; tap again to undo.</p></div>${npicks ? '<button class="link" data-picks-reset>Reset</button>' : ''}</div>
+          ${games}
+        </section>
+      </div>
+      <p class="sub" style="margin-top:14px"><b>Clinched</b> and <b>Eliminated</b> hold in every possible outcome, even if every tie in wins breaks the wrong way, so a points swing can’t undo them. <b>Odds</b> run all ${2 ** P.games.filter((g) => !g.pick).length} ways the open games can go, each weighted by the two teams’ season averages and swings; ties go to projected points for, which is how Yahoo breaks standings ties.</p>`;
   }
 
   /* ---- History ---- */
@@ -586,7 +726,7 @@
     const H = [...S.history].sort((a, b) => b.year - a.year);
     const rings = S.teams.filter((t) => t.rings).sort((a, b) => b.rings - a.rings || a.name.localeCompare(b.name));
     const R = S.records;
-    const rr = (k, label, g, val) => `<div class="tl-row"><div class="grow" style="flex:1;min-width:0"><div class="eyebrow">${label}</div><div style="font-weight:750">${T(g.team).emoji} ${esc(T(g.team).name)}</div><div class="sub">Week ${g.week} vs ${esc(T(g.opp).short)}</div></div><div class="big num" style="font-weight:850;font-size:20px">${val}</div></div>`;
+    const rr = (label, g, val) => `<div class="tl-row"><div class="grow" style="flex:1;min-width:0"><div class="eyebrow">${label}</div><div style="font-weight:750">${T(g.team).emoji} ${esc(T(g.team).name)}</div><div class="sub">Week ${g.week} vs ${esc(T(g.opp).short)}</div></div><div class="big num" style="font-weight:850;font-size:20px">${val}</div></div>`;
     return `
       <h1 class="section-title">History</h1>
       <p class="section-sub">Sixteen seasons of MFFL, 2011 to now</p>
@@ -611,13 +751,13 @@
           <section class="card">
             <div class="card-h"><div><h3>2026 record book</h3><p class="sub">Through Week ${S.lastWeek}</p></div></div>
             <div class="timeline">
-              ${rr('high', 'Highest score', R.high, f2(R.high.pts))}
-              ${rr('low', 'Lowest score', R.low, f2(R.low.pts))}
-              ${rr('blow', 'Biggest blowout', R.blowout, '+' + f2(R.blowout.margin))}
-              ${rr('close', 'Closest win', R.closest, '+' + f2(R.closest.margin))}
-              ${rr('hl', 'Highest score in a loss', R.highLoss, f2(R.highLoss.pts))}
-              ${rr('lw', 'Lowest score in a win', R.lowWin, f2(R.lowWin.pts))}
-              ${rr('bp', 'Furthest above projection', R.bestVsProj, sign(R.bestVsProj.vsProj, f2))}
+              ${rr('Highest score', R.high, f2(R.high.pts))}
+              ${rr('Lowest score', R.low, f2(R.low.pts))}
+              ${rr('Biggest blowout', R.blowout, '+' + f2(R.blowout.margin))}
+              ${rr('Closest win', R.closest, '+' + f2(R.closest.margin))}
+              ${rr('Highest score in a loss', R.highLoss, f2(R.highLoss.pts))}
+              ${rr('Lowest score in a win', R.lowWin, f2(R.lowWin.pts))}
+              ${rr('Furthest above projection', R.bestVsProj, sign(R.bestVsProj.vsProj, f2))}
             </div>
           </section>
         </div>
@@ -655,7 +795,8 @@
             ['Regular season', `Weeks 1-${s.regularSeasonWeeks}`],
             ['Playoffs', `${s.playoffs.teams} teams, Weeks ${s.playoffs.weeks[0]}-${s.playoffs.weeks[s.playoffs.weeks.length - 1]}`],
             ['Reseeding', s.playoffs.reseeding ? 'Yes' : 'No'],
-            ['Tiebreaker', esc(s.playoffs.tiebreaker)],
+            ['Standings tiebreaker', esc(s.standingsTiebreaker || 'Points for')],
+            ['Tied playoff game', esc(s.playoffs.tiebreaker)],
             ['Draft', `${esc(s.draft.type)}, ${new Date(s.draft.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`],
             ['Trade deadline', new Date(s.trades.deadline + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })],
             ['Trade review', esc(s.trades.review)],
@@ -725,12 +866,14 @@
     teams: { title: 'Teams', render: pageTeams, nav: 'more' },
     team: { title: 'Team', render: pageTeam, nav: 'more' },
     power: { title: 'Power rankings', render: pagePower, nav: 'more' },
+    playoffs: { title: 'Playoff machine', render: pagePlayoffs, nav: 'standings' },
     history: { title: 'History', render: pageHistory, nav: 'more' },
     settings: { title: 'League settings', render: pageSettings, nav: 'more' },
   };
   const moreLinks = [
     ['teams', '👥', 'Teams', 'All 12 rosters and team pages'],
-    ['power', '⚡', 'Power rankings', 'Who is actually the best right now'],
+    ['power', '⚡', 'Power rankings', 'The model, every week, plus group-chat blurbs'],
+    ['playoffs', '🎯', 'Playoff machine', 'Clinch math, odds and pick the last two weeks'],
     ['history', '🏆', 'History', 'Champions and rings since 2011'],
     ['settings', '⚙️', 'League settings', 'Scoring, rules, commissioner mode'],
   ];
@@ -741,7 +884,7 @@
       <header class="topbar"><div class="topbar-in">
         <a class="brand" href="#/" aria-label="MFFL home">MFFL<span class="xvi">XVI</span></a>
         <nav class="topnav" aria-label="Main">
-          ${[['', 'Home'], ['standings', 'Standings'], ['matchups', 'Matchups'], ['stats', 'Stats Lab'], ['power', 'Power'], ['teams', 'Teams'], ['history', 'History'], ['settings', 'Settings']].map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}
+          ${[['', 'Home'], ['standings', 'Standings'], ['matchups', 'Matchups'], ['stats', 'Stats Lab'], ['power', 'Power'], ['playoffs', 'Playoffs'], ['teams', 'Teams'], ['history', 'History'], ['settings', 'Settings']].map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}
         </nav>
         <div class="top-actions"><button class="me-btn" data-open-picker aria-label="Pick your team"></button></div>
       </div></header>
@@ -756,7 +899,8 @@
       </div></nav>
       <div class="tooltip" role="tooltip" id="tt"></div>
       <div class="scrim" hidden></div>
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>`;
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+      <div class="toast" role="status" aria-live="polite"></div>`;
     $('[data-lastweek]').textContent = S.lastWeek;
     renderMeBtn();
   }
@@ -802,6 +946,39 @@
       <div class="more-list">${moreLinks.map(([r, ico, l, d]) => `<a href="#/${r}" data-close><span class="ico">${ico}</span><span>${l}<small>${d}</small></span></a>`).join('')}</div>`);
   }
 
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $('.toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 1800);
+  }
+  function showText(title, text, note) {
+    openSheet(`<h2 id="sheet-title">${esc(title)}</h2>${note ? `<p class="sub">${esc(note)}</p>` : ''}
+      <textarea class="post-text" readonly rows="14" aria-label="${esc(title)}">${esc(text)}</textarea>
+      <div class="pr-actions" style="margin-top:12px"><button class="btn acc" data-copy-text>Copy</button><button class="btn ghost" data-close>Done</button></div>`);
+  }
+  async function copyText(text, label) {
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(text);
+      toast(label || 'Copied. Paste it in the group chat.');
+    } catch (err) {
+      showText('Copy for group chat', text, 'Your browser blocked the copy button. Press and hold the text, then Select All and Copy.');
+      const ta = $('.post-text');
+      if (ta) { ta.focus(); ta.select(); }
+    }
+  }
+  function setPick(key, winner) {
+    const p = { ...state.picks };
+    if (!winner || p[key] === winner) delete p[key];
+    else p[key] = winner;
+    state.picks = p;
+    store.set('picks', p);
+    route(true);
+  }
+
   function setTheme(m) {
     state.theme = m;
     store.set('theme', m);
@@ -821,7 +998,7 @@
   function parse() {
     const h = location.hash.replace(/^#\/?/, '');
     const [name, arg] = h.split('/');
-    return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined, known: !!routes[name] || !h };
+    return { name: routes[name] ? name : '', arg: arg ? decodeURIComponent(arg) : undefined };
   }
   let lastRoute = '';
   let navFresh = false;
@@ -957,6 +1134,14 @@
       const fb = t.closest('[data-field]');
       if (fb) { state.commish = { ...state.commish, field: +fb.dataset.field }; saveCommish(); return; }
       if (t.closest('[data-commish-reset]')) { state.commish = { median: false, field: 8 }; saveCommish(); return; }
+      if (t.closest('[data-copy-post]') && lastPost) { copyText(lastPost.text); return; }
+      if (t.closest('[data-preview-post]') && lastPost) { showText(`Week ${lastPost.week + 1} power rankings post`, lastPost.text, 'Exactly what the copy button sends.'); return; }
+      const ct = t.closest('[data-copy-team]');
+      if (ct && lastPost) { const row = lastPost.teams.find((x) => x.id === ct.dataset.copyTeam); if (row) copyText(lastPost.block(row), 'Copied ' + T(row.id).name + '.'); return; }
+      if (t.closest('[data-copy-text]')) { const ta = $('.post-text'); if (ta) copyText(ta.value); return; }
+      const pg = t.closest('[data-pick-game]');
+      if (pg) { setPick(pg.dataset.pickGame, pg.dataset.winner); return; }
+      if (t.closest('[data-picks-reset]')) { state.picks = {}; store.set('picks', {}); route(true); return; }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeSheet(); hideTip(); }
@@ -1004,9 +1189,12 @@
         const dx = p.clientX - sx;
         const ddy = p.clientY - sy;
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(ddy) * 1.8) {
-          const wk = +$('[data-swipe-weeks]').dataset.swipeWeeks;
+          const box = $('[data-swipe-weeks]');
+          const wk = +box.dataset.swipeWeeks;
+          const base = box.dataset.swipeBase || 'matchups';
+          const min = +(box.dataset.swipeMin || 1);
           const next = dx < 0 ? wk + 1 : wk - 1;
-          if (next >= 1 && next <= S.lastWeek) { location.hash = '#/matchups/' + next; }
+          if (next >= min && next <= S.lastWeek) { location.hash = '#/' + base + '/' + next; }
         }
       }
       mode = null; dragging = false;

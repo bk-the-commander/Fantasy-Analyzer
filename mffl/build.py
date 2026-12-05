@@ -33,6 +33,9 @@ html = re.sub(r'<script src="([^"]+)"></script>', inline, html)
 icon = base64.b64encode((SITE / "icons" / "apple-touch-icon.png").read_bytes()).decode()
 html = html.replace('href="icons/apple-touch-icon.png"', 'href="data:image/png;base64,' + icon + '"')
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
+# The og:url / og:image tags point at the future Pages host, which isn't live; the hosted
+# preview uses its own thumbnail instead, so drop them here rather than ship dead links.
+html = re.sub(r'<meta property="og:(url|image[^"]*)" content="[^"]*">\n', "", html)
 # Link-preview picture for the hosted preview (iMessage card).
 html = html.replace("</title>", '</title>\n<link rel="artifact-thumbnail" href="thumb.jpg">', 1)
 out = ROOT / "dist" / "mffl.html"

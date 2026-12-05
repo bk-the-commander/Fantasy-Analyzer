@@ -116,7 +116,7 @@
     // Hover bands: one per week.
     const bw = (W - m.l - m.r) / Math.max(1, weeks.length - 1);
     weeks.forEach((w, i) => {
-      s += `<rect class="band" x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" ${tip(opts.bandTip(i))} tabindex="-1"/>`;
+      s += `<rect class="band" x="${x(i) - bw / 2}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" ${tip(opts.bandTip(i))} tabindex="0" aria-label="Week ${w}"/>`;
     });
     return s + `</svg>`;
   }
@@ -184,30 +184,45 @@
         const qy = q.y === 't' ? m.t + 10 : H - m.b - 6;
         s += `<text class="quad" x="${qx}" y="${qy}" text-anchor="${q.x === 'r' ? 'end' : 'start'}">${esc(q.text)}</text>`;
       });
-    // Labels: place right of dot; nudge to avoid vertical collisions.
-    const placed = [];
-    const sorted = [...points].sort((a, b) => sy(a.y) - sy(b.y));
-    sorted.forEach((p) => {
+    // Labels: try spots around each dot and keep the first that hits no other
+    // label, no dot and stays inside the plot; two lines when p.sub is given.
+    const boxes = [];
+    const dots = points.map((p) => ({ x: sx(p.x), y: sy(p.y) }));
+    const lineH = 12;
+    const overlap = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+    const order = [...points].sort((a, b) => (b.id === opts.highlight) - (a.id === opts.highlight) || sy(a.y) - sy(b.y));
+    order.forEach((p) => {
       const px = sx(p.x);
-      let py = sy(p.y);
-      const right = px < W - 90;
-      let ly = py;
-      for (let k = 0; k < 6; k++) {
-        const clash = placed.find((q) => Math.abs(q.y - ly) < 12 && Math.abs(q.x - px) < 80 && q.right === right);
-        if (!clash) break;
-        ly = clash.y + 12;
+      const py = sy(p.y);
+      const w = Math.max(p.label.length, (p.sub || '').length) * 6.4 + 4;
+      const h = p.sub ? lineH * 2 : lineH;
+      const spots = [
+        [8, -h / 2, 'start'], [-8, -h / 2, 'end'], [-w / 2, -h - 8, 'middle'], [-w / 2, 8, 'middle'],
+        [8, -h - 2, 'start'], [8, 2, 'start'], [-8, -h - 2, 'end'], [-8, 2, 'end'],
+      ];
+      let best = null;
+      let bestHits = 1e9;
+      for (const [dx, dy, anchor] of spots) {
+        const x1 = anchor === 'start' ? px + dx : anchor === 'end' ? px + dx - w : px + dx;
+        const b = { x1, x2: x1 + w, y1: py + dy, y2: py + dy + h };
+        let hits = boxes.filter((o) => overlap(o, b)).length * 3 + dots.filter((d) => d.x > b.x1 - 4 && d.x < b.x2 + 4 && d.y > b.y1 - 4 && d.y < b.y2 + 4).length;
+        if (b.x1 < m.l || b.x2 > W - 2 || b.y1 < 2 || b.y2 > H - m.b) hits += 5;
+        if (hits < bestHits) { best = { b, anchor }; bestHits = hits; }
+        if (!hits) break;
       }
-      placed.push({ x: px, y: ly, right });
-      p._lx = right ? px + 8 : px - 8;
-      p._ly = ly;
-      p._anchor = right ? 'start' : 'end';
+      boxes.push(best.b);
+      p._box = best.b;
+      p._anchor = best.anchor;
     });
     points.forEach((p) => {
       const hl = p.id === opts.highlight;
+      const b = p._box;
+      const tx = p._anchor === 'start' ? b.x1 : p._anchor === 'end' ? b.x2 : (b.x1 + b.x2) / 2;
       s += `<g ${tip(p.tipHtml)} tabindex="0" class="pt${hl ? ' is-hl' : ''}">`;
       s += `<circle class="hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="14"/>`;
       s += `<circle class="${hl ? 'dot-hl' : 'dot'}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${hl ? 6 : 5}"/>`;
-      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${p._lx}" y="${p._ly}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.label)}</text>`;
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${tx}" y="${b.y1 + lineH / 2}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.label)}</text>`;
+      if (p.sub) s += `<text class="tick" x="${tx}" y="${b.y1 + lineH * 1.5}" text-anchor="${p._anchor}" dominant-baseline="central">${esc(p.sub)}</text>`;
       s += `</g>`;
     });
     return s + `</svg>`;
@@ -265,6 +280,49 @@
     return s + `</svg>`;
   }
 
+
+  /* Bump chart: rank (1 at top) by week, one line per team, names at the right end.
+     series: {id,label,ranks[],scores[]} */
+  function bump(series, opts) {
+    const W = opts.width;
+    const n = series.length;
+    const rowH = W < 420 ? 20 : 22;
+    const m = { t: 10, r: Math.min(96, W * 0.26), b: 26, l: 26 };
+    const H = m.t + (n - 1) * rowH + m.b + 8;
+    const weeks = opts.weeks;
+    const x = (i) => m.l + (i / (weeks.length - 1 || 1)) * (W - m.l - m.r);
+    const y = (r) => m.t + (r - 1) * rowH + 4;
+    let s = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+    for (let r = 1; r <= n; r++) {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(r)}" y2="${y(r)}"/>`;
+      s += `<text class="tick" x="${m.l - 8}" y="${y(r)}" text-anchor="end" dominant-baseline="central">${r}</text>`;
+    }
+    weeks.forEach((w, i) => {
+      if (weeks.length <= 14 || i % 2 === 0) s += `<text class="tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${opts.xPrefix || ''}${w}</text>`;
+    });
+    if (opts.mark !== undefined) {
+      const i = weeks.indexOf(opts.mark);
+      if (i >= 0) s += `<line class="axis" x1="${x(i)}" x2="${x(i)}" y1="${m.t - 6}" y2="${y(n) + 6}" stroke-dasharray="3 3"/>`;
+    }
+    const path = (r) => r.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const ordered = [...series].sort((a, b) => (a.id === opts.highlight) - (b.id === opts.highlight));
+    ordered.forEach((d) => {
+      const hl = d.id === opts.highlight;
+      s += `<path class="${hl ? 'line-hl' : 'line-mute'}" d="${path(d.ranks)}"/>`;
+    });
+    ordered.forEach((d) => {
+      const hl = d.id === opts.highlight;
+      d.ranks.forEach((r, i) => {
+        const t = `<b>${esc(d.label)}</b><div class="tt-row"><span>Week ${weeks[i]}</span><span>#${r}</span></div><div class="tt-row tt-muted"><span>Power score</span><span>${f1(d.scores[i])}</span></div>`;
+        s += `<g ${tip(t)} class="pt${hl ? ' is-hl' : ''}"${hl ? ' tabindex="0"' : ''}><circle class="hit" cx="${x(i)}" cy="${y(r)}" r="${Math.min(10, rowH / 2)}"/>`;
+        s += `<circle class="${hl ? 'dot-hl' : 'dot-mute'}" cx="${x(i)}" cy="${y(r)}" r="${hl ? 4 : 2.5}"/></g>`;
+      });
+      const last = d.ranks[d.ranks.length - 1];
+      s += `<text class="lbl-sm${hl ? ' lbl-hl' : ''}" x="${x(weeks.length - 1) + 8}" y="${y(last)}" dominant-baseline="central">${esc(d.label)}</text>`;
+    });
+    return s + `</svg>`;
+  }
+
   /* Tiny sparkline for cards. */
   function spark(values, opts = {}) {
     const W = opts.width || 96;
@@ -278,5 +336,5 @@
     return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="spark-line" d="${d}"/><circle class="dot-hl" cx="${x(n)}" cy="${y(values[n])}" r="3"/></svg>`;
   }
 
-  root.MFFLCharts = { hbars, lines, heatmap, scatter, ranges, slope, spark, esc, f1, f2, sign };
+  root.MFFLCharts = { hbars, lines, heatmap, scatter, ranges, slope, bump, spark, esc, f1, f2, sign };
 })(window);
